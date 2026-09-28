@@ -1,0 +1,151 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-canvas: #F4F1EA;
+  --bg-surface: #EFECE3;
+  --bg-surface-hover: #E5E0D3;
+  --text-ink: #121314;
+  --text-pencil: #5A5C61;
+  --color-terracotta: #C85A32;
+  --color-terracotta-muted: #8E3F24;
+  --color-bronze-rule: #2A2B2E;
+  --border-archival: rgba(42, 43, 46, 0.16);
+  --border-archival-strong: rgba(42, 43, 46, 0.85);
+}
+
+.dark,
+[data-theme="dark"] {
+  --bg-canvas: #121314;
+  --bg-surface: #18191C;
+  --bg-surface-hover: #202226;
+  --text-ink: #E8E5DE;
+  --text-pencil: #8E8F94;
+  --color-terracotta: #C85A32;
+  --color-terracotta-muted: #8E3F24;
+  --color-bronze-rule: #27282D;
+  --border-archival: #27282D;
+  --border-archival-strong: #36373E;
+}
+
+/* Strict Archival Editorial Styling */
+body {
+  background-color: var(--bg-canvas);
+  color: var(--text-ink);
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Base Academic Serif for English */
+.font-academic,
+[data-locale="en"] {
+  font-family: var(--font-academic-serif), Georgia, Cambria, "Times New Roman", Times, serif;
+}
+
+/* Typewriter DirtY Font for Gazettes & Official Brand — NEVER overridden by locale */
+.font-typewriter,
+[class*="font-typewriter"] {
+  font-family: var(--font-typewriter-dirty), "Courier New", monospace !important;
+}
+
+/* Bengali Headings: Shokuntola is un-bolded display font — NEVER overridden */
+.font-bn-head,
+[class*="font-bn-head"],
+[data-locale="bn"] h1,
+[data-locale="bn"] h2,
+[data-locale="bn"] h3,
+[data-locale="bn"] h4 {
+  font-family: var(--font-shokuntola), var(--font-purno), Georgia, serif !important;
+  font-weight: 400 !important;
+  letter-spacing: normal;
+  line-height: 1.35;
+}
+
+/* Bengali Body Text: Purno */
+.font-bn-text,
+[class*="font-bn-text"] {
+  font-family: var(--font-purno), Georgia, serif !important;
+}
+
+/* Bengali Locale Defaults: Strictly Purno Serif across all body text, paragraphs, and mono numbers — ZERO SANS-SERIF! */
+[data-locale="bn"] {
+  font-family: var(--font-purno), Georgia, serif;
+}
+
+[data-locale="bn"] p,
+[data-locale="bn"] blockquote,
+[data-locale="bn"] li,
+[data-locale="bn"] select,
+[data-locale="bn"] option {
+  font-family: var(--font-purno), Georgia, serif;
+}
+
+/* Any .font-mono element in Bengali mode uses Purno to avoid system sans-serif fallback, unless explicitly marked as typewriter or heading */
+[data-locale="bn"] .font-mono:not([class*="font-typewriter"]):not([class*="font-bn-head"]):not([class*="font-headline"]) {
+  font-family: var(--font-purno), Georgia, serif !important;
+}
+
+/* English Headings: Instrument Serif */
+[data-locale="en"] h1,
+[data-locale="en"] h2,
+[data-locale="en"] h3,
+[data-locale="en"] h4,
+.font-headline {
+  font-family: var(--font-instrument-serif), var(--font-academic-serif), Georgia, serif;
+  font-weight: 400;
+}
+
+/* Monospace only for strictly Latin numbers/code in English mode */
+[data-locale="en"] .font-mono {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+/* Hairline rule borders */
+.border-archival {
+  border-color: var(--border-archival);
+}
+
+.border-archival-strong {
+  border-color: var(--border-archival-strong);
+}
+
+/* Minimalist archival scrollbars */
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-canvas);
+  border-left: 1px solid var(--border-archival);
+}
+
+::-webkit-scrollbar-thumb {
+  background: #B8AE9E;
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  background: #27282D;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #827768;
+}
+
+.dark ::-webkit-scrollbar-thumb:hover {
+  background: #36373E;
+}
+
+/* Selection styling */
+::selection {
+  background: #C85A32;
+  color: #F4F1EA;
+}
+
+.dark ::selection {
+  background: #C85A32;
+  color: #121314;
+}
