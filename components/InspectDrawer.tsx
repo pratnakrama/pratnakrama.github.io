@@ -57,15 +57,18 @@ export const InspectDrawer: React.FC = () => {
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-end bg-ink/60 dark:bg-black/70 animate-in fade-in duration-200"
+      className="fixed inset-0 z-50 flex items-end sm:items-stretch justify-center sm:justify-end bg-ink/60 dark:bg-black/75 animate-in fade-in duration-200"
       onClick={() => setInspectItemId(null)}
     >
-      {/* Off-Canvas Drawer (Width: 480px) */}
+      {/* Off-Canvas Drawer (Desktop) & Full-width Bottom Sheet (Mobile) */}
       <div
-        className="w-full sm:w-[480px] h-full bg-paper dark:bg-archival-surface border-l-2 border-archival-strong dark:border-archival-border overflow-y-auto p-5 sm:p-7 shadow-2xl flex flex-col justify-between animate-in slide-in-from-right duration-250 select-text"
+        className="w-full sm:w-[480px] max-h-[85vh] sm:max-h-full h-auto sm:h-full rounded-t-xl sm:rounded-none border-t-2 sm:border-t-0 sm:border-l-2 border-archival-strong dark:border-archival-border bg-paper dark:bg-archival-surface overflow-y-auto p-4 sm:p-7 shadow-2xl flex flex-col justify-between animate-in slide-in-from-bottom sm:slide-in-from-right duration-250 select-text"
         onClick={(e) => e.stopPropagation()}
       >
         <div>
+          {/* Mobile Bottom Sheet Handle */}
+          <div className="sm:hidden w-10 h-1 bg-ink/20 dark:bg-archival-borderLight rounded-full mx-auto mb-3 shrink-0 pointer-events-none" />
+
           {/* Drawer Header Stamp */}
           <div className="flex items-center justify-between border-b border-archival dark:border-archival-border pb-3">
             <div className="text-xs text-ink/60 dark:text-archival-pencil flex items-center gap-2">
@@ -92,7 +95,7 @@ export const InspectDrawer: React.FC = () => {
           </div>
 
           {/* Accession ID & Date */}
-          <div className="mt-5 flex flex-wrap items-center justify-between gap-2 text-xs text-ink/70 dark:text-archival-pencil">
+          <div className="mt-4 sm:mt-5 flex flex-wrap items-center justify-between gap-2 text-xs text-ink/70 dark:text-archival-pencil">
             <div className="font-mono">
               <span className="text-ink/40 dark:text-archival-pencil/60 uppercase text-[10px]">
                 INDEX:
@@ -126,7 +129,7 @@ export const InspectDrawer: React.FC = () => {
 
           {/* Headline */}
           <h2
-            className={`mt-3.5 text-2xl text-ink dark:text-archival-bone font-normal leading-snug ${
+            className={`mt-3 text-xl sm:text-2xl text-ink dark:text-archival-bone font-normal leading-snug break-words ${
               isBn ? 'font-bn-head' : 'font-headline'
             }`}
           >
@@ -134,7 +137,7 @@ export const InspectDrawer: React.FC = () => {
           </h2>
 
           {/* Factual Record */}
-          <div className="mt-5 border-t border-archival dark:border-archival-border pt-4">
+          <div className="mt-4 sm:mt-5 border-t border-archival dark:border-archival-border pt-3 sm:pt-4">
             <h4
               className={`text-xs text-terracotta font-medium mb-1.5 ${
                 isBn ? 'font-bn-text' : 'font-mono uppercase tracking-widest text-[10px]'
@@ -145,7 +148,7 @@ export const InspectDrawer: React.FC = () => {
                 : 'Official Administrative Record'}
             </h4>
             <p
-              className={`text-sm text-ink/90 dark:text-archival-bone leading-relaxed ${
+              className={`text-xs sm:text-sm text-ink/90 dark:text-archival-bone leading-relaxed break-words ${
                 isBn ? 'font-bn-text' : 'font-academic'
               }`}
             >
@@ -155,7 +158,7 @@ export const InspectDrawer: React.FC = () => {
 
           {/* Multi-Perspective Disputed Statistics (if applicable) */}
           {disputed && (
-            <div className="mt-5 p-3 bg-paper-tint dark:bg-archival-base border-l-2 border-terracotta">
+            <div className="mt-4 sm:mt-5 p-3 bg-paper-tint dark:bg-archival-base border-l-2 border-terracotta">
               <div className="flex items-center gap-1 text-terracotta font-medium text-xs mb-1.5">
                 <HelpCircle className="w-3.5 h-3.5" />
                 <span
@@ -193,7 +196,7 @@ export const InspectDrawer: React.FC = () => {
           )}
 
           {/* Primary Source Reference */}
-          <div className="mt-5 border border-archival dark:border-archival-border p-3 bg-paper-tint/50 dark:bg-archival-base">
+          <div className="mt-4 sm:mt-5 border border-archival dark:border-archival-border p-3 bg-paper-tint/50 dark:bg-archival-base">
             <div
               className={`text-xs text-ink/60 dark:text-archival-pencil mb-1 font-medium ${
                 isBn ? 'font-bn-text' : 'font-mono uppercase tracking-widest text-[10px]'
@@ -204,7 +207,7 @@ export const InspectDrawer: React.FC = () => {
                 : 'Official Citation & Gazette Source'}
             </div>
             <div
-              className={`text-xs text-ink dark:text-archival-bone font-medium ${
+              className={`text-xs text-ink dark:text-archival-bone font-medium break-words ${
                 isBn ? 'font-bn-text' : 'font-academic italic'
               }`}
             >
@@ -214,7 +217,7 @@ export const InspectDrawer: React.FC = () => {
         </div>
 
         {/* Drawer Footer Actions */}
-        <div className="mt-6 pt-3 border-t border-archival dark:border-archival-border flex items-center justify-between text-xs">
+        <div className="mt-5 sm:mt-6 pt-3 border-t border-archival dark:border-archival-border flex items-center justify-between text-xs gap-2">
           <button
             onClick={handleCopyLink}
             className={`inline-flex items-center gap-1.5 px-3 py-1.5 border border-archival dark:border-archival-border hover:bg-paper-tint dark:hover:bg-archival-surfaceHover transition-colors text-ink dark:text-archival-bone ${
@@ -229,7 +232,7 @@ export const InspectDrawer: React.FC = () => {
             ) : (
               <>
                 <Share2 className="w-3.5 h-3.5 text-ink/60 dark:text-archival-pencil" />
-                <span>{isBn ? 'রেকর্ড লিংক কপি করুন' : 'Copy Permastring'}</span>
+                <span>{isBn ? 'রেকর্ড লিংক কপি' : 'Copy Permastring'}</span>
               </>
             )}
           </button>

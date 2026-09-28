@@ -128,10 +128,10 @@ export const TimelineFeed: React.FC<TimelineFeedProps> = ({
     getScrollElement: () => parentRef.current,
     estimateSize: (index) => {
       const entry = feedEntries[index];
-      if (!entry) return 42;
-      if (entry.type === 'epoch') return 44;
+      if (!entry) return 48;
+      if (entry.type === 'epoch') return 48;
       const isExpanded = expandedRowIds[entry.event.id];
-      return isExpanded ? 180 : 42;
+      return isExpanded ? 200 : 54;
     },
     overscan: 10,
   });
@@ -143,7 +143,7 @@ export const TimelineFeed: React.FC<TimelineFeedProps> = ({
     }
   }, [locale, feedEntries.length, expandedRowIds, mounted, virtualizer]);
 
-  // Scroll to epoch when requested by VerticalEpochIndex
+  // Scroll to epoch when requested
   useEffect(() => {
     if (!scrollTargetEpochId) return;
 
@@ -189,17 +189,17 @@ export const TimelineFeed: React.FC<TimelineFeedProps> = ({
   if (feedEntries.length === 0) {
     return (
       <div className="max-w-2xl mx-auto py-24 px-6 text-center">
-        <div className="border border-archival dark:border-archival-border p-10 bg-paper-tint dark:bg-archival-surface inline-block shadow-xs">
+        <div className="border border-archival dark:border-archival-border p-8 sm:p-10 bg-paper-tint dark:bg-archival-surface inline-block shadow-xs">
           <SearchX className="w-10 h-10 text-terracotta mx-auto mb-3 stroke-1" />
           <h3
-            className={`text-2xl text-ink dark:text-archival-bone font-normal ${
+            className={`text-xl sm:text-2xl text-ink dark:text-archival-bone font-normal ${
               isBn ? 'font-bn-head' : 'font-headline'
             }`}
           >
             {isBn ? 'কোনো প্রাতিষ্ঠানিক নথি পাওয়া যায়নি' : 'No Official Records Found'}
           </h3>
           <p
-            className={`mt-2 text-sm text-ink/70 dark:text-archival-pencil max-w-md ${
+            className={`mt-2 text-xs sm:text-sm text-ink/70 dark:text-archival-pencil max-w-md ${
               isBn ? 'font-bn-text' : 'font-academic italic'
             }`}
           >
@@ -219,22 +219,22 @@ export const TimelineFeed: React.FC<TimelineFeedProps> = ({
     <div
       ref={parentRef}
       onScroll={handleScroll}
-      className="h-full flex-1 overflow-y-auto relative outline-none transition-all flex flex-col bg-paper dark:bg-archival-base"
+      className="h-full flex-1 overflow-y-auto relative outline-none transition-all flex flex-col bg-paper dark:bg-archival-base w-full max-w-full overflow-x-hidden"
       tabIndex={0}
       role="feed"
       aria-label="Chronological Tabular Archival Ledger"
     >
-      {/* Sticky Table Header for Tabular Ledger */}
-      <div className="sticky top-0 z-20 flex items-center px-3 sm:px-4 py-2 border-b border-archival dark:border-archival-border bg-paper-tint dark:bg-archival-surface text-[10px] sm:text-[11px] text-ink/65 dark:text-archival-pencil uppercase tracking-wider select-none shrink-0 shadow-2xs">
+      {/* ================= 1. DESKTOP STICKY HEADER (hidden md:flex) ================= */}
+      <div className="sticky top-0 z-20 hidden md:flex items-center px-4 py-2 border-b border-archival dark:border-archival-border bg-paper-tint dark:bg-archival-surface text-[11px] text-ink/65 dark:text-archival-pencil uppercase tracking-wider select-none shrink-0 shadow-2xs gap-3">
         <div
-          className={`w-[105px] sm:w-[125px] shrink-0 font-bold ${
+          className={`w-[130px] lg:w-[150px] shrink-0 font-bold ${
             isBn ? 'font-bn-text' : 'font-mono'
           }`}
         >
           {isBn ? 'তারিখ' : 'DATE'}
         </div>
         <div
-          className={`w-[100px] sm:w-[130px] shrink-0 hidden xs:block font-bold ${
+          className={`w-[110px] lg:w-[130px] shrink-0 font-bold ${
             isBn ? 'font-bn-text' : 'font-mono'
           }`}
         >
@@ -247,7 +247,7 @@ export const TimelineFeed: React.FC<TimelineFeedProps> = ({
         >
           {isBn ? 'প্রাতিষ্ঠানিক রেকর্ড বিবরণ' : 'OFFICIAL HISTORICAL RECORD'}
         </div>
-        <div className="w-8 sm:w-10 shrink-0 text-center">
+        <div className="w-10 shrink-0 text-center">
           <button
             onClick={() => {
               if (hasExpandedRows) {
@@ -256,7 +256,7 @@ export const TimelineFeed: React.FC<TimelineFeedProps> = ({
                 expandAllRows(feedEntries.filter((e) => e.type === 'event').map((e) => e.id));
               }
             }}
-            className="hover:text-ink dark:hover:text-archival-bone hover:underline text-[10px] font-bold text-ink/70 dark:text-archival-pencil"
+            className="hover:text-ink dark:hover:text-archival-bone hover:underline text-[10px] font-bold text-ink/70 dark:text-archival-pencil px-1"
             title={
               hasExpandedRows
                 ? isBn
@@ -270,6 +270,34 @@ export const TimelineFeed: React.FC<TimelineFeedProps> = ({
             {hasExpandedRows ? '−' : '+'}
           </button>
         </div>
+      </div>
+
+      {/* ================= 2. MOBILE STICKY HEADER (md:hidden flex) ================= */}
+      <div className="sticky top-0 z-20 md:hidden flex items-center justify-between px-3 py-1.5 border-b border-archival dark:border-archival-border bg-paper-tint dark:bg-archival-surface text-[10px] text-ink/65 dark:text-archival-pencil uppercase tracking-wider select-none shrink-0 shadow-2xs">
+        <span className={`font-bold ${isBn ? 'font-bn-text' : 'font-mono'}`}>
+          {isBn ? 'ঐতিহাসিক খতিয়ান (কালানুক্রমিক)' : 'ARCHIVAL LEDGER (CHRONOLOGICAL)'}
+        </span>
+        <button
+          onClick={() => {
+            if (hasExpandedRows) {
+              collapseAllRows();
+            } else {
+              expandAllRows(feedEntries.filter((e) => e.type === 'event').map((e) => e.id));
+            }
+          }}
+          className="hover:text-ink dark:hover:text-archival-bone text-xs font-bold text-terracotta px-2 py-0.5 border border-archival dark:border-archival-border bg-paper dark:bg-archival-base"
+          title={
+            hasExpandedRows
+              ? isBn
+                ? 'সব সংক্ষেপ করুন'
+                : 'Collapse All'
+              : isBn
+              ? 'সব বিস্তার করুন'
+              : 'Expand All'
+          }
+        >
+          {hasExpandedRows ? (isBn ? 'সব সংক্ষেপ' : 'Collapse') : (isBn ? 'সব বিস্তার' : 'Expand')}
+        </button>
       </div>
 
       {/* High-density Continuous Tabular Ledger Rows */}

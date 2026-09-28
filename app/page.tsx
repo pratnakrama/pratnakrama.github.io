@@ -109,15 +109,15 @@ export default function KalrekhaHomePage() {
       <InspectDrawer />
 
       {/* Neutral Archival Colophon / Compact Status Bar */}
-      <footer className="border-t border-archival dark:border-archival-border bg-paper-aged dark:bg-archival-surface py-2 px-4 sm:px-8 text-xs text-ink/70 dark:text-archival-pencil shrink-0 transition-colors duration-200">
-        <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
+      <footer className="border-t border-archival dark:border-archival-border bg-paper-aged dark:bg-archival-surface py-1.5 sm:py-2 px-3 sm:px-8 text-xs text-ink/70 dark:text-archival-pencil shrink-0 transition-colors duration-200 w-full max-w-full overflow-hidden">
+        <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-1 sm:gap-2">
           <div className="flex items-center gap-2">
-            <ScrollText className="w-3.5 h-3.5 text-terracotta" />
+            <ScrollText className="w-3.5 h-3.5 text-terracotta shrink-0" />
             <span
               className={`tracking-wider ${
                 isBn
-                  ? 'font-bn-text text-xs font-semibold'
-                  : 'font-mono uppercase font-bold text-[11px] text-ink dark:text-archival-bone'
+                  ? 'font-bn-text text-[11px] sm:text-xs font-semibold'
+                  : 'font-mono uppercase font-bold text-[10px] sm:text-[11px] text-ink dark:text-archival-bone'
               }`}
             >
               {isBn
@@ -157,7 +157,7 @@ export default function KalrekhaHomePage() {
             </span>
           </div>
 
-          <div className="text-center sm:text-right text-[11px] text-ink/60 dark:text-archival-pencil">
+          <div className="text-center sm:text-right text-[10px] sm:text-[11px] text-ink/60 dark:text-archival-pencil hidden sm:block">
             {isBn ? (
               <span className="font-bn-text">
                 সরকারি গেজেট, আইনসভা কার্যবিবরণী, শিলালিপি ও প্রত্নতাত্ত্বিক তথ্যের নিরপেক্ষ রেজিস্টার।

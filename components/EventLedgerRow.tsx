@@ -64,21 +64,21 @@ export const EventLedgerRow: React.FC<EventLedgerRowProps> = ({
           : 'bg-paper dark:bg-archival-base hover:bg-paper-tint/40 dark:hover:bg-archival-surfaceHover'
       }`}
     >
-      {/* ================= TIER 1: COMPACT SINGLE-LINE ROW ================= */}
-      <div className="flex items-center px-3 sm:px-4 py-2 min-h-[40px] text-xs gap-2 sm:gap-3">
-        {/* Column 1 (Fixed ~120px): Formatted Date (Strictly Purno Serif in Bengali, Monospace in English) */}
+      {/* ================= 1. DESKTOP ROW (md:flex, tabular layout) ================= */}
+      <div className="hidden md:flex items-center px-4 py-2 min-h-[40px] text-xs gap-3">
+        {/* Col 1 (Fixed ~140-160px): Formatted Date */}
         <div
-          className={`w-[105px] sm:w-[125px] shrink-0 text-[11px] sm:text-xs text-ink/80 dark:text-archival-pencil tracking-tight select-text cursor-text ${
+          className={`w-[130px] lg:w-[150px] shrink-0 text-xs text-ink/80 dark:text-archival-pencil tracking-tight select-text cursor-text ${
             isBn ? 'font-bn-text font-medium text-ink/90 dark:text-archival-bone' : 'font-mono'
           }`}
         >
           {dateDisplay}
         </div>
 
-        {/* Column 2 (Fixed ~130px): Small Muted Category Pill */}
-        <div className="w-[100px] sm:w-[130px] shrink-0 hidden xs:block select-none">
+        {/* Col 2 (Fixed ~120px): Category Tag */}
+        <div className="w-[110px] lg:w-[130px] shrink-0 select-none">
           <span
-            className={`inline-block px-1.5 py-0.5 text-[9px] sm:text-[10px] tracking-wider uppercase border border-archival dark:border-archival-border bg-paper-tint dark:bg-archival-surface text-ink/70 dark:text-archival-pencil truncate max-w-full ${
+            className={`inline-block px-1.5 py-0.5 text-[9px] lg:text-[10px] tracking-wider uppercase border border-archival dark:border-archival-border bg-paper-tint dark:bg-archival-surface text-ink/70 dark:text-archival-pencil truncate max-w-full ${
               isBn ? 'font-bn-text' : 'font-mono'
             }`}
           >
@@ -86,10 +86,10 @@ export const EventLedgerRow: React.FC<EventLedgerRowProps> = ({
           </span>
         </div>
 
-        {/* Column 3 (Flexible): Factual Headline (Typewriter DirtY in English, Purno Bold in Bengali timeline view) */}
+        {/* Col 3 (Flexible): Headline */}
         <div className="flex-1 min-w-0 pr-2">
           <span
-            className={`text-xs sm:text-[13px] text-ink dark:text-archival-bone block select-text cursor-text ${
+            className={`text-[13px] text-ink dark:text-archival-bone block select-text cursor-text ${
               isExpanded ? '' : 'truncate'
             } ${
               isBn
@@ -103,8 +103,8 @@ export const EventLedgerRow: React.FC<EventLedgerRowProps> = ({
           </span>
         </div>
 
-        {/* Column 4 (Fixed ~40px): Dedicated Subtle + / − Toggle Button */}
-        <div className="w-8 sm:w-10 shrink-0 flex justify-center items-center">
+        {/* Col 4 (Fixed 40px): Dedicated Expand Toggle */}
+        <div className="w-10 shrink-0 flex justify-center items-center">
           <button
             type="button"
             onClick={(e) => {
@@ -128,16 +128,76 @@ export const EventLedgerRow: React.FC<EventLedgerRowProps> = ({
         </div>
       </div>
 
+      {/* ================= 2. MOBILE STACKED BLOCK (md:hidden, touch-optimized) ================= */}
+      <div className="md:hidden relative p-3 text-xs">
+        {/* Pinned Top-Right Accessible 44x44px Tap Target */}
+        <div className="absolute top-1 right-1 z-10">
+          <button
+            type="button"
+            onClick={(e) => {
+              e.stopPropagation();
+              onToggle();
+            }}
+            className="w-11 h-11 flex items-center justify-center font-mono text-base font-bold text-ink/40 dark:text-archival-pencil hover:text-ink dark:hover:text-archival-bone active:scale-95 transition-all select-none"
+            title={
+              isExpanded
+                ? isBn
+                  ? 'সংক্ষেপ করুন'
+                  : 'Collapse'
+                : isBn
+                ? 'বিস্তার করুন'
+                : 'Expand'
+            }
+            aria-expanded={isExpanded}
+          >
+            {isExpanded ? '−' : '+'}
+          </button>
+        </div>
+
+        {/* Top Mini-Line: Date Stamp + Inline Category Tag */}
+        <div className="flex items-center gap-2 pr-11 mb-1.5 flex-wrap">
+          <span
+            className={`text-xs text-ink/75 dark:text-archival-pencil select-text cursor-text ${
+              isBn ? 'font-bn-text font-medium' : 'font-mono'
+            }`}
+          >
+            {dateDisplay}
+          </span>
+          <span
+            className={`inline-block px-1.5 py-0.2 text-[9px] uppercase tracking-wider border border-archival dark:border-archival-border bg-paper-tint dark:bg-archival-surface text-ink/65 dark:text-archival-pencil select-none ${
+              isBn ? 'font-bn-text' : 'font-mono'
+            }`}
+          >
+            {categoryLabel}
+          </span>
+        </div>
+
+        {/* Headline: Full text wrap without clipping (breathes across 1-2 lines) */}
+        <div className="pr-11">
+          <span
+            className={`text-[13px] leading-snug text-ink dark:text-archival-bone block select-text cursor-text break-words ${
+              isBn
+                ? isExpanded
+                  ? 'font-bn-head font-normal'
+                  : 'font-bn-text font-bold'
+                : 'font-typewriter font-normal tracking-wide'
+            }`}
+          >
+            {headline}
+          </span>
+        </div>
+      </div>
+
       {/* ================= TIER 2: INLINE ACCORDION EXPANSION ================= */}
       {isExpanded && (
         <div
           onClick={(e) => e.stopPropagation()}
-          className="px-3 sm:px-4 pb-4 pt-1 border-t border-archival/40 dark:border-archival-border bg-paper-tint/80 dark:bg-archival-surface text-xs sm:text-[13px] animate-in fade-in duration-150 select-text"
+          className="p-3 sm:px-4 sm:pb-4 sm:pt-2 border-t border-archival/40 dark:border-archival-border bg-paper-tint/80 dark:bg-archival-surface/50 text-xs sm:text-[13px] animate-in fade-in duration-150 select-text"
         >
           {/* Factual Record */}
-          <div className="pl-0 sm:pl-[125px] pr-2">
+          <div className="pl-0 md:pl-[130px] lg:pl-[150px] pr-1">
             <p
-              className={`text-ink/90 dark:text-archival-bone leading-relaxed select-text cursor-text ${
+              className={`text-ink/90 dark:text-archival-bone leading-relaxed select-text cursor-text break-words ${
                 isBn ? 'font-bn-text' : 'font-academic'
               }`}
             >
@@ -146,8 +206,8 @@ export const EventLedgerRow: React.FC<EventLedgerRowProps> = ({
 
             {/* Disputed Stats Table (if applicable) */}
             {disputed && (
-              <div className="mt-2.5 p-2 border border-archival dark:border-archival-border bg-paper dark:bg-archival-surfaceHover text-xs select-text">
-                <div className="flex items-center gap-1 text-terracotta font-medium mb-1 select-none">
+              <div className="mt-2.5 p-2.5 border border-archival dark:border-archival-border bg-paper dark:bg-archival-surfaceHover text-xs select-text">
+                <div className="flex items-center gap-1 text-terracotta font-medium mb-1.5 select-none">
                   <HelpCircle className="w-3.5 h-3.5" />
                   <span
                     className={
@@ -161,7 +221,7 @@ export const EventLedgerRow: React.FC<EventLedgerRowProps> = ({
                   {disputed.claims.map((claim, idx) => (
                     <div
                       key={idx}
-                      className="text-[11px] text-ink/75 dark:text-archival-bone select-text cursor-text"
+                      className="text-[11px] text-ink/75 dark:text-archival-bone select-text cursor-text break-words"
                     >
                       <span className="font-mono text-ink/50 dark:text-archival-pencil">
                         {claim.source}:
@@ -175,9 +235,9 @@ export const EventLedgerRow: React.FC<EventLedgerRowProps> = ({
               </div>
             )}
 
-            {/* Primary Source Ref & Tier 3 Off-Canvas Drawer Trigger */}
-            <div className="mt-3 pt-2 border-t border-archival/60 dark:border-archival-border flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-[11px]">
-              <div className="flex items-center gap-1.5 overflow-hidden text-ink/65 dark:text-archival-pencil select-text cursor-text">
+            {/* Primary Source Ref & Tier 3 Off-Canvas/Bottom Sheet Trigger */}
+            <div className="mt-3 pt-2.5 border-t border-archival/60 dark:border-archival-border flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-[11px]">
+              <div className="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-1.5 text-ink/65 dark:text-archival-pencil select-text cursor-text break-words">
                 <span
                   className={`text-[10px] uppercase font-mono text-ink/40 dark:text-archival-pencil/70 shrink-0 select-none ${
                     isBn ? 'font-bn-text' : ''
@@ -186,7 +246,7 @@ export const EventLedgerRow: React.FC<EventLedgerRowProps> = ({
                   {isBn ? 'প্রাতিষ্ঠানিক খতিয়ান:' : 'PRIMARY REF:'}
                 </span>
                 <span
-                  className={`truncate select-text cursor-text ${
+                  className={`select-text cursor-text break-words text-[11px] ${
                     isBn ? 'font-bn-text' : 'font-academic italic'
                   }`}
                 >
@@ -198,7 +258,7 @@ export const EventLedgerRow: React.FC<EventLedgerRowProps> = ({
               <button
                 type="button"
                 onClick={() => setInspectItemId(item.id)}
-                className={`inline-flex items-center gap-1 text-terracotta hover:underline font-semibold shrink-0 self-start sm:self-auto cursor-pointer select-none ${
+                className={`inline-flex items-center gap-1 text-terracotta hover:underline font-semibold shrink-0 self-start sm:self-auto cursor-pointer select-none py-1 sm:py-0 ${
                   isBn ? 'font-bn-text' : 'font-academic'
                 }`}
               >

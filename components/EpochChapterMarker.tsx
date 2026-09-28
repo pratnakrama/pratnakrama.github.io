@@ -30,9 +30,10 @@ export const EpochChapterMarker: React.FC<EpochChapterMarkerProps> = ({
   return (
     <div
       id={`epoch-${epoch.slug}`}
-      className="bg-paper-aged dark:bg-archival-surface border-y border-archival dark:border-archival-border px-3 sm:px-4 py-2 sm:py-2.5 flex items-center justify-between gap-3 text-ink dark:text-archival-bone select-text cursor-default my-0.5 transition-colors duration-200"
+      className="bg-paper-aged dark:bg-archival-surface border-y border-archival dark:border-archival-border px-3 sm:px-4 py-2 sm:py-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 sm:gap-3 text-ink dark:text-archival-bone select-text cursor-default my-0.5 transition-colors duration-200"
     >
-      <div className="flex items-center gap-2 sm:gap-3 min-w-0">
+      {/* Epoch Title & Number */}
+      <div className="flex items-center gap-2 sm:gap-3 min-w-0 flex-wrap sm:flex-nowrap">
         <span className="w-1.5 h-4 bg-terracotta shrink-0" />
         <span
           className={`text-[10px] sm:text-xs uppercase tracking-wider text-ink/60 dark:text-archival-pencil shrink-0 ${
@@ -41,9 +42,9 @@ export const EpochChapterMarker: React.FC<EpochChapterMarkerProps> = ({
         >
           {isBn ? `পর্ব ${toBengaliNumerals(chapterNumber)}` : `EPOCH ${roman}`}
         </span>
-        <span className="text-ink/30 dark:text-archival-borderLight">•</span>
+        <span className="text-ink/30 dark:text-archival-borderLight shrink-0">•</span>
         <h2
-          className={`text-xs sm:text-sm font-semibold truncate ${
+          className={`text-xs sm:text-sm font-semibold sm:truncate break-words ${
             isBn ? 'font-bn-head font-normal' : 'font-headline'
           }`}
         >
@@ -51,9 +52,10 @@ export const EpochChapterMarker: React.FC<EpochChapterMarkerProps> = ({
         </h2>
       </div>
 
-      <div className="flex items-center gap-2 shrink-0">
+      {/* Epoch Strata Marker & Period Date Range */}
+      <div className="flex items-center gap-2 shrink-0 pl-3.5 sm:pl-0">
         <span
-          className={`text-[10px] text-terracotta font-medium hidden md:inline ${
+          className={`text-[10px] text-terracotta font-medium ${
             isBn ? 'font-bn-text' : 'font-mono'
           }`}
         >

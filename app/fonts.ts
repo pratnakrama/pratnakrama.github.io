@@ -73,3 +73,32 @@ export const typewriterDirtyFont = localFont({
   fallback: ['Courier New', 'monospace', 'serif'],
 });
 
+export const typewriterRevoFont = localFont({
+  src: [
+    {
+      path: '../fonts/typewriter/Revo/TypewriterRevo-Regular.ttf',
+      weight: '400',
+      style: 'normal',
+    },
+    {
+      path: '../fonts/typewriter/Revo/TypewriterRevo-Bold.ttf',
+      weight: '700',
+      style: 'normal',
+    },
+    {
+      path: '../fonts/typewriter/Revo/TypewriterRevo-RegularItalic.ttf',
+      weight: '400',
+      style: 'italic',
+    },
+    {
+      path: '../fonts/typewriter/Revo/TypewriterRevo-BoldItalic.ttf',
+      weight: '700',
+      style: 'italic',
+    },
+  ],
+  variable: '--font-typewriter-revo',
+  display: 'swap',
+  fallback: ['Courier New', 'monospace', 'serif'],
+});
+
+

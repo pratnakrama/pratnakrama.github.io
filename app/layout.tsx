@@ -1,5 +1,12 @@
 import type { Metadata } from 'next';
-import { instrumentSerif, academicSerif, purnoFont, shokuntolaFont, typewriterDirtyFont } from './fonts';
+import {
+  instrumentSerif,
+  academicSerif,
+  purnoFont,
+  shokuntolaFont,
+  typewriterDirtyFont,
+  typewriterRevoFont,
+} from './fonts';
 import './globals.css';
 
 export const metadata: Metadata = {
@@ -27,7 +34,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${instrumentSerif.variable} ${academicSerif.variable} ${purnoFont.variable} ${shokuntolaFont.variable} ${typewriterDirtyFont.variable}`}
+      className={`${instrumentSerif.variable} ${academicSerif.variable} ${purnoFont.variable} ${shokuntolaFont.variable} ${typewriterDirtyFont.variable} ${typewriterRevoFont.variable}`}
     >
       <body className="min-h-screen bg-paper text-ink dark:bg-archival-base dark:text-archival-bone font-serif antialiased selection:bg-terracotta selection:text-paper transition-colors duration-200">
         {children}

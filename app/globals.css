@@ -45,10 +45,23 @@ body {
   font-family: var(--font-academic-serif), Georgia, Cambria, "Times New Roman", Times, serif;
 }
 
-/* Typewriter DirtY Font for Gazettes & Official Brand — NEVER overridden by locale */
+/* Typewriter Revo Font for Clean Editorial Gazettes & Headlines — NEVER overridden by locale */
 .font-typewriter,
 [class*="font-typewriter"] {
+  font-family: var(--font-typewriter-revo), var(--font-typewriter-dirty), "Courier New", monospace !important;
+}
+
+.font-typewriter-dirty {
   font-family: var(--font-typewriter-dirty), "Courier New", monospace !important;
+}
+
+/* Touch-optimized horizontal scrolling without scrollbars */
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
+.scrollbar-none {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
 }
 
 /* Bengali Headings: Shokuntola is un-bolded display font — NEVER overridden */
