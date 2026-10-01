@@ -30,6 +30,7 @@ export const TimelineFeed: React.FC<TimelineFeedProps> = ({
     locale,
     activeEpochId,
     setActiveEpochId,
+    selectedDomain,
     selectedCategory,
     searchQuery,
     expandedRowIds,
@@ -47,10 +48,16 @@ export const TimelineFeed: React.FC<TimelineFeedProps> = ({
     setMounted(true);
   }, []);
 
-  // Filter events based on active category and search query
+  const currentDomainFilter = selectedDomain || selectedCategory;
+
+  // Filter events based on active domain and search query (indexing headlines AND tags)
   const filteredEvents = useMemo(() => {
     return TIMELINE_EVENTS.filter((item) => {
-      if (selectedCategory && item.category !== selectedCategory) {
+      if (
+        currentDomainFilter &&
+        item.domain !== currentDomainFilter &&
+        item.category !== currentDomainFilter
+      ) {
         return false;
       }
 
@@ -70,16 +77,21 @@ export const TimelineFeed: React.FC<TimelineFeedProps> = ({
           item.date.displayBn.toLowerCase().includes(q) ||
           (item.date.iso && item.date.iso.toLowerCase().includes(q));
 
-        const catMatch = item.category.toLowerCase().includes(q);
+        const domainMatch =
+          item.domain.toLowerCase().includes(q) ||
+          (item.category && item.category.toLowerCase().includes(q));
 
-        if (!enMatch && !bnMatch && !catMatch) {
+        const tagMatch =
+          Boolean(item.tags && item.tags.some((tag) => tag.toLowerCase().includes(q)));
+
+        if (!enMatch && !bnMatch && !domainMatch && !tagMatch) {
           return false;
         }
       }
 
       return true;
     });
-  }, [selectedCategory, searchQuery]);
+  }, [currentDomainFilter, searchQuery]);
 
   useEffect(() => {
     if (onFilteredCountChange) {
@@ -93,13 +105,13 @@ export const TimelineFeed: React.FC<TimelineFeedProps> = ({
 
     EPOCH_BANDS.forEach((epoch, epochIndex) => {
       const epochEvents = filteredEvents.filter((ev) => {
-        if (epoch.id === 'epoch-lithic') {
+        if (epoch.id === 'epoch-prehistoric' || (epoch.startYear < 0 && epoch.endYear <= -1000)) {
           return ev.sortKey <= -1000;
         }
         return ev.sortKey >= epoch.startYear && ev.sortKey < epoch.endYear;
       });
 
-      if (epochEvents.length > 0 || (!selectedCategory && !searchQuery.trim())) {
+      if (epochEvents.length > 0 || (!currentDomainFilter && !searchQuery.trim())) {
         entries.push({
           type: 'epoch',
           epoch,
@@ -120,28 +132,49 @@ export const TimelineFeed: React.FC<TimelineFeedProps> = ({
     });
 
     return entries;
-  }, [filteredEvents, selectedCategory, searchQuery]);
+  }, [filteredEvents, currentDomainFilter, searchQuery]);
 
   // TanStack Virtualizer configuration for dynamic archival ledger rows
   const virtualizer = useVirtualizer({
     count: feedEntries.length,
     getScrollElement: () => parentRef.current,
     estimateSize: (index) => {
+      const isMobile = typeof window !== 'undefined' ? window.innerWidth < 768 : false;
       const entry = feedEntries[index];
-      if (!entry) return 48;
-      if (entry.type === 'epoch') return 48;
+      if (!entry) return isMobile ? 80 : 48;
+      if (entry.type === 'epoch') return isMobile ? 70 : 48;
       const isExpanded = expandedRowIds[entry.event.id];
-      return isExpanded ? 200 : 54;
+      if (isExpanded) return isMobile ? 240 : 180;
+      return isMobile ? 80 : 48;
+    },
+    getItemKey: (index) => {
+      const entry = feedEntries[index];
+      if (!entry) return index;
+      const isExpanded = entry.type === 'event' && expandedRowIds[entry.event.id];
+      return `${entry.id}-${locale}-${isExpanded ? 'exp' : 'col'}`;
     },
     overscan: 10,
   });
 
-  // Remeasure when expanded rows change, language toggles, or count updates
+  // Force virtualizer to discard cached heights and recalculate all active elements
   useEffect(() => {
     if (mounted) {
       virtualizer.measure();
+      const rafId = requestAnimationFrame(() => {
+        virtualizer.measure();
+      });
+      return () => cancelAnimationFrame(rafId);
     }
-  }, [locale, feedEntries.length, expandedRowIds, mounted, virtualizer]);
+  }, [locale, expandedRowIds, feedEntries.length, mounted, virtualizer]);
+
+  // Recalculate measurements on window resize (e.g. orientation changes, viewport adjustments)
+  useEffect(() => {
+    const handleResize = () => {
+      virtualizer.measure();
+    };
+    window.addEventListener('resize', handleResize);
+    return () => window.removeEventListener('resize', handleResize);
+  }, [virtualizer]);
 
   // Scroll to epoch when requested
   useEffect(() => {
@@ -219,7 +252,7 @@ export const TimelineFeed: React.FC<TimelineFeedProps> = ({
     <div
       ref={parentRef}
       onScroll={handleScroll}
-      className="h-full flex-1 overflow-y-auto relative outline-none transition-all flex flex-col bg-paper dark:bg-archival-base w-full max-w-full overflow-x-hidden"
+      className="h-full flex-1 overflow-y-auto relative outline-none flex flex-col bg-paper dark:bg-archival-base w-full max-w-full overflow-x-hidden transition-colors duration-200"
       tabIndex={0}
       role="feed"
       aria-label="Chronological Tabular Archival Ledger"
@@ -316,6 +349,7 @@ export const TimelineFeed: React.FC<TimelineFeedProps> = ({
               key={virtualRow.key}
               ref={virtualizer.measureElement}
               data-index={virtualRow.index}
+              className="w-full h-auto min-h-fit"
               style={{
                 position: 'absolute',
                 top: 0,

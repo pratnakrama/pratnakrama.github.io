@@ -11,12 +11,18 @@ interface EventLedgerRowProps {
   onToggle: () => void;
 }
 
-const CATEGORY_COMPACT_LABELS: Record<TimelineEntry['category'], { en: string; bn: string }> = {
-  epigraphy: { en: 'EPIGRAPHY', bn: 'লিপি ও মুদ্রা' },
-  legislation: { en: 'LEGISLATION', bn: 'আইন ও প্রজ্ঞাপন' },
-  conflict: { en: 'CONFLICT', bn: 'সামরিক পদক্ষেপ' },
-  demography_disaster: { en: 'DISASTER', bn: 'জনমিতি/দুর্যোগ' },
-  treaty_border: { en: 'BOUNDARY', bn: 'চুক্তি ও সীমানা' },
+const DOMAIN_COMPACT_LABELS: Record<string, { en: string; bn: string }> = {
+  polity_law: { en: 'POLITY & LAW', bn: 'রাষ্ট্র ও আইন' },
+  conflict_society: { en: 'CONFLICT', bn: 'সংঘাত ও সমাজ' },
+  economy_infrastructure: { en: 'ECONOMY', bn: 'অর্থনীতি' },
+  ecology_health: { en: 'ECOLOGY', bn: 'পরিবেশ' },
+  culture_thought: { en: 'CULTURE', bn: 'সংস্কৃতি' },
+  // Compatibility fallback
+  epigraphy: { en: 'CULTURE', bn: 'সংস্কৃতি' },
+  legislation: { en: 'POLITY & LAW', bn: 'রাষ্ট্র ও আইন' },
+  conflict: { en: 'CONFLICT', bn: 'সংঘাত ও সমাজ' },
+  demography_disaster: { en: 'ECOLOGY', bn: 'পরিবেশ' },
+  treaty_border: { en: 'POLITY & LAW', bn: 'রাষ্ট্র ও আইন' },
 };
 
 export const EventLedgerRow: React.FC<EventLedgerRowProps> = ({
@@ -34,9 +40,10 @@ export const EventLedgerRow: React.FC<EventLedgerRowProps> = ({
     : item.data.en.primarySourceRef;
   const dateDisplay = isBn ? item.date.displayBn : item.date.displayEn;
 
-  const categoryLabel = isBn
-    ? CATEGORY_COMPACT_LABELS[item.category]?.bn
-    : CATEGORY_COMPACT_LABELS[item.category]?.en;
+  const domainKey = item.domain || item.category || 'polity_law';
+  const domainLabel = isBn
+    ? DOMAIN_COMPACT_LABELS[domainKey]?.bn || domainKey
+    : DOMAIN_COMPACT_LABELS[domainKey]?.en || domainKey;
 
   const disputed = isBn ? item.disputedStats?.bn : item.disputedStats?.en;
 
@@ -58,14 +65,14 @@ export const EventLedgerRow: React.FC<EventLedgerRowProps> = ({
   return (
     <div
       onClick={handleRowClick}
-      className={`border-b border-archival dark:border-archival-border transition-colors cursor-default select-text group ${
+      className={`h-auto min-h-fit w-full border-b border-archival dark:border-archival-border transition-colors cursor-default select-text group ${
         isExpanded
           ? 'bg-paper-tint/60 dark:bg-archival-surface'
           : 'bg-paper dark:bg-archival-base hover:bg-paper-tint/40 dark:hover:bg-archival-surfaceHover'
       }`}
     >
       {/* ================= 1. DESKTOP ROW (md:flex, tabular layout) ================= */}
-      <div className="hidden md:flex items-center px-4 py-2 min-h-[40px] text-xs gap-3">
+      <div className="hidden md:flex items-center px-4 py-2.5 h-auto min-h-fit text-xs gap-3 w-full">
         {/* Col 1 (Fixed ~140-160px): Formatted Date */}
         <div
           className={`w-[130px] lg:w-[150px] shrink-0 text-xs text-ink/80 dark:text-archival-pencil tracking-tight select-text cursor-text ${
@@ -82,7 +89,7 @@ export const EventLedgerRow: React.FC<EventLedgerRowProps> = ({
               isBn ? 'font-bn-text' : 'font-mono'
             }`}
           >
-            {categoryLabel}
+            {domainLabel}
           </span>
         </div>
 
@@ -129,7 +136,7 @@ export const EventLedgerRow: React.FC<EventLedgerRowProps> = ({
       </div>
 
       {/* ================= 2. MOBILE STACKED BLOCK (md:hidden, touch-optimized) ================= */}
-      <div className="md:hidden relative p-3 text-xs">
+      <div className="md:hidden relative p-3 h-auto min-h-fit text-xs w-full">
         {/* Pinned Top-Right Accessible 44x44px Tap Target */}
         <div className="absolute top-1 right-1 z-10">
           <button
@@ -157,18 +164,18 @@ export const EventLedgerRow: React.FC<EventLedgerRowProps> = ({
         {/* Top Mini-Line: Date Stamp + Inline Category Tag */}
         <div className="flex items-center gap-2 pr-11 mb-1.5 flex-wrap">
           <span
-            className={`text-xs text-ink/75 dark:text-archival-pencil select-text cursor-text ${
+            className={`text-xs text-ink/75 dark:text-archival-pencil select-text cursor-text shrink-0 ${
               isBn ? 'font-bn-text font-medium' : 'font-mono'
             }`}
           >
             {dateDisplay}
           </span>
           <span
-            className={`inline-block px-1.5 py-0.2 text-[9px] uppercase tracking-wider border border-archival dark:border-archival-border bg-paper-tint dark:bg-archival-surface text-ink/65 dark:text-archival-pencil select-none ${
+            className={`inline-block px-1.5 py-0.5 text-[9px] uppercase tracking-wider border border-archival dark:border-archival-border bg-paper-tint dark:bg-archival-surface text-ink/65 dark:text-archival-pencil select-none shrink-0 ${
               isBn ? 'font-bn-text' : 'font-mono'
             }`}
           >
-            {categoryLabel}
+            {domainLabel}
           </span>
         </div>
 
@@ -192,7 +199,7 @@ export const EventLedgerRow: React.FC<EventLedgerRowProps> = ({
       {isExpanded && (
         <div
           onClick={(e) => e.stopPropagation()}
-          className="p-3 sm:px-4 sm:pb-4 sm:pt-2 border-t border-archival/40 dark:border-archival-border bg-paper-tint/80 dark:bg-archival-surface/50 text-xs sm:text-[13px] animate-in fade-in duration-150 select-text"
+          className="h-auto min-h-fit p-3 sm:px-4 sm:pb-4 sm:pt-2.5 border-t border-archival/40 dark:border-archival-border bg-paper-tint/80 dark:bg-archival-surface/50 text-xs sm:text-[13px] animate-in fade-in duration-150 select-text w-full"
         >
           {/* Factual Record */}
           <div className="pl-0 md:pl-[130px] lg:pl-[150px] pr-1">
@@ -262,7 +269,7 @@ export const EventLedgerRow: React.FC<EventLedgerRowProps> = ({
                   isBn ? 'font-bn-text' : 'font-academic'
                 }`}
               >
-                <span>{isBn ? 'নথি বিবরণ ↗' : 'Examine Full Record ↗'}</span>
+                <span>{isBn ? 'নথি বিবরণ' : 'Examine Full Record'}</span>
                 <ArrowUpRight className="w-3.5 h-3.5" />
               </button>
             </div>

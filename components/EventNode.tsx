@@ -19,7 +19,13 @@ interface EventNodeProps {
   index: number;
 }
 
-const CATEGORY_ICONS: Record<TimelineEntry['category'], React.ReactNode> = {
+const CATEGORY_ICONS: Record<string, React.ReactNode> = {
+  polity_law: <Scale className="w-3.5 h-3.5" />,
+  conflict_society: <ShieldAlert className="w-3.5 h-3.5" />,
+  economy_infrastructure: <Compass className="w-3.5 h-3.5" />,
+  ecology_health: <Users className="w-3.5 h-3.5" />,
+  culture_thought: <FileText className="w-3.5 h-3.5" />,
+  // Legacy aliases
   epigraphy: <Compass className="w-3.5 h-3.5" />,
   legislation: <Scale className="w-3.5 h-3.5" />,
   conflict: <ShieldAlert className="w-3.5 h-3.5" />,
@@ -38,7 +44,8 @@ export const EventNode: React.FC<EventNodeProps> = ({ item }) => {
     : item.data.en.primarySourceRef;
   const dateDisplay = isBn ? item.date.displayBn : item.date.displayEn;
 
-  const categoryObj = CATEGORY_CONFIG.find((c) => c.id === item.category);
+  const domainKey = item.domain || item.category;
+  const categoryObj = CATEGORY_CONFIG.find((c) => c.id === domainKey);
   const categoryLabel = isBn ? categoryObj?.bn : categoryObj?.en;
 
   const disputed = isBn ? item.disputedStats?.bn : item.disputedStats?.en;
@@ -70,7 +77,7 @@ export const EventNode: React.FC<EventNodeProps> = ({ item }) => {
 
           {/* Category Classification */}
           <div className="flex items-center gap-1.5 text-terracotta text-[11px] font-medium">
-            {CATEGORY_ICONS[item.category]}
+            {CATEGORY_ICONS[domainKey]}
             <span className={isBn ? 'font-bn-text' : 'font-mono uppercase tracking-wider'}>
               {categoryLabel}
             </span>

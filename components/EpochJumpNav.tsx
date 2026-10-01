@@ -49,7 +49,7 @@ export const EpochJumpNav: React.FC<EpochJumpNavProps> = ({ onSelectEpoch }) => 
                   />
                   <span
                     className={`text-xs ${
-                      isBn ? 'font-bn-text' : 'font-academic font-medium'
+                      isBn ? 'font-bn-text italic' : 'font-academic italic font-medium'
                     }`}
                   >
                     {isBn ? epoch.title.bn : epoch.title.en}

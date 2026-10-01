@@ -61,7 +61,7 @@ export const VerticalEpochIndex: React.FC<VerticalEpochIndexProps> = ({
 
               <span
                 className={`text-xs leading-snug truncate ${
-                  isBn ? 'font-bn-text' : 'font-academic'
+                  isBn ? 'font-bn-text italic' : 'font-academic italic'
                 } ${
                   isActive
                     ? 'text-ink dark:text-archival-bone font-semibold'

@@ -55,6 +55,8 @@ const config: Config = {
         headline: ["var(--font-instrument-serif)", "Georgia", "serif"],
         academic: ["var(--font-academic-serif)", "Georgia", "Cambria", "serif"],
         typewriter: ["var(--font-typewriter-dirty)", "Courier New", "monospace"],
+        title: ["var(--font-instrument-sans)", "system-ui", "sans-serif"],
+        "instrument-sans": ["var(--font-instrument-sans)", "system-ui", "sans-serif"],
         "bn-head": ["var(--font-shokuntola)", "var(--font-purno)", "serif"],
         "bn-text": ["var(--font-purno)", "serif"],
       },

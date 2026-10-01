@@ -2,8 +2,8 @@
 
 import React, { useRef, useEffect, useState } from 'react';
 import { useTimelineStore } from '@/store/useTimelineStore';
-import { EPOCH_BANDS } from '@/data/timeline-events';
-import { Category } from '@/types/timeline';
+import { EPOCH_BANDS, MACRO_DOMAINS } from '@/data/timeline-events';
+import { Category, MacroDomain } from '@/types/timeline';
 import { Search, X, ChevronDown, Info, Sun, Moon } from 'lucide-react';
 
 interface MastheadProps {
@@ -11,13 +11,14 @@ interface MastheadProps {
   onSelectEpoch?: (epochId: string) => void;
 }
 
-export const CATEGORY_CONFIG: { id: Category; en: string; bn: string }[] = [
-  { id: 'epigraphy', en: 'Epigraphy & Numismatics', bn: 'লিপি ও মুদ্রা' },
-  { id: 'legislation', en: 'Legislation & Decrees', bn: 'আইন ও প্রজ্ঞাপন' },
-  { id: 'conflict', en: 'Conflict & Operations', bn: 'সংঘাত ও পদক্ষেপ' },
-  { id: 'demography_disaster', en: 'Demography & Disasters', bn: 'জনমিতি ও দুর্যোগ' },
-  { id: 'treaty_border', en: 'Treaties & Boundaries', bn: 'চুক্তি ও সীমানা' },
-];
+// Backwards-compatibility export
+export const CATEGORY_CONFIG: { id: Category; en: string; bn: string }[] = MACRO_DOMAINS.filter(
+  (d) => d.id !== 'all'
+).map((d) => ({
+  id: d.id,
+  en: d.en,
+  bn: d.bn,
+}));
 
 export const Masthead: React.FC<MastheadProps> = ({
   onScrollToTop,
@@ -30,6 +31,8 @@ export const Masthead: React.FC<MastheadProps> = ({
     toggleTheme,
     activeEpochId,
     setActiveEpochId,
+    selectedDomain,
+    setSelectedDomain,
     selectedCategory,
     setSelectedCategory,
     searchQuery,
@@ -100,7 +103,7 @@ export const Masthead: React.FC<MastheadProps> = ({
               কালরেখা
             </span>
           ) : (
-            <span className="font-typewriter font-normal text-[15px] tracking-wider text-ink dark:text-archival-bone leading-none uppercase">
+            <span className="font-instrument-sans font-bold text-[15px] tracking-wider text-ink dark:text-archival-bone leading-none uppercase">
               KALREKHA
             </span>
           )}
@@ -121,25 +124,22 @@ export const Masthead: React.FC<MastheadProps> = ({
             )}
           </button>
 
-          {/* Minimal Category Filter Dropdown */}
+          {/* Minimal Domain Filter Dropdown */}
           <div className="relative">
             <select
-              value={selectedCategory || 'all'}
+              value={selectedDomain || 'all'}
               onChange={(e) => {
                 const val = e.target.value;
-                setSelectedCategory(val === 'all' ? null : (val as Category));
+                setSelectedDomain(val === 'all' ? null : (val as MacroDomain));
               }}
-              className={`h-8 pl-1.5 pr-4 text-[11px] bg-paper-tint dark:bg-archival-surface border border-archival dark:border-archival-border text-ink dark:text-archival-bone cursor-pointer focus:outline-none appearance-none max-w-[82px] truncate ${
+              className={`h-8 pl-1.5 pr-4 text-[11px] bg-paper-tint dark:bg-archival-surface border border-archival dark:border-archival-border text-ink dark:text-archival-bone cursor-pointer focus:outline-none appearance-none max-w-[90px] truncate ${
                 isBn ? 'font-bn-text' : 'font-mono'
               }`}
-              aria-label="Filter by category"
+              aria-label="Filter by domain"
             >
-              <option value="all">
-                {isBn ? 'সকল' : 'All'}
-              </option>
-              {CATEGORY_CONFIG.map((cat) => (
-                <option key={cat.id} value={cat.id}>
-                  {isBn ? cat.bn : cat.en}
+              {MACRO_DOMAINS.map((domain) => (
+                <option key={domain.id} value={domain.id}>
+                  {isBn ? domain.bn : domain.en}
                 </option>
               ))}
             </select>
@@ -226,14 +226,14 @@ export const Masthead: React.FC<MastheadProps> = ({
                 <span className="text-ink/30 dark:text-archival-borderLight text-xs leading-none select-none">
                   /
                 </span>
-                <span className="font-typewriter font-normal text-base sm:text-[18px] tracking-wider text-ink/50 dark:text-archival-pencil group-hover:text-ink/75 dark:group-hover:text-archival-bone transition-colors leading-none uppercase">
+                <span className="font-instrument-sans font-bold text-base sm:text-[18px] tracking-wider text-ink/50 dark:text-archival-pencil group-hover:text-ink/75 dark:group-hover:text-archival-bone transition-colors leading-none uppercase">
                   KALREKHA
                 </span>
               </div>
             ) : (
               /* English Primary: KALREKHA / কালরেখা */
               <div className="flex items-center gap-1.5 leading-none">
-                <span className="font-typewriter font-normal text-base sm:text-[18px] tracking-wider text-ink dark:text-archival-bone transition-colors leading-none uppercase">
+                <span className="font-instrument-sans font-bold text-base sm:text-[18px] tracking-wider text-ink dark:text-archival-bone transition-colors leading-none uppercase">
                   KALREKHA
                 </span>
                 <span className="text-ink/30 dark:text-archival-borderLight text-xs leading-none select-none">
@@ -279,27 +279,24 @@ export const Masthead: React.FC<MastheadProps> = ({
           </div>
         </div>
 
-        {/* Right Controls: Category Dropdown, Language Switch [ EN | বাং ], Theme Switch, About Button */}
+        {/* Right Controls: Domain Dropdown, Language Switch [ EN | বাং ], Theme Switch, About Button */}
         <div className="flex items-center gap-2 shrink-0">
-          {/* Minimal Category Filter Dropdown */}
+          {/* Minimal Domain Filter Dropdown */}
           <div className="relative">
             <select
-              value={selectedCategory || 'all'}
+              value={selectedDomain || 'all'}
               onChange={(e) => {
                 const val = e.target.value;
-                setSelectedCategory(val === 'all' ? null : (val as Category));
+                setSelectedDomain(val === 'all' ? null : (val as MacroDomain));
               }}
               className={`h-8 pl-2.5 pr-6 text-xs bg-paper-tint dark:bg-archival-surface border border-archival dark:border-archival-border text-ink dark:text-archival-bone cursor-pointer focus:outline-none focus:border-ink/80 dark:focus:border-archival-bone appearance-none hover:bg-paper dark:hover:bg-archival-surfaceHover transition-colors ${
                 isBn ? 'font-bn-text' : 'font-mono'
               }`}
-              aria-label="Filter by category"
+              aria-label="Filter by domain"
             >
-              <option value="all">
-                {isBn ? 'শ্রেণি: সকল' : 'Category: All'}
-              </option>
-              {CATEGORY_CONFIG.map((cat) => (
-                <option key={cat.id} value={cat.id}>
-                  {isBn ? cat.bn : cat.en}
+              {MACRO_DOMAINS.map((domain) => (
+                <option key={domain.id} value={domain.id}>
+                  {isBn ? domain.bn : domain.en}
                 </option>
               ))}
             </select>
@@ -392,7 +389,7 @@ export const Masthead: React.FC<MastheadProps> = ({
               )}
               <button
                 onClick={() => handleEpochClick(epoch.id)}
-                className={`snap-start shrink-0 h-full inline-flex items-center text-[11px] sm:text-xs transition-colors border-b-2 ${
+                className={`snap-start shrink-0 h-full inline-flex items-center whitespace-nowrap text-[11px] sm:text-xs transition-colors border-b-2 ${
                   isActive
                     ? 'text-terracotta border-terracotta font-semibold'
                     : 'text-ink/65 dark:text-archival-pencil hover:text-ink dark:hover:text-archival-bone border-transparent font-normal'

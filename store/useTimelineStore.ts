@@ -1,5 +1,5 @@
 import { create } from 'zustand';
-import { Locale, Category } from '@/types/timeline';
+import { Locale, Category, MacroDomain } from '@/types/timeline';
 
 export type Theme = 'light' | 'dark';
 
@@ -7,7 +7,8 @@ interface TimelineState {
   locale: Locale;
   theme: Theme;
   activeEpochId: string | null;
-  selectedCategory: Category | null;
+  selectedDomain: MacroDomain | null;
+  selectedCategory: Category | null; // Compatibility alias
   searchQuery: string;
   inspectItemId: string | null;
   isNavbarCollapsed: boolean;
@@ -20,6 +21,7 @@ interface TimelineState {
   setTheme: (theme: Theme) => void;
   toggleTheme: () => void;
   setActiveEpochId: (id: string | null) => void;
+  setSelectedDomain: (domain: MacroDomain | null) => void;
   setSelectedCategory: (category: Category | null) => void;
   setSearchQuery: (query: string) => void;
   setInspectItemId: (id: string | null) => void;
@@ -33,7 +35,8 @@ interface TimelineState {
 export const useTimelineStore = create<TimelineState>((set) => ({
   locale: 'en',
   theme: 'dark', // Default to the newly implemented archival matte dark mode
-  activeEpochId: 'epoch-lithic',
+  activeEpochId: 'epoch-prehistoric',
+  selectedDomain: null,
   selectedCategory: null,
   searchQuery: '',
   inspectItemId: null,
@@ -48,7 +51,13 @@ export const useTimelineStore = create<TimelineState>((set) => ({
   toggleTheme: () =>
     set((state) => ({ theme: state.theme === 'light' ? 'dark' : 'light' })),
   setActiveEpochId: (id) => set({ activeEpochId: id }),
-  setSelectedCategory: (category) => set({ selectedCategory: category }),
+  setSelectedDomain: (domain) =>
+    set({ selectedDomain: domain, selectedCategory: domain }),
+  setSelectedCategory: (category) =>
+    set({
+      selectedCategory: category,
+      selectedDomain: category as MacroDomain | null,
+    }),
   setSearchQuery: (query) => set({ searchQuery: query }),
   setInspectItemId: (id) => set({ inspectItemId: id }),
   setIsNavbarCollapsed: (collapsed) => set({ isNavbarCollapsed: collapsed }),

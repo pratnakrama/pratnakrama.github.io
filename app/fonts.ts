@@ -1,5 +1,12 @@
 import localFont from 'next/font/local';
-import { Instrument_Serif, EB_Garamond } from 'next/font/google';
+import { Instrument_Sans, Instrument_Serif, EB_Garamond } from 'next/font/google';
+
+export const instrumentSans = Instrument_Sans({
+  subsets: ['latin'],
+  display: 'swap',
+  variable: '--font-instrument-sans',
+  fallback: ['system-ui', 'sans-serif'],
+});
 
 export const instrumentSerif = Instrument_Serif({
   weight: '400',

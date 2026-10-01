@@ -1,11 +1,39 @@
 export type Granularity = 'epoch' | 'year' | 'exact_date';
 
-export type Category =
-  | 'epigraphy'
-  | 'legislation'
-  | 'conflict'
-  | 'demography_disaster'
-  | 'treaty_border';
+export type MacroDomain =
+  | 'polity_law'             // State, Law & Administration / রাষ্ট্র, আইন ও শাসন
+  | 'conflict_society'       // Conflict, Rights & Movements / সংঘাত, অধিকার ও গণপরিসর
+  | 'economy_infrastructure' // Production, Trade & Infrastructure / অর্থনীতি, উৎপাদন ও অবকাঠামো
+  | 'ecology_health'          // Environment, River Systems & Public Health / পরিবেশ, নদী ও জনস্বাস্থ্য
+  | 'culture_thought';       // Culture, Knowledge & Intellectual Formations / সংস্কৃতি, জ্ঞান ও বৌদ্ধিক রূপান্তর
+
+// Backwards compatibility alias
+export type Category = MacroDomain | string;
+
+export interface ArchivalDossier {
+  en: {
+    documentTitle: string; // Official instrument name (e.g., "Proclamation of 8 November 1975...")
+    signatoryAuthority?: string; // Signatory / Authority
+    verbatimExcerpt: string; // Operative legal decree, treaty clause, or epigraphic inscription
+    excerptLanguage?: string; // e.g. "English", "Sanskrit (Brahmi script)", "Persian", "Bengali"
+    institutionalOutcomes?: string[]; // Direct factual consequences
+    repositoryProvenance: string; // Institutional repository name & registration number
+    catalogNumber?: string; // e.g., "NAB-LEG/1975-NOV-08"
+    archiveUrl?: string; // External digitized scan URL if available
+    chicagoCitation: string; // Formatted Chicago-style citation
+  };
+  bn: {
+    documentTitle: string;
+    signatoryAuthority?: string;
+    verbatimExcerpt: string;
+    excerptLanguage?: string;
+    institutionalOutcomes?: string[];
+    repositoryProvenance: string;
+    catalogNumber?: string;
+    archiveUrl?: string;
+    chicagoCitation: string;
+  };
+}
 
 export interface TimelineEntry {
   id: string;
@@ -21,7 +49,9 @@ export interface TimelineEntry {
     displayBn: string; // "২১ ফেব্রুয়ারি ১৯৫২" / "আনু. খ্রিস্টপূর্ব ৪৫০–১০০"
   };
 
-  category: Category;
+  domain: MacroDomain; // Primary single-select filter
+  tags: string[]; // Flexible cross-cutting identifiers (e.g. ['epigraphy', 'cinema', 'labor'])
+  category?: Category; // Deprecated backwards-compatibility alias
 
   // Factual payload: Dry, unembellished statements
   data: {
@@ -36,6 +66,9 @@ export interface TimelineEntry {
       primarySourceRef: string;
     };
   };
+
+  // Exclusive Deep-Dive Archival Dossier
+  dossier?: ArchivalDossier;
 
   // Optional multi-perspective contested counts or disputed stats
   disputedStats?: {

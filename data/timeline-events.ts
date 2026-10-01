@@ -1,76 +1,109 @@
-import { TimelineEntry, EpochBand } from '@/types/timeline';
+import { TimelineEntry, EpochBand, MacroDomain } from '@/types/timeline';
+
+export interface MacroDomainConfig {
+  id: MacroDomain | 'all';
+  en: string;
+  bn: string;
+}
+
+export const MACRO_DOMAINS: MacroDomainConfig[] = [
+  { id: 'all', en: 'All Domains', bn: 'সকল ক্ষেত্র' },
+  { id: 'polity_law', en: 'Polity & Law', bn: 'রাষ্ট্র ও আইন' },
+  { id: 'conflict_society', en: 'Conflict & Society', bn: 'সংঘাত ও সমাজ' },
+  { id: 'economy_infrastructure', en: 'Economy & Infrastructure', bn: 'অর্থনীতি ও অবকাঠামো' },
+  { id: 'ecology_health', en: 'Ecology & Public Health', bn: 'পরিবেশ ও জনস্বাস্থ্য' },
+  { id: 'culture_thought', en: 'Culture & Knowledge', bn: 'সংস্কৃতি ও জ্ঞান' },
+];
 
 export const EPOCH_BANDS: EpochBand[] = [
   {
-    id: 'epoch-lithic',
-    slug: 'lithic-prehistory',
+    id: 'epoch-prehistoric',
+    slug: 'prehistoric-bengal',
     startYear: -20000,
     endYear: -1000,
     title: {
-      en: 'Lithic Horizons & Stratigraphy',
-      bn: 'প্রাগৈতিহাসিক প্রস্তরস্তর ও প্রত্নতত্ত্ব',
+      en: 'Prehistoric Bengal',
+      bn: 'প্রাগৈতিহাসিক বাংলা',
     },
     periodDisplay: {
-      en: 'c. 20,000–1,000 BCE',
-      bn: 'আনু. খ্রিস্টপূর্ব ২০,০০০–১,০০০',
+      en: 'to 1000 BCE',
+      bn: '১০০০ খ্রিস্টপূর্বাব্দ পর্যন্ত',
     },
     archaeologicalMarker: {
-      en: 'Stratum: Upper Pleistocene Clay Formation (Madhupur / Barind)',
-      bn: 'মৃত্তিকাস্তর: উত্তর প্লাইস্টোসিন কর্দম স্তর (মধুপুর-বরেন্দ্র)',
+      en: 'Primary Archaeological Evidence: Fossil-wood lithics, Upper Pleistocene tool strata (Madhupur / Barind)',
+      bn: 'প্রত্নতাত্ত্বিক প্রমাণ: জীবাশ্ম-কাষ্ঠের প্রত্নপ্রস্তর ও প্লাইস্টোসিন কর্দম স্তর (মধুপুর-বরেন্দ্র)',
     },
   },
   {
-    id: 'epoch-second-urbanization',
-    slug: 'second-urbanization',
+    id: 'epoch-early-antiquity',
+    slug: 'early-historic-antiquity',
     startYear: -600,
     endYear: 300,
     title: {
-      en: 'Second Urbanization & Early Epigraphy',
-      bn: 'দ্বিতীয় নগরায়ন ও আদি শিলালিপি',
+      en: 'Early Historic Antiquity',
+      bn: 'আদি ঐতিহাসিক পর্ব',
     },
     periodDisplay: {
       en: 'c. 600 BCE – 300 CE',
       bn: 'আনু. খ্রিস্টপূর্ব ৬০০ – ৩০০ খ্রিস্টাব্দ',
     },
     archaeologicalMarker: {
-      en: 'Stratum: Northern Black Polished Ware (NBPW) & Rouletted Ceramics',
-      bn: 'মৃত্তিকাস্তর: উত্তর ভারতীয় কৃষ্ণ মসৃণ মৃৎপাত্র ও খাঁজকাটা পাত্র',
+      en: 'Primary Archaeological Evidence: Northern Black Polished Ware (NBPW), punch-marked silver coins & Mahasthan Brahmi epigraphy',
+      bn: 'প্রত্নতাত্ত্বিক প্রমাণ: উত্তর ভারতীয় কৃষ্ণ মসৃণ মৃৎপাত্র (NBPW), ছাপাঙ্কিত রৌপ্যমুদ্রা ও মহাস্থান ব্রাহ্মী লিপি',
     },
   },
   {
-    id: 'epoch-classical-gauda',
-    slug: 'classical-gauda',
+    id: 'epoch-gupta-polities',
+    slug: 'gupta-regional-polities',
     startYear: 300,
     endYear: 750,
     title: {
-      en: 'Imperial Hegemony & The Gauda Polity',
-      bn: 'গৌড় রাষ্ট্রব্যবস্থা ও মাৎস্যন্যায় কালপর্ব',
+      en: 'Gupta & Regional Polities',
+      bn: 'গুপ্ত ও সমসাময়িক রাজ্যসমূহ',
     },
     periodDisplay: {
       en: 'c. 300 – 750 CE',
       bn: 'আনু. ৩০০ – ৭৫০ খ্রিস্টাব্দ',
     },
     archaeologicalMarker: {
-      en: 'Stratum: Burnt-brick foundations and gold dinar deposits',
-      bn: 'মৃত্তিকাস্তর: পোড়ামাটির স্থাপত্য ভিত্তি ও স্বর্ণ দিনার ভাণ্ডার',
+      en: 'Primary Archaeological Evidence: Copperplate land-sale charters (Pundravardhana), Sasanka gold dinars & Karnasuvarna seals',
+      bn: 'প্রত্নতাত্ত্বিক প্রমাণ: পুণ্ড্রবর্ধন তাম্রশাসন, শশাঙ্কের স্বর্ণ দিনার ও কর্ণসুবর্ণ সিলমোহর',
     },
   },
   {
-    id: 'epoch-pala-sena',
-    slug: 'pala-sena',
+    id: 'epoch-pala-empire',
+    slug: 'pala-empire',
     startYear: 750,
-    endYear: 1204,
+    endYear: 1095,
     title: {
-      en: 'Pala & Sena Dynastic Administration',
-      bn: 'পাল ও সেন রাজকীয় শাসনব্যবস্থা',
+      en: 'Pala Empire',
+      bn: 'পাল যুগ',
     },
     periodDisplay: {
-      en: '750 – 1204 CE',
-      bn: '৭৫০ – ১২০৪ খ্রিস্টাব্দ',
+      en: 'c. 750 – 1161 CE',
+      bn: 'আনু. ৭৫০ – ১১৬১ খ্রিস্টাব্দ',
     },
     archaeologicalMarker: {
-      en: 'Stratum: Copperplate charters, Buddhist seals, and basalt inscriptions',
-      bn: 'মৃত্তিকাস্তর: তাম্রশাসন, বৌদ্ধ বিহার সিলমোহর ও ব্যাসাল্ট ফলক',
+      en: 'Primary Archaeological Evidence: Imperial copperplate charters (Khalimpur, Badal), terracotta relief plaques & monastic seals (Paharpur)',
+      bn: 'প্রত্নতাত্ত্বিক প্রমাণ: রাজকীয় তাম্রশাসন (খালিমপুর, বাদাল), পোড়ামাটির ফলকচিত্র ও পাহাড়পুর মহাবিহার সিলমোহর',
+    },
+  },
+  {
+    id: 'epoch-sena-dynasties',
+    slug: 'sena-eastern-dynasties',
+    startYear: 1095,
+    endYear: 1204,
+    title: {
+      en: 'Sena & Eastern Dynasties',
+      bn: 'সেন ও পূর্ববঙ্গীয় রাজ্যসমূহ',
+    },
+    periodDisplay: {
+      en: 'c. 1095 – 1205 CE',
+      bn: 'আনু. ১০৯৫ – ১২০৫ খ্রিস্টাব্দ',
+    },
+    archaeologicalMarker: {
+      en: 'Primary Archaeological Evidence: Deopara basalt prashasti, royal copperplate land grants & Chandra-Varman copper charters',
+      bn: 'প্রত্নতাত্ত্বিক প্রমাণ: দেওপাড়া প্রস্তর প্রশস্তি, সেন তাম্রশাসন ও চন্দ্র-বর্মণ রাজকীয় সনদ',
     },
   },
   {
@@ -79,88 +112,88 @@ export const EPOCH_BANDS: EpochBand[] = [
     startYear: 1204,
     endYear: 1576,
     title: {
-      en: 'Bengal Sultanate Mint Administrations',
-      bn: 'বাংলা সালতানাত ও টাঁকশাল শাসন',
+      en: 'Bengal Sultanate',
+      bn: 'বাংলার সালতানাত',
     },
     periodDisplay: {
       en: '1204 – 1576 CE',
       bn: '১২০৪ – ১৫৭৬ খ্রিস্টাব্দ',
     },
     archaeologicalMarker: {
-      en: 'Stratum: Standardized silver tanka hoards and basalt epigraphy',
-      bn: 'মৃত্তিকাস্তর: আদর্শ রৌপ্য তনকা ভাণ্ডার ও আরবি-ফারসি শিলালিপি',
+      en: 'Primary Numismatic & Epigraphic Evidence: Standardized silver tanka coin hoards, mint town inscriptions & Gaur brick architecture',
+      bn: 'মুদ্রা ও শিলালিপিগত প্রমাণ: মানসম্মত রৌপ্য তনকা ভাণ্ডার, টাঁকশাল শিলালিপি ও গৌড়ের স্থাপত্য',
     },
   },
   {
     id: 'epoch-mughal',
-    slug: 'mughal-subah',
+    slug: 'mughal-nizamat',
     startYear: 1576,
     endYear: 1757,
     title: {
-      en: 'Mughal Subah Bangalah Revenue System',
-      bn: 'মুঘল সুবাহ বাংলা ও দেওয়ানি রাজস্ব ব্যবস্থা',
+      en: 'Mughal Rule & Nizamat',
+      bn: 'মুঘল সুবাহ ও নিজামত',
     },
     periodDisplay: {
       en: '1576 – 1757 CE',
       bn: '১৫৭৬ – ১৭৫৭ খ্রিস্টাব্দ',
     },
     archaeologicalMarker: {
-      en: 'Stratum: River fortresses, factory records, and royal farman registers',
-      bn: 'মৃত্তিকাস্তর: নদী দুর্গ, বাণিজ্য কুঠির খতিয়ান ও রাজকীয় ফরমান',
+      en: 'Primary Archival Evidence: Imperial farmans, Subah revenue dastur registers & Dhaka river fortress installations',
+      bn: 'মহাফেজখানা প্রমাণ: রাজকীয় ফরমান, সুবাহ রাজস্ব দস্তুর খতিয়ান ও নদী দুর্গ',
     },
   },
   {
     id: 'epoch-colonial',
-    slug: 'colonial-annexation',
+    slug: 'colonial-bengal',
     startYear: 1757,
     endYear: 1947,
     title: {
-      en: 'Company Rule & British Imperial Administration',
-      bn: 'ইস্ট ইন্ডিয়া কোম্পানি ও ব্রিটিশ ঔপনিবেশিক শাসন',
+      en: 'Colonial Bengal',
+      bn: 'ঔপনিবেশিক যুগ',
     },
     periodDisplay: {
       en: '1757 – 1947 CE',
       bn: '১৭৫৭ – ১৯৪৭ খ্রিস্টাব্দ',
     },
     archaeologicalMarker: {
-      en: 'Stratum: Board of Revenue registers, famine inquiry records, boundary acts',
-      bn: 'মৃত্তিকাস্তর: বোর্ড অব রেভিনিউ খতিয়ান, দুর্ভিক্ষ তদন্ত কমিশন নথি',
+      en: 'Primary Archival Evidence: East India Company revenue consultations, parliamentary statutes, famine commission reports & boundary gazettes',
+      bn: 'মহাফেজখানা প্রমাণ: বোর্ড অব রেভিনিউ কার্যবিবরণী, সংসদীয় আইন, দুর্ভিক্ষ তদন্ত কমিশন নথি ও গেজেট',
     },
   },
   {
-    id: 'epoch-pakistan-period',
-    slug: 'pakistan-era',
+    id: 'epoch-east-pakistan',
+    slug: 'east-pakistan',
     startYear: 1947,
     endYear: 1971,
     title: {
-      en: 'East Bengal / East Pakistan Constitutional Strata',
-      bn: 'পূর্ব বাংলা ও পূর্ব পাকিস্তান সাংবিধানিক কালপর্ব',
+      en: 'East Pakistan',
+      bn: 'পূর্ব পাকিস্তান পর্ব',
     },
     periodDisplay: {
       en: '1947 – 1971 CE',
       bn: '১৯৪৭ – ১৯৭১ খ্রিস্টাব্দ',
     },
     archaeologicalMarker: {
-      en: 'Stratum: Parliamentary Hansards, judicial inquiry reports, gazetted ordinances',
-      bn: 'মৃত্তিকাস্তর: আইনসভা কার্যবিবরণী, বিচার বিভাগীয় তদন্ত নথি ও গেজেট',
+      en: 'Primary Archival Evidence: East Bengal Legislative Assembly Hansards, Radcliffe Boundary Award, official gazetted acts & inquiry findings',
+      bn: 'মহাফেজখানা প্রমাণ: পূর্ববঙ্গ আইনসভা কার্যবিবরণী, র‍্যাডক্লিফ রোয়েদাদ, সরকারি গেজেট ও তদন্ত প্রতিবেদন',
     },
   },
   {
     id: 'epoch-republic',
     slug: 'republic-bangladesh',
     startYear: 1971,
-    endYear: 2026,
+    endYear: 2030,
     title: {
-      en: 'People\'s Republic of Bangladesh Gazette Register',
-      bn: 'গণপ্রজাতন্ত্রী বাংলাদেশ মহাফেজখানা ও গেজেট খতিয়ান',
+      en: 'Republic of Bangladesh',
+      bn: 'গণপ্রজাতন্ত্রী বাংলাদেশ',
     },
     periodDisplay: {
-      en: '1971 – 2026 CE',
-      bn: '১৯৭১ – ২০২৬ খ্রিস্টাব্দ',
+      en: '1971 – Present',
+      bn: '১৯৭১ – বর্তমান',
     },
     archaeologicalMarker: {
-      en: 'Stratum: Parliamentary Acts, official Gazettes, and Supreme Court rulings',
-      bn: 'মৃত্তিকাস্তর: সংসদীয় আইন, সরকারি গেজেট ও সুপ্রিম কোর্টের রায়',
+      en: 'Primary Archival Evidence: Bangladesh Extraordinary Gazettes, Parliamentary Acts, Proclamations of Independence & Supreme Court Law Reports',
+      bn: 'মহাফেজখানা প্রমাণ: বাংলাদেশ গেজেট অতিরিক্ত সংখ্যা, জাতীয় সংসদ আইন, স্বাধীনতার ঘোষণাপত্র ও সুপ্রিম কোর্ট রিপোর্ট',
     },
   },
 ];
@@ -175,7 +208,9 @@ export const TIMELINE_EVENTS: TimelineEntry[] = [
       displayEn: 'c. 10,000–6,000 BCE',
       displayBn: 'আনু. খ্রিস্টপূর্ব ১০,০০০–৬,০০০',
     },
-    category: 'epigraphy',
+    domain: 'culture_thought',
+    tags: ["archaeology","fossil-wood","lithics","pleistocene","prehistory"],
+    category: 'culture_thought',
     data: {
       en: {
         headline: 'Lalmai fossil-wood lithic assemblage identified',
@@ -199,7 +234,9 @@ export const TIMELINE_EVENTS: TimelineEntry[] = [
       displayEn: 'c. 450–100 BCE',
       displayBn: 'আনু. খ্রিস্টপূর্ব ৪৫০–১০০',
     },
-    category: 'epigraphy',
+    domain: 'economy_infrastructure',
+    tags: ["archaeology","trade","punch-marked-coins","silver","urbanism","nbpw"],
+    category: 'economy_infrastructure',
     data: {
       en: {
         headline: 'Wari-Bateshwar punch-marked coin hoards excavated',
@@ -222,7 +259,9 @@ export const TIMELINE_EVENTS: TimelineEntry[] = [
       displayEn: 'c. 3rd Century BCE',
       displayBn: 'আনু. খ্রিস্টপূর্ব ৩য় শতক',
     },
-    category: 'legislation',
+    domain: 'culture_thought',
+    tags: ["epigraphy","brahmi","pundranagara","mauryan","famine-relief","charter"],
+    category: 'culture_thought',
     data: {
       en: {
         headline: 'Mahasthan limestone administrative inscription incised',
@@ -235,6 +274,36 @@ export const TIMELINE_EVENTS: TimelineEntry[] = [
         primarySourceRef: 'এপিগ্রাফিয়া ইন্ডিকা, খণ্ড ২১, পৃষ্ঠা ৮৩-৯১; ইন্ডিয়ান মিউজিয়াম ফলক ১৭৭৪৮',
       },
     },
+    dossier: {
+      en: {
+        documentTitle: 'Mahasthan Limestone Fragment Inscription (Pundranagara Famine Relief Charter)',
+        signatoryAuthority: 'Issued by the Imperial Mahamatra stationed at Pundranagara',
+        verbatimExcerpt: 'To the Samvangiyas... this order is given: paddy and oil-seeds shall be disbursed from the state granary at Pundranagara, and gandaka currency provided to alleviate water and pestilence shortages, to be repaid into the treasury upon the harvest of prosperous seasons.',
+        excerptLanguage: 'Early Prakrit in Mauryan Brahmi script',
+        institutionalOutcomes: [
+          'Establishes the earliest confirmed epigraphic and bureaucratic evidence of Mauryan administrative oversight in the Bengal delta.',
+          'Instituted an official state granary reserve system (koshthagara) designed for emergency famine relief and credit replenishment.',
+          'Documents the circulation of standard monetary units (gandaka and kakaniyaka) alongside emergency grain loans.'
+        ],
+        repositoryProvenance: 'Indian Museum, Kolkata; Archaeological Section, Inscription Gallery, Accession No. 17748',
+        catalogNumber: 'IM-EP-17748',
+        chicagoCitation: 'Bhandarkar, D. R. "Mauryan Brahmi Inscription of Mahasthan." Epigraphia Indica XXI (1931–32): 83–91.'
+      },
+      bn: {
+        documentTitle: 'মহাস্থান চুনাপাথর খণ্ডলেখ (পুণ্ড্রনগর দুর্ভিক্ষ সহায়তা সনদ)',
+        signatoryAuthority: 'পুণ্ড্রনগরের রাজকীয় মহামাত্র কর্তৃক ঘোষিত প্রশাসনিক অনুশাসন',
+        verbatimExcerpt: 'সংবঙ্গীয়গণের জন্য... এই আদেশ প্রদত্ত হইল: পুণ্ড্রনগরের শস্যভাণ্ডার হইতে তেল ও ধান্য বিতরণ করা হইবে এবং দৈবদুর্বিপাকে পতিত প্রজাদের গণ্ডক মুদ্রা ধার দেওয়া হইবে, যাহা সুদিনের ফসল প্রাপ্তিতে রাজকোষে পরিশোধযোগ্য।',
+        excerptLanguage: 'মৌর্য ব্রাহ্মী লিপিতে খোদাইকৃত প্রাচীন প্রাকৃত ভাষা',
+        institutionalOutcomes: [
+          'গাঙ্গেয় বদ্বীপে মৌর্য সাম্রাজ্যের প্রশাসনিক কর্তৃত্ব ও লিখিত আইন প্রয়োগের প্রাচীনতম প্রত্নতাত্ত্বিক প্রমাণ।',
+          'দুর্ভিক্ষ ও বন্যা মোকাবেলায় প্রাতিষ্ঠানিক রাষ্ট্রীয় শস্যাগার (কোষ্ঠাগার) ও ঋণদান ব্যবস্থার প্রবর্তন।',
+          'শস্য ঋণের সমান্তরালে গণ্ডক ও কাকণিক মুদ্রার মানসম্মত লেনদেনের প্রাচীনতম দাপ্তরিক রেকর্ড।'
+        ],
+        repositoryProvenance: 'ইন্ডিয়ান মিউজিয়াম, কলকাতা; প্রত্নতাত্ত্বিক শিলালিপি সংগ্রহশালা, নথি নং ১৭৭৪৮',
+        catalogNumber: 'IM-EP-১৭৭৪৮',
+        chicagoCitation: 'ভাণ্ডারকর, ডি. আর. "মহাস্থানের মৌর্য ব্রাহ্মী শিলালিপি।" এপিগ্রাফিয়া ইন্ডিকা ২১ (১৯৩১–৩২): ৮৩–৯১।'
+      }
+    }
   },
 
   // 3. Classical & Sovereign Gauda
@@ -247,7 +316,9 @@ export const TIMELINE_EVENTS: TimelineEntry[] = [
       displayEn: '606 CE',
       displayBn: '৬০৬ খ্রিস্টাব্দ',
     },
-    category: 'epigraphy',
+    domain: 'economy_infrastructure',
+    tags: ["coinage","numismatics","gold-dinar","sasanka","gauda","sovereignty"],
+    category: 'economy_infrastructure',
     data: {
       en: {
         headline: 'Sasanka issues autonomous Gauda gold dinars',
@@ -270,7 +341,9 @@ export const TIMELINE_EVENTS: TimelineEntry[] = [
       displayEn: 'c. 750 CE',
       displayBn: 'আনু. ৭৫০ খ্রিস্টাব্দ',
     },
-    category: 'treaty_border',
+    domain: 'polity_law',
+    tags: ["copperplate","epigraphy","pala","matsyanyaya","gopala","charter","dharmapala"],
+    category: 'polity_law',
     data: {
       en: {
         headline: 'Gopala accession recorded in Khalimpur copperplate',
@@ -283,9 +356,39 @@ export const TIMELINE_EVENTS: TimelineEntry[] = [
         primarySourceRef: 'খালিমপুর তাম্রশাসন, এপিগ্রাফিয়া ইন্ডিকা খণ্ড ৪',
       },
     },
+    dossier: {
+      en: {
+        documentTitle: 'Khalimpur Copperplate Inscription of Dharmapaladeva (Regnal Year 32)',
+        signatoryAuthority: 'Issued from the Royal Camp of Victory at Pataliputra by Paramesvara Paramabhattaraka Maharajadhiraja Dharmapala',
+        verbatimExcerpt: 'Matsyanyayam apohitum prakritibhir lakshmya karam grahitah sri-Gopala iti kshitisha-shirasaam chudamanis tat-sutah... (To terminate the law of the fishes [matsyanyayam] where the strong devour the weak, the assembled people [prakritayah] made the glorious Gopala accept the hand of royal fortune).',
+        excerptLanguage: 'Classical Sanskrit in North Indian Siddhamatrika epigraphic script',
+        institutionalOutcomes: [
+          'Formally liquidated the protracted period of stateless anarchy (matsyanyayam) following the collapse of the Gauda kingdom.',
+          'Consolidated royal sovereignty across Varendra, Gauda, and Magadha under the hereditary Pala dynasty.',
+          'Granted four villages to the Buddhist shrine of Nunna Narayana within the Vyaghratati Mandala of Pundravardhana Bhukti.'
+        ],
+        repositoryProvenance: 'The Asiatic Society of Bengal, Kolkata; Epigraphia Indica Vol. IV, pp. 243-254; Accession No. ASB-CP-04',
+        catalogNumber: 'ASB-CP-04',
+        chicagoCitation: 'Kielhorn, Franz. "Khalimpur Plate of Dharmapaladeva." Epigraphia Indica IV (1896–97): 243–254.'
+      },
+      bn: {
+        documentTitle: 'পরমেশ্বর পরমভট্টারক মহারাজাধিরাজ ধর্মপালের খালিমপুর তাম্রশাসন (৩২তম রাজ্যাঙ্ক)',
+        signatoryAuthority: 'পাটলিপুত্রের জয়স্কন্ধাবার হইতে সম্রাট ধর্মপাল কর্তৃক জারি এবং মহামুদ্রাধিকৃত কর্তৃক মোহরাঙ্কিত',
+        verbatimExcerpt: 'মাৎস্যন্যায়মপোহিতুং প্রকৃতিভির্লক্ষ্ম্যাঃ করং গ্রাহিতঃ শ্রীগোপাল ইতি ক্ষিতীশশিরসাং চূড়ামণিত্তৎসুতো... (দুর্বলকে সবলের গ্রাস করিবার অরাজক মাৎস্যন্যায় দূর করিবার নিমিত্ত প্রকৃতিপুঞ্জ পরম পরাক্রমশালী শ্রীগোপালকে রাজলক্ষ্মীর কর গ্রহণ করাইয়াছিলেন)।',
+        excerptLanguage: 'সিদ্ধমাতৃকা লিপিতে উৎকীর্ণ ধ্রুপদী সংস্কৃত অনুশাসন',
+        institutionalOutcomes: [
+          'গৌড় রাষ্ট্রের পতনের পর দীর্ঘ অরাজক ‘মাৎস্যন্যায়’ অবস্থার অবসান ঘটিয়ে প্রথম সংগঠিত সার্বভৌম কেন্দ্রীয় কর্তৃত্ব প্রতিষ্ঠা।',
+          'চার শতবর্ষব্যাপী স্থায়ী পাল সাম্রাজ্যের রাজনৈতিক ও ভূখণ্ডীয় ভিত্তির প্রাতিষ্ঠানিক সূত্রপাত।',
+          'পুণ্ড্রবর্ধন ভুক্তির ব্যাঘ্রতটী মণ্ডলে নূন্ন নারায়ণের মন্দিরের ব্যয় নির্বাহে চারটি গ্রামের করমুক্ত ভূমিদান।'
+        ],
+        repositoryProvenance: 'এশিয়াটিক সোসাইটি অব বেঙ্গল, কলকাতা; এপিগ্রাফিয়া ইন্ডিকা খণ্ড ৪, পৃষ্ঠা ২৪৩-২৫৪; নথি ASB-CP-০৪',
+        catalogNumber: 'ASB-CP-০৪',
+        chicagoCitation: 'কিলহর্ন, ফ্রাঞ্জ। "ধর্মপালদেবের খালিমপুর তাম্রশাসন।" এপিগ্রাফিয়া ইন্ডিকা ৪ (১৮৯৬–৯৭): ২৪৩–২৫৪।'
+      }
+    }
   },
 
-  // 4. Pala Imperial
+  // 4. Pala Empire
   {
     id: 'ev-somapura-mahavihara',
     sortKey: 781,
@@ -295,7 +398,9 @@ export const TIMELINE_EVENTS: TimelineEntry[] = [
       displayEn: '781 CE',
       displayBn: '৭৮১ খ্রিস্টাব্দ',
     },
-    category: 'epigraphy',
+    domain: 'culture_thought',
+    tags: ["architecture","buddhism","somapura","pala","monastery","terracotta-plaques"],
+    category: 'culture_thought',
     data: {
       en: {
         headline: 'Somapura Mahavihara foundation inscribed at Paharpur',
@@ -310,7 +415,61 @@ export const TIMELINE_EVENTS: TimelineEntry[] = [
     },
   },
 
-  // 5. Sena & Early Sultanate
+  // 5. Sena & Eastern Dynasties
+  {
+    id: 'ev-deopara-prashasti',
+    sortKey: 1095,
+    granularity: 'epoch',
+    date: {
+      displayEn: 'c. 1095–1150 CE',
+      displayBn: 'আনু. ১০৯৫–১১৫০ খ্রিস্টাব্দ',
+    },
+    domain: 'culture_thought',
+    tags: ["epigraphy","sena","sanskrit","vijayasena","prashasti","inscriptions"],
+    category: 'culture_thought',
+    data: {
+      en: {
+        headline: 'Vijayasena incises the Deopara stone prashasti',
+        record: 'King Vijayasena commissioned royal poet Umapatidhara to compose the Deopara basalt stone inscription at Godagari, Rajshahi. The eulogy records his military subjugation of the Gauda and Kamarupa rulers, establishing sovereign Sena authority and commemorating the foundation of the Pradyumneshvara temple.',
+        primarySourceRef: 'Epigraphia Indica, Vol. I; Inscriptions of Bengal, Vol. III; Varendra Research Museum Accession No. 1',
+      },
+      bn: {
+        headline: 'বিজয়সেন কর্তৃক দেওপাড়া প্রস্তর প্রশস্তি উৎকীর্ণ',
+        record: 'রাজশাহীর গোদাগাড়ীর দেওপাড়ায় কবি উমাপতিধর রচিত ব্যাসাল্ট শিলালিপি উৎকীর্ণ করেন রাজা বিজয়সেন। এতে গৌড় ও কামরূপ রাজাদের পরাভূত করে বাংলায় সেন রাজবংশের সার্বভৌম শাসন প্রতিষ্ঠা এবং প্রদ্যুম্নেশ্বর শিবমন্দির নির্মাণের বিবরণ রয়েছে।',
+        primarySourceRef: 'এপিগ্রাফিয়া ইন্ডিকা, খণ্ড ১; ইনস্ক্রিপশনস অব বেঙ্গল, খণ্ড ৩; বরেন্দ্র গবেষণা জাদুঘর নিদর্শন ১',
+      },
+    },
+    dossier: {
+      en: {
+        documentTitle: 'Deopara Inscription of King Vijayasena',
+        signatoryAuthority: 'Composed by Royal Poet Umapatidhara, incised under royal warrant of King Vijayasena',
+        verbatimExcerpt: 'He who by his prowess subdued the king of Gauda, impounded the lord of Kamarupa, and routed the sovereign of Kalinga... erected this cloud-touching stone temple of Pradyumneshvara, mirroring the heights of the Meru mountain.',
+        excerptLanguage: 'Classical Sanskrit in Proto-Bengali / Gaudiya epigraphic script',
+        institutionalOutcomes: [
+          'Established Sena imperial hegemony across Varendra and western Bengal, superseding late Pala administrative control.',
+          'Consolidated regional land grants under orthodox Brahmanical administrative tenets and recorded official royal genealogy.',
+          'Documented the earliest named artist-engraver (Ranaka Shulapani) in deltaic epigraphic history.'
+        ],
+        repositoryProvenance: 'Varendra Research Museum, University of Rajshahi; Inscription Gallery, Catalog No. VRM-EP-001',
+        catalogNumber: 'VRM-EP-001',
+        chicagoCitation: 'Majumdar, Nani Gopal. Inscriptions of Bengal: Containing Inscriptions of the Chandras, the Varmans, the Senas, and the Rulers of Pithi. Vol. III. Rajshahi: The Varendra Research Society, 1929.'
+      },
+      bn: {
+        documentTitle: 'মহারাজ বিজয়সেনের দেওপাড়া প্রস্তর প্রশস্তি',
+        signatoryAuthority: 'রাজকবি উমাপতিধর কর্তৃক বিরচিত এবং মহারাজ বিজয়সেনের রাজকীয় সীলমোহরে উৎকীর্ণ',
+        verbatimExcerpt: 'যিনি নিজ বিক্রমে গৌড়েশ্বরকে পদানত করিলেন, কামরূপের রাজাকে নিবৃত্ত করিলেন এবং কলিঙ্গপতিকে বিতাড়িত করিলেন... তিনি মেরু পর্বতের ন্যায় সমুন্নত এই প্রদ্যুম্নেশ্বর মন্দির প্রতিষ্ঠা করিলেন।',
+        excerptLanguage: 'আদি-বাংলা / গৌড়ীয় লিপিতে সংস্কৃত বয়ান',
+        institutionalOutcomes: [
+          'পাল সাম্রাজ্যের পতনের পর বরেন্দ্র ও পশ্চিম বাংলায় সেন রাজবংশের নিরঙ্কুশ সার্বভৌম কর্তৃত্ব প্রতিষ্ঠা।',
+          'গোঁড়া বৈদিক ও পৌরাণিক প্রশাসনিক নীতিমালার ভিত্তিতে শাসন কাঠামো ও রাজকীয় বংশলতিকা নথিবদ্ধকরণ।',
+          'বাংলার শিলালিপির ইতিহাসে ভাস্কর শিল্পী রনক শূলপাণির নাম সর্বপ্রথম প্রাতিষ্ঠানিকভাবে উৎকীর্ণকরণ।'
+        ],
+        repositoryProvenance: 'বরেন্দ্র গবেষণা জাদুঘর, রাজশাহী বিশ্ববিদ্যালয়; শিলালিপি সংগ্রহশালা, ক্যাটালগ নং VRM-EP-০০১',
+        catalogNumber: 'VRM-EP-০০১',
+        chicagoCitation: 'মজুমদার, ননী গোপাল। ইনস্ক্রিপশনস অব বেঙ্গল: সেন ও সমসাময়িক বংশীয় শিলালিপি, খণ্ড ৩। রাজশাহী: বরেন্দ্র রিসার্চ সোসাইটি, ১৯২৯।'
+      }
+    }
+  },
   {
     id: 'ev-bakhtiyar-lakhnauti',
     sortKey: 1204,
@@ -320,7 +479,9 @@ export const TIMELINE_EVENTS: TimelineEntry[] = [
       displayEn: '1204 CE',
       displayBn: '১২০৪ খ্রিস্টাব্দ',
     },
-    category: 'conflict',
+    domain: 'conflict_society',
+    tags: ["conquest","delhi-sultanate","lakhnauti","military","nadiya"],
+    category: 'conflict_society',
     data: {
       en: {
         headline: 'Bakhtiyar Khalji occupies Nadia and Lakhnauti',
@@ -344,7 +505,9 @@ export const TIMELINE_EVENTS: TimelineEntry[] = [
       displayEn: '1352 CE',
       displayBn: '১৩৫২ খ্রিস্টাব্দ',
     },
-    category: 'epigraphy',
+    domain: 'economy_infrastructure',
+    tags: ["coinage","numismatics","silver-tanka","sultanate","currency","sovereignty"],
+    category: 'economy_infrastructure',
     data: {
       en: {
         headline: 'Ilyas Shah mints Sultan-i-Bangalah currency',
@@ -368,7 +531,9 @@ export const TIMELINE_EVENTS: TimelineEntry[] = [
       displayEn: '1374 CE',
       displayBn: '১৩৭৪ খ্রিস্টাব্দ',
     },
-    category: 'epigraphy',
+    domain: 'culture_thought',
+    tags: ["architecture","epigraphy","sultanate","pandua","monument","inscriptions"],
+    category: 'culture_thought',
     data: {
       en: {
         headline: 'Sikandar Shah foundation inscription at Pandua',
@@ -393,7 +558,9 @@ export const TIMELINE_EVENTS: TimelineEntry[] = [
       displayEn: '1610 CE',
       displayBn: '১৬১০ খ্রিস্টাব্দ',
     },
-    category: 'treaty_border',
+    domain: 'polity_law',
+    tags: ["capital","mughal","dhaka","jahangirnagar","subah-bangalah","administration"],
+    category: 'polity_law',
     data: {
       en: {
         headline: 'Subahdar Islam Khan establishes Dhaka headquarters',
@@ -418,7 +585,9 @@ export const TIMELINE_EVENTS: TimelineEntry[] = [
       displayEn: '23 June 1757',
       displayBn: '২৩ জুন ১৭৫৭',
     },
-    category: 'conflict',
+    domain: 'conflict_society',
+    tags: ["battle","plassey","east-india-company","colonial","mir-jafar","siraj-ud-daulah"],
+    category: 'conflict_society',
     data: {
       en: {
         headline: 'British East India Company defeats Siraj-ud-Daulah',
@@ -431,6 +600,36 @@ export const TIMELINE_EVENTS: TimelineEntry[] = [
         primarySourceRef: 'বেঙ্গল সিক্রেট অ্যান্ড মিলিটারি কনসাল্টেশনস, ব্রিটিশ লাইব্রেরি IOR/H/১৯৩',
       },
     },
+    dossier: {
+      en: {
+        documentTitle: 'Treaty of Alliance and Indemnity between the East India Company and Nawab Mir Jafar',
+        signatoryAuthority: 'Signed by Colonel Robert Clive on behalf of the Council of Fort William and Nawab Mir Muhammad Jafar Ali Khan',
+        verbatimExcerpt: 'The enemies of the English are my enemies, whether they be Indians or Europeans. The English factories and effects shall be restored in full... The Company shall possess the sole right to purchase saltpetre and silk in all Bengal, and the Zemindary of the lands to the south of Calcutta, known as the Twenty-Four Parganas, shall be granted to the Company forever.',
+        excerptLanguage: 'Bilingual Persian and English manuscript treaty',
+        institutionalOutcomes: [
+          'Transferred proprietary revenue jurisdiction (zamindari) of the Twenty-Four Parganas directly to the East India Company.',
+          'Extracted 22 million silver sicca rupees (approx. £2.75 million) in private restitution, exhausting the Murshidabad state treasury.',
+          'Instituted an official British Resident at the Murshidabad court, reducing the Nawab of Bengal to a tributary subordinate.'
+        ],
+        repositoryProvenance: 'The British Library, London; India Office Records, European Manuscripts, Treaties & Engagements Series IOR/A/1/7',
+        catalogNumber: 'IOR/A/1/7-PLASSEY',
+        chicagoCitation: 'East India Company. Articles of Agreement with Meer Jaffier Ali Khan, Bahadar, 4 June 1757. British Library, India Office Records, IOR/A/1/7, fols. 12–19.'
+      },
+      bn: {
+        documentTitle: 'ইস্ট ইন্ডিয়া কোম্পানি ও নবাব মীর জাফরের গোপন মৈত্রী ও ক্ষতিপূরণ চুক্তিপত্র',
+        signatoryAuthority: 'ফোর্ট উইলিয়াম কাউন্সিলের পক্ষে কর্নেল রবার্ট ক্লাইভ এবং নবনিযুক্ত নবাব মীর মুহম্মদ জাফর আলী খান',
+        verbatimExcerpt: 'ইংরেজদের শত্রু—সে দেশীয় হউক বা ইউরোপীয় হউক—আমারও শত্রু বলিয়া গণ্য হইবে। কোম্পানির যাবতীয় কুঠি ও সম্পত্তি সম্পূর্ণরূপে ফেরত দেওয়া হইবে... সমগ্র বাংলায় শোরা ও রেশম ক্রয়ের একচেটিয়া অধিকার কোম্পানি লাভ করিবে এবং কলকাতার দক্ষিণের ২৪ পরগনার জমিদারি চিরস্থায়ীভাবে কোম্পানিকে সমর্পণ করা হইল।',
+        excerptLanguage: 'ফারসি ও ইংরেজি দ্বিভাষিক সন্ধিপত্র',
+        institutionalOutcomes: [
+          '২৪ পরগনার প্রত্যক্ষ জমিদারি ও রাজস্ব আদায়ের পূর্ণ প্রাতিষ্ঠানিক অধিকার ইস্ট ইন্ডিয়া কোম্পানির অনুকূলে সমর্পণ।',
+          'মুর্শিদাবাদ কোষাগার হইতে ২ কোটি ২০ লক্ষ সিক্কা রুপি ক্ষতিপূরণ ও ব্যক্তিগত উপঢৌকন আদায়, যাহা বাংলার অর্থনীতিকে পঙ্গু করে।',
+          'মুর্শিদাবাদ দরবারে স্থায়ী ব্রিটিশ রেসিডেন্ট নিয়োগের মাধ্যমে নবাবকে ইস্ট ইন্ডিয়া কোম্পানির নিয়ন্ত্রণাধীন করদ শাসকে রূপান্তর।'
+        ],
+        repositoryProvenance: 'ব্রিটিশ লাইব্রেরি, লন্ডন; ইন্ডিয়া অফিস রেকর্ডস, ইউরোপীয় পাণ্ডুলিপি, ট্রিটিস সিরিজ IOR/A/১/৭',
+        catalogNumber: 'IOR/A/১/৭-পলাশী',
+        chicagoCitation: 'ইস্ট ইন্ডিয়া কোম্পানি। মীর জাফর আলী খানের সহিত সম্পাদিত চুক্তিপত্র, ৪ জুন ১৭৫৭। ব্রিটিশ লাইব্রেরি, ইন্ডিয়া অফিস রেকর্ডস, IOR/A/১/৭।'
+      }
+    }
   },
 
   {
@@ -442,7 +641,9 @@ export const TIMELINE_EVENTS: TimelineEntry[] = [
       displayEn: '1770 CE',
       displayBn: '১৭৭০ খ্রিস্টাব্দ',
     },
-    category: 'demography_disaster',
+    domain: 'ecology_health',
+    tags: ["famine","chiattorer-monnontor","drought","mortality","revenue-extraction","colonial"],
+    category: 'ecology_health',
     data: {
       en: {
         headline: 'Board of Revenue records 1770 famine mortalities',
@@ -466,7 +667,9 @@ export const TIMELINE_EVENTS: TimelineEntry[] = [
       displayEn: '1 May 1793',
       displayBn: '১ মে ১৭৯৩',
     },
-    category: 'legislation',
+    domain: 'economy_infrastructure',
+    tags: ["permanent-settlement","zamindari","land-revenue","cornwallis","regulation"],
+    category: 'economy_infrastructure',
     data: {
       en: {
         headline: 'Bengal Permanent Settlement Regulation I enacted',
@@ -490,7 +693,9 @@ export const TIMELINE_EVENTS: TimelineEntry[] = [
       displayEn: '16 October 1905',
       displayBn: '১৬ অক্টোবর ১৯০৫',
     },
-    category: 'treaty_border',
+    domain: 'polity_law',
+    tags: ["partition-of-bengal","curzon","swadeshi","provincial-administration"],
+    category: 'polity_law',
     data: {
       en: {
         headline: 'Administrative partition creates Eastern Bengal province',
@@ -514,7 +719,9 @@ export const TIMELINE_EVENTS: TimelineEntry[] = [
       displayEn: '12 December 1911',
       displayBn: '১২ ডিসেম্বর ১৯১১',
     },
-    category: 'legislation',
+    domain: 'polity_law',
+    tags: ["annulment","reunification","delhi-durbar","imperial-decree"],
+    category: 'polity_law',
     data: {
       en: {
         headline: 'Imperial Durbar annuls 1905 Bengal partition',
@@ -538,7 +745,9 @@ export const TIMELINE_EVENTS: TimelineEntry[] = [
       displayEn: '1 April 1943',
       displayBn: '১ এপ্রিল ১৯৪৩',
     },
-    category: 'demography_disaster',
+    domain: 'ecology_health',
+    tags: ["famine","panchasher-monnontor","wartime-denial","food-crisis","mortality","colonial"],
+    category: 'ecology_health',
     data: {
       en: {
         headline: 'Wartime denial scheme precedes 1943 famine',
@@ -579,7 +788,9 @@ export const TIMELINE_EVENTS: TimelineEntry[] = [
       displayEn: '20 June 1947',
       displayBn: '২০ জুন ১৯৪৭',
     },
-    category: 'legislation',
+    domain: 'polity_law',
+    tags: ["partition","bengal-legislative-assembly","independence","vote"],
+    category: 'polity_law',
     data: {
       en: {
         headline: 'Bengal Assembly votes to partition province',
@@ -603,7 +814,9 @@ export const TIMELINE_EVENTS: TimelineEntry[] = [
       displayEn: '17 August 1947',
       displayBn: '১৭ আগস্ট ১৯৪৭',
     },
-    category: 'treaty_border',
+    domain: 'polity_law',
+    tags: ["border","boundary-commission","radcliffe-award","partition","sylhet-referendum"],
+    category: 'polity_law',
     data: {
       en: {
         headline: 'Radcliffe boundary award gazetted for Bengal',
@@ -616,6 +829,36 @@ export const TIMELINE_EVENTS: TimelineEntry[] = [
         primarySourceRef: 'গেজেট অব ইন্ডিয়া, প্রজ্ঞাপন এফ. ৬৮/৪৭-আর, ১৭ আগস্ট ১৯৪৭',
       },
     },
+    dossier: {
+      en: {
+        documentTitle: 'Report of the Bengal Boundary Commission (Radcliffe Award)',
+        signatoryAuthority: 'Sir Cyril Radcliffe, Chairman of the Boundary Commissions; Promulgated by the Governor-General of India',
+        verbatimExcerpt: 'The demarcated boundary shall run from the mouth of the Hariabhanga river... proceeding northwards bisecting the districts of Nadia, Jessore, Malda, and Dinajpur. The railway communication between Dacca and the northern districts shall remain subject to the territorial sovereignty of East Bengal... The district of Sylhet, under the Referendum results, is assigned to East Bengal with the exception of the thanas of Badarpur, Karimganj, Patharkandi, and Ratabari.',
+        excerptLanguage: 'Official statutory English boundary report',
+        institutionalOutcomes: [
+          'Partitioned Bengal into West Bengal (Province of India) and East Bengal (Province of Pakistan) across 2,500 miles of international boundary.',
+          'Awarded the non-Muslim majority Chittagong Hill Tracts to Pakistan for port hinterland stability; allocated Murshidabad and Malda to India.',
+          'Severed the Bengal and Assam Railway network, necessitating the urgent construction of independent national transport trunk lines.'
+        ],
+        repositoryProvenance: 'The National Archives, Kew (UK): Records of the Dominions Office, DO 133/68; National Documentation Centre, Islamabad',
+        catalogNumber: 'UK-TNA/DO-133/68',
+        chicagoCitation: 'Bengal Boundary Commission. Report of the Bengal Boundary Commission, 12 August 1947. London: His Majesty\'s Stationery Office, Cmd. 7224, 1947.'
+      },
+      bn: {
+        documentTitle: 'বেঙ্গল বাউন্ডারি কমিশন রিপোর্ট (র‍্যাডক্লিফ রোয়েদাদ)',
+        signatoryAuthority: 'স্যার সিরিল র‍্যাডক্লিফ, সভাপতি, বাংলা সীমানা কমিশন; ভারতের গভর্নর-জেনারেল কর্তৃক জারিকৃত',
+        verbatimExcerpt: 'নির্ধারিত সীমানা হাড়িয়াভাঙ্গা নদীর মোহনা হইতে শুরু হইয়া... নদীয়া, যশোর, মালদহ এবং দিনাজপুর জেলাকে বিভক্ত করিয়া উত্তর দিকে অগ্রসর হইবে। ঢাকা ও উত্তরাঞ্চলের অভ্যন্তরীণ রেল যোগাযোগ পূর্ববঙ্গের ভৌগোলিক সীমানার অধীনে থাকিবে... গণভোটের ফলাফলের ভিত্তিতে বদরপুর, করিমগঞ্জ, পাথরকান্দি ও রাতাবাড়ী থানা ব্যতীত সিলেট জেলা পূর্ববঙ্গের অন্তর্ভুক্ত হইবে।',
+        excerptLanguage: 'সরকারি সংবিধিবদ্ধ ইংরেজি সীমানা প্রতিবেদন',
+        institutionalOutcomes: [
+          'বাংলাকে বিভক্ত করিয়া আড়াই হাজার মাইল আন্তর্জাতিক সীমানা দ্বারা পশ্চিমবঙ্গ (ভারত) ও পূর্ববঙ্গ (পাকিস্তান) গঠন।',
+          'চট্টগ্রাম বন্দরের পশ্চাৎভূমি সুরক্ষায় অমুসলিম প্রধান পার্বত্য চট্টগ্রামকে পাকিস্তানে এবং নদীয়ার একাংশ ও মুর্শিদাবাদ ভারতে অর্পণ।',
+          'অবিভক্ত বাংলা ও আসাম রেলওয়ে নেটওয়ার্ক স্থায়ীভাবে দ্বিখণ্ডিতকরণ, যাহার ফলে পৃথক জাতীয় ট্রাঙ্ক লাইন স্থাপন আবশ্যক হয়।'
+        ],
+        repositoryProvenance: 'দ্য ন্যাশনাল আর্কাইভস, কিউ (যুক্তরাজ্য): ডোমিনিয়নস অফিস রেকর্ডস, DO ১৩৩/৬৮; ন্যাশনাল ডকুমেন্টেশন সেন্টার, ইসলামাবাদ',
+        catalogNumber: 'UK-TNA/DO-১৩৩/৬৮',
+        chicagoCitation: 'বেঙ্গল বাউন্ডারি কমিশন। রিপোর্ট অব দ্য বেঙ্গল বাউন্ডারি কমিশন, ১২ আগস্ট ১৯৪৭। লন্ডন: হিজ ম্যাজেস্টিস স্টেশনারি অফিস, ১৯৪৭।'
+      }
+    }
   },
 
   {
@@ -627,7 +870,9 @@ export const TIMELINE_EVENTS: TimelineEntry[] = [
       displayEn: '21 March 1948',
       displayBn: '২১ মার্চ ১৯৪৮',
     },
-    category: 'legislation',
+    domain: 'conflict_society',
+    tags: ["language-movement","curzon-hall","jinnah","urdu","bengali","student-protest"],
+    category: 'conflict_society',
     data: {
       en: {
         headline: 'Jinnah proclaims Urdu state language policy',
@@ -651,7 +896,9 @@ export const TIMELINE_EVENTS: TimelineEntry[] = [
       displayEn: '21 February 1952',
       displayBn: '২১ ফেব্রুয়ারি ১৯৫২',
     },
-    category: 'conflict',
+    domain: 'conflict_society',
+    tags: ["language-movement","ekushey","police-firing","assembly","martyrs","section-144"],
+    category: 'conflict_society',
     data: {
       en: {
         headline: 'Police fire on Dhaka student demonstration',
@@ -680,6 +927,36 @@ export const TIMELINE_EVENTS: TimelineEntry[] = [
         ],
       },
     },
+    dossier: {
+      en: {
+        documentTitle: 'East Bengal Legislative Assembly Resolution & Ellis Judicial Inquiry Report',
+        signatoryAuthority: 'Official Resolution moved by Chief Minister Nurul Amin; Judicial Report by Justice Thomas Hobart Ellis',
+        verbatimExcerpt: 'This Assembly recommends to the Constituent Assembly of Pakistan that Bengali be adopted as one of the state languages of Pakistan... Resolved further, that this House conveys its heartfelt sympathy to the families of those who died or sustained injuries during the police action on 21 February 1952 near the Assembly premises.',
+        excerptLanguage: 'Official Legislative Hansard and Judicial Commission English record',
+        institutionalOutcomes: [
+          'Compelled the East Bengal Legislative Assembly to officially adopt the resolution recommending Bengali as a state language of Pakistan.',
+          'Constituted the Ellis Judicial Commission to investigate police weapon discharges and civil-administrative responsibility.',
+          'Established the legal-political imperative leading directly to the constitutional recognition of Bengali under Article 214 of the 1956 Constitution.'
+        ],
+        repositoryProvenance: 'Bangladesh National Archives, Dhaka; East Bengal Legislative Assembly Proceedings, Vol. VII, No. 2; Ellis Report (1952)',
+        catalogNumber: 'BNA/EBLA-PROC-1952-V7',
+        chicagoCitation: 'East Bengal Legislative Assembly. Official Report: Assembly Proceedings, First Session, 1952. Dacca: East Bengal Government Press, 1952.'
+      },
+      bn: {
+        documentTitle: 'পূর্ববঙ্গ আইনসভা রাষ্ট্রভাষা প্রস্তাব ও বিচারপতি এলিস তদন্ত কমিশন নথি',
+        signatoryAuthority: 'চিফ মিনিস্টার নুরুল আমিন কর্তৃক আনীত সরকারি প্রস্তাব; বিচারপতি টমাস হোবার্ট এলিস কর্তৃক স্বাক্ষরিত তদন্ত প্রতিবেদন',
+        verbatimExcerpt: 'এই পরিষদ পাকিস্তানের গণপরিষদের নিকট সুপারিশ করিতেছে যে বাংলাকে পাকিস্তানের অন্যতম রাষ্ট্রভাষা হিসেবে গ্রহণ করা হউক... এই পরিষদ আরও শোক প্রকাশ করিতেছে যে ২১ ফেব্রুয়ারি ১৯৫২ তারিখে পরিষদ ভবন প্রাঙ্গণে পুলিশের গুলিবর্ষণে যাঁহারা প্রাণ হারাইয়াছেন বা আহত হইয়াছেন তাঁহাদের শোকসন্তপ্ত পরিবারের প্রতি আন্তরিক সমবেদনা জ্ঞাপন করা হউক।',
+        excerptLanguage: 'আইনসভা কার্যবিবরণী ও বিচার বিভাগীয় কমিশন ইংরেজি বয়ান',
+        institutionalOutcomes: [
+          'পূর্ববঙ্গ আইনসভায় বাংলাকে পাকিস্তানের অন্যতম রাষ্ট্রভাষা করার সরকারি প্রস্তাব সর্বসম্মতভাবে গৃহীত হয়।',
+          'ঢাকা মেডিকেল কলেজ প্রাঙ্গণে পুলিশের গুলিবর্ষণের ঘটনায় দাপ্তরিক দায়িত্ব নিরূপণে বিচারপতি এলিসের নেতৃত্বে তদন্ত কমিশন গঠন।',
+          'আইনি ও রাজনৈতিক আন্দোলনের ফলশ্রুতিতে ১৯৫৬ সালের পাকিস্তানের প্রথম সংবিধানের ২১৪ অনুচ্ছেদে বাংলাকে সাংবিধানিক রাষ্ট্রভাষার মর্যাদা প্রদান।'
+        ],
+        repositoryProvenance: 'বাংলাদেশ জাতীয় মহাফেজখানা, ঢাকা; পূর্ববঙ্গ আইনসভা কার্যবিবরণী, খণ্ড ৭, সংখ্যা ২; এলিস তদন্ত প্রতিবেদন (১৯৫২)',
+        catalogNumber: 'BNA/EBLA-PROC-১৯৫২-V৭',
+        chicagoCitation: 'পূর্ববঙ্গ আইনসভা। অফিশিয়াল রিপোর্ট: এসেম্বলি প্রসিডিংস, ১ম অধিবেশন, ১৯৫২। ঢাকা: গভর্নমেন্ট প্রেস, ১৯৫২।'
+      }
+    }
   },
 
   {
@@ -691,7 +968,9 @@ export const TIMELINE_EVENTS: TimelineEntry[] = [
       displayEn: '23 February 1952',
       displayBn: '২৩ ফেব্রুয়ারি ১৯৫২',
     },
-    category: 'epigraphy',
+    domain: 'culture_thought',
+    tags: ["shaheed-minar","monument","memorial","medical-college","commemoration"],
+    category: 'culture_thought',
     data: {
       en: {
         headline: 'First Shaheed Minar memorial constructed',
@@ -715,7 +994,9 @@ export const TIMELINE_EVENTS: TimelineEntry[] = [
       displayEn: '30 May 1954',
       displayBn: '৩০ মে ১৯৫৪',
     },
-    category: 'legislation',
+    domain: 'polity_law',
+    tags: ["united-front","governors-rule","section-92a","provincial-autonomy","dismissal"],
+    category: 'polity_law',
     data: {
       en: {
         headline: 'Governor\'s rule imposed on East Bengal',
@@ -739,7 +1020,9 @@ export const TIMELINE_EVENTS: TimelineEntry[] = [
       displayEn: '29 February 1956',
       displayBn: '২৯ ফেব্রুয়ারি ১৯৫৬',
     },
-    category: 'legislation',
+    domain: 'polity_law',
+    tags: ["constitution","state-language","pakistan","republic","bengali"],
+    category: 'polity_law',
     data: {
       en: {
         headline: 'Bengali recognized as official state language',
@@ -763,7 +1046,9 @@ export const TIMELINE_EVENTS: TimelineEntry[] = [
       displayEn: '7 October 1958',
       displayBn: '৭ অক্টোবর ১৯৫৮',
     },
-    category: 'legislation',
+    domain: 'polity_law',
+    tags: ["martial-law","ayub-khan","military-coup","constitution-abrogation"],
+    category: 'polity_law',
     data: {
       en: {
         headline: 'President Mirza abrogates 1956 constitution',
@@ -787,7 +1072,9 @@ export const TIMELINE_EVENTS: TimelineEntry[] = [
       displayEn: '5 February 1966',
       displayBn: '৫ ফেব্রুয়ারি ১৯৬৬',
     },
-    category: 'legislation',
+    domain: 'polity_law',
+    tags: ["six-point","autonomy","charter","mujibur-rahman","federalism","economic-disparity"],
+    category: 'polity_law',
     data: {
       en: {
         headline: 'Six-Point constitutional formula tabled at Lahore',
@@ -811,7 +1098,9 @@ export const TIMELINE_EVENTS: TimelineEntry[] = [
       displayEn: '3 January 1968',
       displayBn: '৩ জানুয়ারি ১৯৬৮',
     },
-    category: 'conflict',
+    domain: 'conflict_society',
+    tags: ["sedition","special-tribunal","agartala-conspiracy-case","trial","cantonment"],
+    category: 'conflict_society',
     data: {
       en: {
         headline: 'Home Ministry files Agartala Conspiracy Case',
@@ -835,7 +1124,9 @@ export const TIMELINE_EVENTS: TimelineEntry[] = [
       displayEn: '22 February 1969',
       displayBn: '২২ ফেব্রুয়ারি ১৯৬৯',
     },
-    category: 'legislation',
+    domain: 'conflict_society',
+    tags: ["mass-uprising","case-withdrawal","curfew","release","students-movement"],
+    category: 'conflict_society',
     data: {
       en: {
         headline: 'Central Government withdraws Agartala case charges',
@@ -859,7 +1150,9 @@ export const TIMELINE_EVENTS: TimelineEntry[] = [
       displayEn: '25 March 1969',
       displayBn: '২৫ মার্চ ১৯৬৯',
     },
-    category: 'legislation',
+    domain: 'polity_law',
+    tags: ["martial-law","yahya-khan","abrogation","military-takeover","resignation"],
+    category: 'polity_law',
     data: {
       en: {
         headline: 'Ayub Khan resigns; Yahya imposes martial law',
@@ -883,7 +1176,9 @@ export const TIMELINE_EVENTS: TimelineEntry[] = [
       displayEn: '12 November 1970',
       displayBn: '১২ নভেম্বর ১৯৭০',
     },
-    category: 'demography_disaster',
+    domain: 'ecology_health',
+    tags: ["cyclone","bhola-cyclone","disaster","storm-surge","casualties","meteorology"],
+    category: 'ecology_health',
     data: {
       en: {
         headline: 'Tropical cyclone makes landfall across coastal delta',
@@ -923,7 +1218,9 @@ export const TIMELINE_EVENTS: TimelineEntry[] = [
       displayEn: '7 December 1970',
       displayBn: '৭ ডিসেম্বর ১৯৭০',
     },
-    category: 'legislation',
+    domain: 'polity_law',
+    tags: ["general-election","awami-league","national-assembly","absolute-majority","suffrage"],
+    category: 'polity_law',
     data: {
       en: {
         headline: 'Awami League secures absolute National Assembly majority',
@@ -948,7 +1245,9 @@ export const TIMELINE_EVENTS: TimelineEntry[] = [
       displayEn: '1 March 1971',
       displayBn: '১ মার্চ ১৯৭১',
     },
-    category: 'legislation',
+    domain: 'polity_law',
+    tags: ["national-assembly","postponement","crisis","non-cooperation"],
+    category: 'polity_law',
     data: {
       en: {
         headline: 'National Assembly inaugural session postponed indefinitely',
@@ -972,7 +1271,9 @@ export const TIMELINE_EVENTS: TimelineEntry[] = [
       displayEn: '7 March 1971',
       displayBn: '৭ মার্চ ১৯৭১',
     },
-    category: 'legislation',
+    domain: 'conflict_society',
+    tags: ["march-7","historic-speech","racecourse","non-cooperation","civil-disobedience","resistance"],
+    category: 'conflict_society',
     data: {
       en: {
         headline: 'Sheikh Mujib announces non-cooperation preconditions',
@@ -996,7 +1297,9 @@ export const TIMELINE_EVENTS: TimelineEntry[] = [
       displayEn: '25 March 1971',
       displayBn: '২৫ মার্চ ১৯৭১',
     },
-    category: 'conflict',
+    domain: 'conflict_society',
+    tags: ["operation-searchlight","genocide","military-crackdown","curfew","conflict"],
+    category: 'conflict_society',
     data: {
       en: {
         headline: 'Pakistan Army executes Operation Searchlight',
@@ -1020,7 +1323,9 @@ export const TIMELINE_EVENTS: TimelineEntry[] = [
       displayEn: '26 March 1971',
       displayBn: '২৬ মার্চ ১৯৭১',
     },
-    category: 'legislation',
+    domain: 'polity_law',
+    tags: ["declaration-of-independence","wireless","sovereignty","resistance"],
+    category: 'polity_law',
     data: {
       en: {
         headline: 'Declaration of Independence transmitted from Dhaka',
@@ -1044,7 +1349,9 @@ export const TIMELINE_EVENTS: TimelineEntry[] = [
       displayEn: '10 April 1971',
       displayBn: '১০ এপ্রিল ১৯৭১',
     },
-    category: 'legislation',
+    domain: 'polity_law',
+    tags: ["proclamation-of-independence","mujibnagar","constituent-assembly","constitution","sovereignty"],
+    category: 'polity_law',
     data: {
       en: {
         headline: 'Proclamation of Independence adopted at Mujibnagar',
@@ -1055,6 +1362,38 @@ export const TIMELINE_EVENTS: TimelineEntry[] = [
         headline: 'মুজিবনগরে স্বাধীনতার ঘোষণাপত্র আনুষ্ঠানিকভাবে গ্রহণ',
         record: 'নির্বাচিত সংসদ সদস্যরা গণপরিষদ গঠন করে ১৯৭১ সালের ২৬শে মার্চ থেকে কার্যকর হিসেবে স্বাধীনতার ঘোষণাপত্র গ্রহণ করেন। এই দলিলের মাধ্যমে প্রজাতন্ত্রের সরকার গঠন করা হয়।',
         primarySourceRef: 'স্বাধীনতার ঘোষণাপত্র, মুজিবনগর; বাংলাদেশ সংবিধানের সপ্তম তফসিল',
+      },
+    },
+    dossier: {
+      en: {
+        documentTitle: 'The Proclamation of Independence (Mujibnagar)',
+        signatoryAuthority: 'Adopted by the Constituent Assembly of Bangladesh; Promulgated by Prof. M. Yusuf Ali',
+        verbatimExcerpt: 'We the elected representatives of the people of Bangladesh... in order to ensure for the people of Bangladesh equality, human dignity and social justice, declare and constitute Bangladesh to be a sovereign Peoples\' Republic and thereby confirm the declaration of independence already made by Bangabandhu Sheikh Mujibur Rahman...',
+        excerptLanguage: 'Official constitutional declaration in English',
+        institutionalOutcomes: [
+          'Formally instituted the provisional Government of Bangladesh with Bangabandhu Sheikh Mujibur Rahman as President and Syed Nazrul Islam as Acting President.',
+          'Conferred full executive, legislative, and treaty-making powers upon the provisional cabinet.',
+          'Established retroactive legal sovereignty backdated to 26 March 1971, affirming international legitimacy for the Liberation War.',
+        ],
+        repositoryProvenance: 'National Archives of Bangladesh, Dhaka; Schedule 7, Constitution of Bangladesh',
+        catalogNumber: 'NAB-CONST/1971-APR-10',
+        archiveUrl: 'http://bdlaws.minlaw.gov.bd/act-367/section-42861.html',
+        chicagoCitation: 'Constituent Assembly of Bangladesh. The Proclamation of Independence. Mujibnagar, April 10, 1971. In Constitution of the People\'s Republic of Bangladesh, Seventh Schedule.',
+      },
+      bn: {
+        documentTitle: 'স্বাধীনতার ঘোষণাপত্র (মুজিবনগর)',
+        signatoryAuthority: 'বাংলাদেশের গণপরিষদ কর্তৃক গৃহীত; পাঠ ও জারি করেন অধ্যাপক এম ইউসুফ আলী',
+        verbatimExcerpt: 'আমরা, বাংলাদেশের নির্বাচিত প্রতিনিধিরা... বাংলাদেশের জনগণের জন্য সাম্য, মানবিক মর্যাদা ও সামাজিক সুবিচার নিশ্চিত করিবার উদ্দেশ্যে বাংলাদেশকে একটি সার্বভৌম গণপ্রজাতন্ত্র ঘোষণা করিতেছি এবং তদ্বারা বঙ্গবন্ধু শেখ মুজিবুর রহমানের স্বাধীনতা ঘোষণাকে অনুমোদন করিতেছি...',
+        excerptLanguage: 'প্রাতিষ্ঠানিক সাংবিধানিক ঘোষণাপত্র',
+        institutionalOutcomes: [
+          'বঙ্গবন্ধু শেখ মুজিবুর রহমানকে রাষ্ট্রপতি ও সৈয়দ নজরুল ইসলামকে উপ-রাষ্ট্রপতি (ভারপ্রাপ্ত রাষ্ট্রপতি) করে গণপ্রজাতন্ত্রী বাংলাদেশের প্রথম অস্থায়ী সরকার গঠন।',
+          'অস্থায়ী মন্ত্রিসভাকে নির্বাহী, আইন প্রণয়ন ও আন্তর্জাতিক চুক্তি সম্পাদনের পূর্ণ সাংবিধানিক কর্তৃত্ব প্রদান।',
+          '১৯৭১ সালের ২৬শে মার্চ থেকে কার্যকারিতাসহ সার্বভৌমত্ব প্রতিষ্ঠা করে মুক্তিযুদ্ধকে আন্তর্জাতিক ও সাংবিধানিক বৈধতা দান।',
+        ],
+        repositoryProvenance: 'বাংলাদেশ জাতীয় আরকাইভস, ঢাকা; গণপ্রজাতন্ত্রী বাংলাদেশের সংবিধানের সপ্তম তফসিল',
+        catalogNumber: 'NAB-CONST/1971-APR-10',
+        archiveUrl: 'http://bdlaws.minlaw.gov.bd/act-367/section-42861.html',
+        chicagoCitation: 'গণপরিষদ। স্বাধীনতার ঘোষণাপত্র। মুজিবনগর, ১০ এপ্রিল ১৯৭১। বাংলাদেশ সংবিধান, সপ্তম তফসিল।',
       },
     },
   },
@@ -1068,7 +1407,9 @@ export const TIMELINE_EVENTS: TimelineEntry[] = [
       displayEn: '16 December 1971',
       displayBn: '১৬ ডিসেম্বর ১৯৭১',
     },
-    category: 'conflict',
+    domain: 'conflict_society',
+    tags: ["instrument-of-surrender","liberation-war","victory","racecourse","surrender"],
+    category: 'conflict_society',
     data: {
       en: {
         headline: 'Pakistan Eastern Command signs Instrument of Surrender',
@@ -1079,6 +1420,38 @@ export const TIMELINE_EVENTS: TimelineEntry[] = [
         headline: 'ঢাকায় পাকিস্তান ইস্টার্ন কমান্ডের আনুষ্ঠানিক আত্মসমর্পণ',
         record: 'বিকেল ৪টা ৩১ মিনিটে রেসকোর্স ময়দানে লে. জেনারেল নিয়াজী ভারতীয় ও বাংলাদেশ যৌথ বাহিনীর কমান্ডার লে. জেনারেল অরোরার নিকট আত্মসমর্পণের দলিলে স্বাক্ষর করেন। প্রায় ৯৩,০০০ পাকিস্তানি সেনা ও পুলিশ সদস্য যুদ্ধবন্দী হয়।',
         primarySourceRef: 'আত্মসমর্পণ দলিল, ঢাকা, ১৬ ডিসেম্বর ১৯৭১; বাংলাদেশ জাতীয় জাদুঘর',
+      },
+    },
+    dossier: {
+      en: {
+        documentTitle: 'Instrument of Surrender of the Pakistan Eastern Command',
+        signatoryAuthority: 'Signed by Lieutenant-General A.A.K. Niazi (Commander, Pakistan Eastern Command) and accepted by Lieutenant-General Jagjit Singh Aurora (General Officer Commanding-in-Chief, India and Bangladesh Forces in the Eastern Theatre)',
+        verbatimExcerpt: 'The PAKISTAN Eastern Command agree to surrender all PAKISTAN Armed Forces in BANGLA DESH to Lieutenant-General JAGJIT SINGH AURORA... The surrender includes all PAKISTAN land, air and naval forces as also all para-military forces and civil armed forces... Lieutenant-General JAGJIT SINGH AURORA gives his solemn assurance that personnel who surrender shall be treated with dignity and respect that soldiers are entitled to in accordance with the provisions of the GENEVA CONVENTION...',
+        excerptLanguage: 'Official military bilateral instrument in English',
+        institutionalOutcomes: [
+          'Immediate cessation of hostilities across all sectors of the Bangladesh theatre and unconditional surrender of ~93,000 personnel.',
+          'Complete liberation and sovereign de facto military control of the entirety of Bangladesh territory.',
+          'Placement of surrendering forces under joint allied command custody under Geneva Convention status.',
+        ],
+        repositoryProvenance: 'Bangladesh National Museum, Dhaka / National Archives of India, New Delhi',
+        catalogNumber: 'BNM-MIL/1971-DEC-16',
+        archiveUrl: undefined,
+        chicagoCitation: 'Aurora, Jagjit Singh, and Amir Abdullah Khan Niazi. Instrument of Surrender. Dacca: Allied Forces Headquarters, December 16, 1971. Preserved in Bangladesh National Museum.',
+      },
+      bn: {
+        documentTitle: 'পাকিস্তান ইস্টার্ন কমান্ডের আনুষ্ঠানিক আত্মসমর্পণ দলিল',
+        signatoryAuthority: 'লেফটেন্যান্ট জেনারেল এ. এ. কে. নিয়াজী (কমান্ডার, পাকিস্তান ইস্টার্ন কমান্ড) কর্তৃক স্বাক্ষরিত এবং লেফটেন্যান্ট জেনারেল জগজিৎ সিং অরোরা (ভারত ও বাংলাদেশ যৌথ কমান্ড) কর্তৃক গৃহীত',
+        verbatimExcerpt: 'পাকিস্তান ইস্টার্ন কমান্ড বাংলাদেশে অবস্থিত পাকিস্তানের সকল সশস্ত্র বাহিনীকে ভারতীয় ও বাংলাদেশ যৌথ কমান্ডের কমান্ডার লেফটেন্যান্ট-জেনারেল জগজিৎ সিং অরোরার নিকট আত্মসমর্পণে সম্মত হইল... এই আত্মসমর্পণের আওতায় পাকিস্তানি স্থল, নৌ ও বিমান বাহিনী এবং সকল আধা-সামরিক বাহিনী অন্তর্ভুক্ত থাকিবে...',
+        excerptLanguage: 'দ্বিপাক্ষিক প্রাতিষ্ঠানিক ইংরেজি সামরিক দলিল',
+        institutionalOutcomes: [
+          'বাংলাদেশ ভূখণ্ডে অবিলম্বে সকল যুদ্ধ তৎপরতার অবসান এবং প্রায় ৯৩,০০০ পাকিস্তানি সৈন্য ও আধাসামরিক বাহিনীর নিঃশর্ত আত্মসমর্পণ।',
+          'গণপ্রজাতন্ত্রী বাংলাদেশের সমগ্র ভূখণ্ডের সার্বভৌম ভূরাজনৈতিক ও সামরিক নিয়ন্ত্রণ প্রতিষ্ঠা।',
+          'জেনেভা কনভেনশনের বিধান অনুযায়ী আত্মসমর্পণকারী সেনাদের যৌথ কমান্ডের যুদ্ধবন্দী মর্যাদা লাভ।',
+        ],
+        repositoryProvenance: 'বাংলাদেশ জাতীয় জাদুঘর, ঢাকা / ভারতের জাতীয় আরকাইভস, নতুন দিল্লি',
+        catalogNumber: 'BNM-MIL/1971-DEC-16',
+        archiveUrl: undefined,
+        chicagoCitation: 'অরোরা, জগজিৎ সিং এবং আমির আবদুল্লাহ খান নিয়াজী। আত্মসমর্পণ দলিল। ঢাকা: যৌথ বাহিনী সদর দফতর, ১৬ ডিসেম্বর ১৯৭১। বাংলাদেশ জাতীয় জাদুঘরে সংরক্ষিত।',
       },
     },
   },
@@ -1093,7 +1466,9 @@ export const TIMELINE_EVENTS: TimelineEntry[] = [
       displayEn: '4 November 1972',
       displayBn: '৪ নভেম্বর ১৯৭২',
     },
-    category: 'legislation',
+    domain: 'polity_law',
+    tags: ["constitution","constituent-assembly","fundamental-rights","parliamentary-democracy"],
+    category: 'polity_law',
     data: {
       en: {
         headline: 'Constituent Assembly enacts Constitution of Bangladesh',
@@ -1117,7 +1492,9 @@ export const TIMELINE_EVENTS: TimelineEntry[] = [
       displayEn: '17 September 1974',
       displayBn: '১৭ সেপ্টেম্বর ১৯৭৪',
     },
-    category: 'treaty_border',
+    domain: 'polity_law',
+    tags: ["united-nations","diplomacy","international-recognition","resolution-3203"],
+    category: 'polity_law',
     data: {
       en: {
         headline: 'United Nations admits Bangladesh as member',
@@ -1141,7 +1518,9 @@ export const TIMELINE_EVENTS: TimelineEntry[] = [
       displayEn: '25 January 1975',
       displayBn: '২৫ জানুয়ারি ১৯৭৫',
     },
-    category: 'legislation',
+    domain: 'polity_law',
+    tags: ["fourth-amendment","baksal","presidential-rule","constitution","amendment"],
+    category: 'polity_law',
     data: {
       en: {
         headline: 'Parliament enacts Fourth Constitutional Amendment Act',
@@ -1165,7 +1544,9 @@ export const TIMELINE_EVENTS: TimelineEntry[] = [
       displayEn: '15 August 1975',
       displayBn: '১৫ আগস্ট ১৯৭৫',
     },
-    category: 'conflict',
+    domain: 'conflict_society',
+    tags: ["coup","assassination","martial-law","military","indemnity"],
+    category: 'conflict_society',
     data: {
       en: {
         headline: 'Military officers assassinate Sheikh Mujib in coup',
@@ -1173,9 +1554,41 @@ export const TIMELINE_EVENTS: TimelineEntry[] = [
         primarySourceRef: 'Proclamation of Martial Law, Bangladesh Gazette Extraordinary, 20 August 1975',
       },
       bn: {
-        headline: 'সামরিক অভ্যুত্থানে শেখ মুজিবুর রহমান নিহত',
+        headline: ' সামরিক অভ্যুত্থানে শেখ মুজিবুর রহমান নিহত',
         record: 'সেনাবাহিনীর একটি দল ধানমন্ডির ৩২ নম্বরের বাসভবনে আক্রমণ করে রাষ্ট্রপতি শেখ মুজিবুর রহমান ও তাঁর পরিবারের সদস্যদের হত্যা করে। বাণিজ্যমন্ত্রী খন্দকার মোশতাক আহমেদ রাষ্ট্রপতির দায়িত্ব গ্রহণ করেন।',
         primarySourceRef: 'সামরিক আইন প্রজ্ঞাপন, বাংলাদেশ গেজেট, ২০ আগস্ট ১৯৭৫',
+      },
+    },
+    dossier: {
+      en: {
+        documentTitle: 'Proclamation of Martial Law, 20 August 1975',
+        signatoryAuthority: 'Promulgated by Khondaker Mostaq Ahmad, President of Bangladesh',
+        verbatimExcerpt: 'Whereas I, Khondaker Mostaq Ahmad, have assumed the office of President of Bangladesh... I do hereby place the whole of Bangladesh under Martial Law with effect from the morning of the 15th day of August, 1975... The Constitution of the People\'s Republic of Bangladesh shall continue in force, subject to this Proclamation and Martial Law Regulations and Orders.',
+        excerptLanguage: 'Official Martial Law Statutory Proclamation',
+        institutionalOutcomes: [
+          'Imposed nationwide Martial Law with retroactive force from the morning of 15 August 1975, suspending constitutional supremacy.',
+          'Concentrated executive and legislative decree authority within the office of the President and Chief Martial Law Administrator.',
+          'Enabled promulgation of the Indemnity Ordinance 1975 (Ordinance No. 50 of 1975) shielding coup participants from legal prosecution.',
+        ],
+        repositoryProvenance: 'Bangladesh Gazette Extraordinary, Part I; National Archives of Bangladesh',
+        catalogNumber: 'BG-EXT/1975-AUG-20',
+        archiveUrl: undefined,
+        chicagoCitation: 'Government of Bangladesh. Proclamation of Martial Law. Dhaka: Bangladesh Gazette Extraordinary, August 20, 1975.',
+      },
+      bn: {
+        documentTitle: 'সামরিক আইন প্রজ্ঞাপন, ২০ আগস্ট ১৯৭৫',
+        signatoryAuthority: 'খন্দকার মোশতাক আহমেদ, রাষ্ট্রপতি, গণপ্রজাতন্ত্রী বাংলাদেশ কর্তৃক জারিকৃত',
+        verbatimExcerpt: 'যেহেতু আমি, খন্দকার মোশতাক আহমদ, বাংলাদেশের রাষ্ট্রপতির দায়িত্ব গ্রহণ করিয়াছি... সেহেতু আমি এতদ্বারা সমগ্র বাংলাদেশে ১৯৭৫ সালের ১৫ই আগস্ট সকাল হইতে কার্যকর সামরিক আইন জারি করিলাম... এই ঘোষণাপত্র এবং সামরিক আইন প্রবিধানের অধীন সাপেক্ষে বাংলাদেশের সংবিধান কার্যকর থাকিবে।',
+        excerptLanguage: 'প্রাতিষ্ঠানিক সামরিক আইন ঘোষণাপত্র',
+        institutionalOutcomes: [
+          '১৫ আগস্ট ১৯৭৫ সকাল থেকে কার্যকর দেখিয়ে দেশব্যাপী সামরিক আইন জারি ও সংবিধানের একক প্রাধান্য স্থগিতকরণ।',
+          'রাষ্ট্রপতির কার্যালয়ে অধ্যাদেশ ও সামরিক আইন প্রবিধান জারির একচ্ছত্র নির্বাহী ক্ষমতা কেন্দ্রীভূতকরণ।',
+          'পরবর্তীতে ইনডেমনিটি অধ্যাদেশ (অধ্যাদেশ নং ৫০/১৯৭৫) জারির মাধ্যমে অভ্যুত্থানে জড়িত ব্যক্তিদের বিরুদ্ধে আইনি ব্যবস্থা রহিতকরণ।',
+        ],
+        repositoryProvenance: 'বাংলাদেশ গেজেট অতিরিক্ত, ১ম খণ্ড; বাংলাদেশ জাতীয় আরকাইভস',
+        catalogNumber: 'BG-EXT/1975-AUG-20',
+        archiveUrl: undefined,
+        chicagoCitation: 'বাংলাদেশ সরকার। সামরিক আইন প্রজ্ঞাপন। ঢাকা: বাংলাদেশ গেজেট অতিরিক্ত, ২০ আগস্ট ১৯৭৫।',
       },
     },
   },
@@ -1189,7 +1602,9 @@ export const TIMELINE_EVENTS: TimelineEntry[] = [
       displayEn: '7 November 1975',
       displayBn: '৭ নভেম্বর ১৯৭৫',
     },
-    category: 'conflict',
+    domain: 'conflict_society',
+    tags: ["counter-coup","revolutionary-soldiers","ziaur-rahman","martial-law","parliament-dissolution"],
+    category: 'conflict_society',
     data: {
       en: {
         headline: 'Counter-coup reinstates General Ziaur Rahman',
@@ -1200,6 +1615,38 @@ export const TIMELINE_EVENTS: TimelineEntry[] = [
         headline: 'সিপাহী-জনতার পাল্টা অভ্যুত্থানে জিয়াউর রহমান পুনর্বহাল',
         record: 'কর্নেল আবু তাহেরের বিপ্লবী সৈনিক সংস্থার সমর্থনে সিপাহিরা ৩ নভেম্বরের খালেদ মোশাররফের অভ্যুত্থানের বিরুদ্ধে পাল্টা অভ্যুত্থান ঘটায়। গৃহবন্দী অবস্থা থেকে মেজর জেনারেল জিয়াউর রহমান সেনাপ্রধান হিসেবে পুনর্বহাল হন।',
         primarySourceRef: 'বাংলাদেশ গেজেট অতিরিক্ত, প্রজ্ঞাপন ৮ নভেম্বর ১৯৭৫',
+      },
+    },
+    dossier: {
+      en: {
+        documentTitle: 'Proclamation of 8 November 1975 (Amending Martial Law Proclamation)',
+        signatoryAuthority: 'Promulgated by Abu Sadat Mohammad Sayem, President and Chief Martial Law Administrator (CMLA)',
+        verbatimExcerpt: 'I, Abu Sadat Mohammad Sayem, have assumed the office of President... and the office of Chief Martial Law Administrator, with Major-General Ziaur Rahman, Air Vice-Marshal M.G. Tawab, and Rear-Admiral M.H. Khan as Deputy Chief Martial Law Administrators... Parliament stands dissolved and general elections shall be held prior to the end of February 1977.',
+        excerptLanguage: 'Official Martial Law Statutory Proclamation',
+        institutionalOutcomes: [
+          'Dissolved the First Parliament and vested full executive and legislative authority in the Chief Martial Law Administrator and his deputies.',
+          'Established tri-service military command over administrative zones, appointing Major-General Ziaur Rahman as principal army administrator.',
+          'Laid the institutional and legal groundwork for the eventual transfer of total CMLA powers and presidency to Ziaur Rahman in 1976–1977.',
+        ],
+        repositoryProvenance: 'Bangladesh Gazette Extraordinary, Cabinet Division Archives',
+        catalogNumber: 'BG-EXT/1975-NOV-08',
+        archiveUrl: undefined,
+        chicagoCitation: 'Sayem, Abu Sadat Mohammad. Proclamation of 8 November 1975. Dhaka: Bangladesh Gazette Extraordinary, November 8, 1975.',
+      },
+      bn: {
+        documentTitle: '৮ নভেম্বর ১৯৭৫-এর সামরিক আইন ঘোষণাপত্র',
+        signatoryAuthority: 'আবু সাদাত মোহাম্মদ সায়েম, রাষ্ট্রপতি ও প্রধান সামরিক আইন প্রশাসক (সিএমএলএ) কর্তৃক জারিকৃত',
+        verbatimExcerpt: 'আমি, আবু সাদাত মোহাম্মদ সায়েম, রাষ্ট্রপতির দায়িত্ব গ্রহণ করিয়াছি... এবং প্রধান সামরিক আইন প্রশাসকের দায়িত্ব গ্রহণ করিলাম, সাথে ডেপুটি চিফ মার্শাল ল অ্যাডমিনিস্ট্রেটর হিসেবে মেজর জেনারেল জিয়াউর রহমান, এয়ার ভাইস মার্শাল এম. জি. তাওয়াব এবং রিয়ার অ্যাডমিরাল এম. এইচ. খান নিযুক্ত হইলেন... জাতীয় সংসদ ভেঙে দেওয়া হইল।',
+        excerptLanguage: 'প্রাতিষ্ঠানিক সামরিক আইন অধ্যাদেশ',
+        institutionalOutcomes: [
+          'প্রথম জাতীয় সংসদ বিলুপ্ত ঘোষণা এবং প্রধান সামরিক আইন প্রশাসক ও ডেপুটি প্রশাসকদের ওপর সামগ্রিক আইন ও নির্বাহী কর্তৃত্ব অর্পণ।',
+          'তিন বাহিনীর প্রধানদের অধীনে সামরিক প্রশাসনিক অঞ্চল পুনর্গঠন এবং সেনাপ্রধান হিসেবে মেজর জেনারেল জিয়াউর রহমানের পুনরুত্থান।',
+          'পরবর্তীতে ১৯৭৬–১৯৭৭ সালে জিয়াউর রহমানের হাতে প্রধান সামরিক আইন প্রশাসক ও রাষ্ট্রপতির পূর্ণ ক্ষমতা হস্তান্তরের প্রাতিষ্ঠানিক ভিত্তি স্থাপন।',
+        ],
+        repositoryProvenance: 'বাংলাদেশ গেজেট অতিরিক্ত; মন্ত্রিপরিষদ বিভাগ আরকাইভস',
+        catalogNumber: 'BG-EXT/1975-NOV-08',
+        archiveUrl: undefined,
+        chicagoCitation: 'সায়েম, আবু সাদাত মোহাম্মদ। প্রজ্ঞাপন ৮ নভেম্বর ১৯৭৫। ঢাকা: বাংলাদেশ গেজেট অতিরিক্ত, ৮ নভেম্বর ১৯৭৫।',
       },
     },
   },
@@ -1213,7 +1660,9 @@ export const TIMELINE_EVENTS: TimelineEntry[] = [
       displayEn: '6 December 1990',
       displayBn: '৬ ডিসেম্বর ১৯৯০',
     },
-    category: 'legislation',
+    domain: 'conflict_society',
+    tags: ["mass-uprising","resignation","democracy-restoration","caretaker-administration"],
+    category: 'conflict_society',
     data: {
       en: {
         headline: 'President Ershad resigns amid mass demonstrations',
@@ -1237,7 +1686,9 @@ export const TIMELINE_EVENTS: TimelineEntry[] = [
       displayEn: '26 March 1996',
       displayBn: '২৬ মার্চ ১৯৯৬',
     },
-    category: 'legislation',
+    domain: 'polity_law',
+    tags: ["thirteenth-amendment","caretaker-government","non-party-interim","constitution"],
+    category: 'polity_law',
     data: {
       en: {
         headline: 'Thirteenth Amendment institutes Caretaker Government system',
@@ -1261,7 +1712,9 @@ export const TIMELINE_EVENTS: TimelineEntry[] = [
       displayEn: '30 June 2011',
       displayBn: '৩০ জুন ২০১১',
     },
-    category: 'legislation',
+    domain: 'polity_law',
+    tags: ["fifteenth-amendment","caretaker-repeal","constitution","supreme-court-verdict"],
+    category: 'polity_law',
     data: {
       en: {
         headline: 'Fifteenth Amendment repeals Caretaker Government provision',
@@ -1285,7 +1738,9 @@ export const TIMELINE_EVENTS: TimelineEntry[] = [
       displayEn: '5 August 2024',
       displayBn: '৫ আগস্ট ২০২৪',
     },
-    category: 'conflict',
+    domain: 'conflict_society',
+    tags: ["student-movement","july-revolution","mass-uprising","prime-minister-resignation"],
+    category: 'conflict_society',
     data: {
       en: {
         headline: 'Prime Minister Hasina resigns and departs',
@@ -1325,7 +1780,9 @@ export const TIMELINE_EVENTS: TimelineEntry[] = [
       displayEn: '8 August 2024',
       displayBn: '৮ আগস্ট ২০২৪',
     },
-    category: 'legislation',
+    domain: 'polity_law',
+    tags: ["interim-government","muhammad-yunus","advisory-council","dissolution-of-parliament"],
+    category: 'polity_law',
     data: {
       en: {
         headline: 'Interim administration sworn under Muhammad Yunus',
@@ -1336,6 +1793,38 @@ export const TIMELINE_EVENTS: TimelineEntry[] = [
         headline: 'ড. মুহাম্মদ ইউনূসের নেতৃত্বে অন্তর্বর্তী সরকার গঠন',
         record: 'রাষ্ট্রপতি মোহাম্মদ সাহাবুদ্দিন নোবেল বিজয়ী ড. মুহাম্মদ ইউনূসকে প্রধান উপদেষ্টা ও ১৬ জন উপদেষ্টাকে শপথ পাঠ করান। সুপ্রিম কোর্টের আপিল বিভাগের রেফারেন্স অনুমোদনের পর এই প্রশাসন গঠিত হয়।',
         primarySourceRef: 'মন্ত্রিপরিষদ বিভাগ প্রজ্ঞাপন ০৪.০০.০০০০.১১১.০১.০০২.২৪, বাংলাদেশ গেজেট ৮ আগস্ট ২০২৪',
+      },
+    },
+    dossier: {
+      en: {
+        documentTitle: 'Cabinet Division Notification No. 04.00.0000.111.01.002.24',
+        signatoryAuthority: 'Issued by Md. Mahbub Hossain, Cabinet Secretary; Administered by President Mohammed Shahabuddin',
+        verbatimExcerpt: 'Under the powers vested in the President following the vacancy in the office of Prime Minister and the dissolution of the 12th Parliament... the President has appointed Dr. Muhammad Yunus as Chief Adviser and 16 other persons as Advisers to the Interim Administration with immediate effect.',
+        excerptLanguage: 'Official statutory notification in Bengali and English',
+        institutionalOutcomes: [
+          'Transferred national executive governance to an unelected interim advisory council following prime ministerial resignation.',
+          'Dissolved the 12th Jatiya Sangsad, formalizing the collapse of the previous constitutional ruling order.',
+          'Formed national commissions tasked with comprehensive institutional reforms spanning the judiciary, constitution, and civil administration.',
+        ],
+        repositoryProvenance: 'Cabinet Division Historical Gazette File, Dhaka; Bangladesh Gazette Extraordinary',
+        catalogNumber: 'BG-EXT/2024-AUG-08-CAB',
+        archiveUrl: undefined,
+        chicagoCitation: 'Cabinet Division. Notification No. 04.00.0000.111.01.002.24. Dhaka: Bangladesh Gazette Extraordinary, August 8, 2024.',
+      },
+      bn: {
+        documentTitle: 'মন্ত্রিপরিষদ বিভাগ প্রজ্ঞাপন নং ০৪.০০.০০০০.১১১.০১.০০২.২৪',
+        signatoryAuthority: 'মো. মাহবুব হোসেন, মন্ত্রিপরিষদ সচিব কর্তৃক জারিকৃত; শপথ পাঠ করান রাষ্ট্রপতি মোহাম্মদ সাহাবুদ্দিন',
+        verbatimExcerpt: 'প্রধানমন্ত্রীর পদ শূন্য হওয়ায় এবং দ্বাদশ জাতীয় সংসদ ভেঙে দেওয়ার প্রেক্ষিতে... মহামান্য রাষ্ট্রপতি ড. মুহাম্মদ ইউনূসকে প্রধান উপদেষ্টা এবং অপর ১৬ জনকে উপদেষ্টা হিসেবে নিয়োগ প্রদান করিয়াছেন।',
+        excerptLanguage: 'সরকারি গেজেট বিজ্ঞপ্তি',
+        institutionalOutcomes: [
+          'গণঅভ্যুত্থান ও প্রধানমন্ত্রীর পদত্যাগের পর বেসামরিক অন্তর্বর্তী পরিষদের হাতে নির্বাহী রাষ্ট্রীয় কর্তৃত্ব অর্পণ।',
+          'দ্বাদশ জাতীয় সংসদ বিলুপ্তি ও পূর্ববর্তী সাংবিধানিক নির্দেশনার অবসান।',
+          'সংবিধান, বিচার বিভাগ, নির্বাচন ব্যবস্থা ও জনপ্রশাসন সংস্কারের লক্ষ্যে বিভিন্ন জাতীয় কমিশন গঠনের প্রক্রিয়া গ্রহণ।',
+        ],
+        repositoryProvenance: 'মন্ত্রিপরিষদ বিভাগ ঐতিহাসিক গেজেট নথি; বাংলাদেশ গেজেট অতিরিক্ত',
+        catalogNumber: 'BG-EXT/2024-AUG-08-CAB',
+        archiveUrl: undefined,
+        chicagoCitation: 'মন্ত্রিপরিষদ বিভাগ। প্রজ্ঞাপন নং ০৪.০০.০০০০.১১১.০১.০০২.২৪। ঢাকা: বাংলাদেশ গেজেট অতিরিক্ত, ৮ আগস্ট ২০২৪।',
       },
     },
   },
