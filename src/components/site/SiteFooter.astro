@@ -1,0 +1,25 @@
+---
+import { type Locale, SITE_NAME, UI } from '@/lib/i18n';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const isBn = locale === 'bn';
+---
+
+<footer
+  class="border-t border-archival dark:border-archival-border bg-paper-aged dark:bg-archival-surface text-xs text-ink/70 dark:text-archival-pencil"
+>
+  <div class="max-w-5xl mx-auto px-4 sm:px-6 py-4 flex flex-col sm:flex-row gap-2 sm:items-center sm:justify-between">
+    <p class:list={[isBn ? 'font-bn-text' : 'font-academic italic']}>
+      <span class:list={['not-italic mr-1 text-ink dark:text-archival-bone', isBn ? 'font-bn-head' : 'font-mono uppercase tracking-wider text-[11px] font-bold']}>
+        {SITE_NAME[locale]}
+      </span>
+      — {UI.footerPolicy[locale]}
+    </p>
+    <a href="/api/v1/" class:list={['hover:text-ink dark:hover:text-archival-bone underline-offset-2 hover:underline shrink-0', isBn ? 'font-bn-text' : 'font-mono']}>
+      {UI.openData[locale]}
+    </a>
+  </div>
+</footer>

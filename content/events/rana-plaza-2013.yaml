@@ -1,0 +1,24 @@
+id: rana-plaza-2013
+date:
+  start:
+    year: 2013
+    month: 4
+    day: 24
+  display:
+    en: 24 April 2013
+    bn: ২৪ এপ্রিল ২০১৩
+domain: economy_infrastructure
+tags:
+  - garment-industry
+  - building-collapse
+  - labour
+  - savar
+  - casualties
+headline:
+  en: Rana Plaza building collapses at Savar
+  bn: সাভারে রানা প্লাজা ভবন ধস
+record:
+  en: The eight-storey Rana Plaza building in Savar, housing garment factories, collapsed during working hours. ILO publications give the number of deaths as between 1,132 and 1,136, most of them garment workers, with more than 2,500 people injured.
+  bn: সাভারে পোশাক কারখানা থাকা আটতলা রানা প্লাজা ভবন কর্মঘণ্টার মধ্যে ধসে পড়ে। আন্তর্জাতিক শ্রম সংস্থার প্রকাশনায় নিহতের সংখ্যা ১,১৩২ থেকে ১,১৩৬ বলা হয়েছে, যাদের বেশিরভাগ পোশাক শ্রমিক; আহত হন ২,৫০০ জনের বেশি।
+sources:
+  - ilo-rana-plaza

@@ -1,0 +1,23 @@
+id: famine-1770
+date:
+  start:
+    year: 1770
+  display:
+    en: 1770 CE
+    bn: ১৭৭০ খ্রিস্টাব্দ
+domain: ecology_health
+tags:
+  - famine
+  - chiattorer-monnontor
+  - drought
+  - mortality
+  - land-revenue
+  - colonial
+headline:
+  en: Famine follows 1769 crop failure in Bengal
+  bn: ১৭৬৯ সালের ফসলহানির পর বাংলায় দুর্ভিক্ষ
+record:
+  en: After the failure of rains and crops in 1769, famine spread across Bengal, then under East India Company revenue administration, while land revenue continued to be collected. In 1772 Warren Hastings reported to the Company's directors that about one-third of the inhabitants had died.
+  bn: ১৭৬৯ সালে অনাবৃষ্টি ও ফসলহানির পর ইস্ট ইন্ডিয়া কোম্পানির রাজস্ব প্রশাসনের অধীন বাংলায় দুর্ভিক্ষ ছড়িয়ে পড়ে, আর ভূমিরাজস্ব আদায় অব্যাহত থাকে। ১৭৭২ সালে ওয়ারেন হেস্টিংস কোম্পানির পরিচালকদের জানান যে প্রায় এক-তৃতীয়াংশ অধিবাসীর মৃত্যু হয়েছে।
+sources:
+  - hunter-annals-of-rural-bengal

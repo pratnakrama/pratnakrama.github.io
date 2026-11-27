@@ -1,0 +1,23 @@
+id: ershad-resignation-1990
+date:
+  start:
+    year: 1990
+    month: 12
+    day: 6
+  display:
+    en: 6 December 1990
+    bn: ৬ ডিসেম্বর ১৯৯০
+domain: conflict_society
+tags:
+  - protests
+  - resignation
+  - transition
+  - interim-government
+headline:
+  en: President Ershad resigns after mass protests
+  bn: ব্যাপক বিক্ষোভের পর রাষ্ট্রপতি এরশাদের পদত্যাগ
+record:
+  en: After weeks of protests and strikes led by three political alliances, President Hussain Muhammad Ershad resigned. Chief Justice Shahabuddin Ahmed became Acting President at the head of a non-party interim government to hold parliamentary elections.
+  bn: তিনটি রাজনৈতিক জোটের নেতৃত্বে কয়েক সপ্তাহের বিক্ষোভ ও হরতালের পর রাষ্ট্রপতি হুসেইন মুহম্মদ এরশাদ পদত্যাগ করেন। সংসদ নির্বাচন অনুষ্ঠানের জন্য গঠিত নির্দলীয় অন্তর্বর্তী সরকারের প্রধান হিসেবে প্রধান বিচারপতি সাহাবুদ্দীন আহমদ অস্থায়ী রাষ্ট্রপতি হন।
+sources:
+  - cabinet-division-notification-1990-12-06

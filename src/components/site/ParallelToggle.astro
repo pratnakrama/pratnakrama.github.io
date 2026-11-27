@@ -1,0 +1,55 @@
+---
+import type { Locale } from '@/lib/i18n';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const isBn = locale === 'bn';
+const label = isBn ? 'সমান্তরাল পাঠ: বাংলা ও ইংরেজি পাশাপাশি' : 'Parallel text: English and Bengali side by side';
+---
+
+<button
+  type="button"
+  data-parallel-toggle
+  aria-pressed="false"
+  title={label}
+  class:list={[
+    'inline-flex items-center gap-2 px-2.5 py-1 text-[11px] border border-archival dark:border-archival-border hover:border-terracotta transition-colors',
+    'aria-pressed:border-terracotta aria-pressed:text-terracotta',
+    isBn ? 'font-bn-text' : 'font-mono',
+  ]}
+>
+  <span aria-hidden="true" class="inline-flex gap-px">
+    <span class="w-1.5 h-3 bg-current opacity-80"></span><span class="w-1.5 h-3 bg-current opacity-40"></span>
+  </span>
+  <span class="font-mono">EN</span><span aria-hidden="true">|</span><span class="font-bn-text">বাং</span>
+  <span class="sr-only">{label}</span>
+</button>
+
+<script>
+  const KEY = 'pratnakrama-reading';
+  const root = document.documentElement;
+  const sync = () =>
+    document
+      .querySelectorAll<HTMLButtonElement>('[data-parallel-toggle]')
+      .forEach((b) => b.setAttribute('aria-pressed', String(root.dataset.reading === 'parallel')));
+  sync();
+  document.querySelectorAll<HTMLButtonElement>('[data-parallel-toggle]').forEach((btn) =>
+    btn.addEventListener('click', () => {
+      const on = root.dataset.reading !== 'parallel';
+      if (on) root.dataset.reading = 'parallel';
+      else delete root.dataset.reading;
+      try {
+        localStorage.setItem(KEY, on ? 'parallel' : 'single');
+      } catch {
+        /* not remembered */
+      }
+      document.querySelectorAll('.parallel-secondary').forEach((el) => el.setAttribute('aria-hidden', String(!on)));
+      sync();
+    })
+  );
+  if (root.dataset.reading === 'parallel') {
+    document.querySelectorAll('.parallel-secondary').forEach((el) => el.setAttribute('aria-hidden', 'false'));
+  }
+</script>

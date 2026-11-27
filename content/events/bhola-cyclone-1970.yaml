@@ -1,0 +1,25 @@
+id: bhola-cyclone-1970
+date:
+  start:
+    year: 1970
+    month: 11
+    day: 12
+  display:
+    en: 12 November 1970
+    bn: ১২ নভেম্বর ১৯৭০
+domain: ecology_health
+tags:
+  - cyclone
+  - bhola-cyclone
+  - disaster
+  - storm-surge
+  - casualties
+headline:
+  en: Cyclone and storm surge strike East Pakistan coast
+  bn: পূর্ব পাকিস্তানের উপকূলে ঘূর্ণিঝড় ও জলোচ্ছ্বাস
+record:
+  en: A tropical cyclone and storm surge struck the coast of East Pakistan, flooding Bhola, Hatia and other islands and coastal areas. Estimates of deaths range from about 300,000 to 500,000; no complete count was made. The pace of relief from the central government became a political issue before the December elections.
+  bn: পূর্ব পাকিস্তানের উপকূলে ঘূর্ণিঝড় ও জলোচ্ছ্বাসে ভোলা, হাতিয়াসহ বিভিন্ন দ্বীপ ও উপকূলীয় এলাকা প্লাবিত হয়। মৃতের সংখ্যার হিসাব প্রায় ৩,০০,০০০ থেকে ৫,০০,০০০; পূর্ণাঙ্গ গণনা করা হয়নি। কেন্দ্রীয় সরকারের ত্রাণ কার্যক্রমের গতি ডিসেম্বরের নির্বাচনের আগে একটি রাজনৈতিক বিষয়ে পরিণত হয়।
+sources:
+  - biswas-daly-bhola-cyclone-2021
+  - banglapedia-cyclone

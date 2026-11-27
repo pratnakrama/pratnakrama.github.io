@@ -1,0 +1,25 @@
+id: jinnah-dhaka-1948
+date:
+  start:
+    year: 1948
+    month: 3
+    day: 21
+  display:
+    en: 21 March 1948
+    bn: ২১ মার্চ ১৯৪৮
+domain: conflict_society
+tags:
+  - language-movement
+  - curzon-hall
+  - jinnah
+  - urdu
+  - bengali
+  - student-protest
+headline:
+  en: Jinnah proclaims Urdu state language policy
+  bn: ঢাকায় জিন্নাহ কর্তৃক উর্দু রাষ্ট্রভাষা ঘোষণা
+record:
+  en: Governor-General Muhammad Ali Jinnah stated in a public address at Dhaka Racecourse and reiterated on March 24 at Curzon Hall that Urdu alone would serve as the state language of Pakistan. Student groups in attendance registered public dissents during the address.
+  bn: রেসকোর্স ময়দানে ও ২৪ মার্চ কার্জন হলে গভর্নর জেনারেল মুহম্মদ আলী জিন্নাহ উর্দুকে পাকিস্তানের একমাত্র রাষ্ট্রভাষা হিসেবে ঘোষণা করেন। বক্তৃতাকালে উপস্থিত ছাত্ররা তাৎক্ষণিক প্রতিবাদ জানায়।
+sources:
+  - jinnah-speeches-governor-general

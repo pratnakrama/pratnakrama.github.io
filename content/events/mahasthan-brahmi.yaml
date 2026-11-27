@@ -1,0 +1,25 @@
+id: mahasthan-brahmi
+date:
+  start:
+    year: -300
+  end:
+    year: -201
+  approx: true
+  display:
+    en: c. 3rd century BCE
+    bn: আনু. খ্রিস্টপূর্ব ৩য় শতক
+domain: culture_thought
+tags:
+  - epigraphy
+  - brahmi
+  - pundranagara
+  - mauryan
+  - famine-relief
+headline:
+  en: Mahasthan Brahmi inscription records granary order
+  bn: মহাস্থান ব্রাহ্মীলিপিতে শস্যাগার সংক্রান্ত আদেশ
+record:
+  en: A fragmentary stone plaque inscribed in Prakrit in Brahmi script records an order concerning the distribution of paddy and coins from a granary at Pudanagala (Pundranagara) to people in distress. Found at Mahasthan, Bogra, on 30 November 1931, it is dated by its script to the Maurya period.
+  bn: প্রাকৃত ভাষায় ব্রাহ্মী লিপিতে খোদিত একটি খণ্ডিত প্রস্তরফলকে পুদনগল (পুণ্ড্রনগর) এর শস্যাগার থেকে দুর্দশাগ্রস্ত মানুষের মধ্যে ধান ও মুদ্রা বিতরণ সংক্রান্ত একটি আদেশ লিপিবদ্ধ রয়েছে। ৩০ নভেম্বর ১৯৩১ বগুড়ার মহাস্থানে পাওয়া ফলকটি লিপির ভিত্তিতে মৌর্য যুগের বলে নির্ধারিত।
+sources:
+  - mahasthan-brahmi-inscription

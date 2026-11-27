@@ -1,0 +1,27 @@
+---
+/**
+ * A text in the page language, followed by the same text in the other
+ * language. The second copy is hidden unless parallel reading is on
+ * (html[data-reading="parallel"], toggled by ParallelToggle).
+ */
+import { type Locale, otherLocale } from '@/lib/i18n';
+
+type Tag = 'p' | 'div' | 'blockquote' | 'span' | 'li';
+interface Props {
+  locale: Locale;
+  text: { en: string; bn: string };
+  as?: Tag;
+  /** Classes for each language's copy. */
+  classFor: (lang: Locale) => (string | false | undefined)[];
+}
+const { locale, text, as = 'p', classFor } = Astro.props;
+const other = otherLocale(locale);
+const Tag = as;
+---
+
+<div class="parallel-pair">
+  <Tag class:list={classFor(locale)}>{text[locale]}</Tag>
+  <Tag class:list={['parallel-secondary', ...classFor(other)]} lang={other} data-pagefind-ignore aria-hidden="true">
+    {text[other]}
+  </Tag>
+</div>

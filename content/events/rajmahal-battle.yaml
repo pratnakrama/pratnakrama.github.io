@@ -1,0 +1,23 @@
+id: rajmahal-battle
+date:
+  start:
+    year: 1576
+    month: 7
+    day: 12
+  display:
+    en: 12 July 1576
+    bn: ১২ জুলাই ১৫৭৬
+domain: conflict_society
+tags:
+  - battle
+  - mughal
+  - karrani
+  - rajmahal
+headline:
+  en: Mughal army defeats Daud Khan Karrani at Rajmahal
+  bn: রাজমহলে মুঘল বাহিনীর কাছে দাউদ খান কররানীর পরাজয়
+record:
+  en: A Mughal army under Khan Jahan defeated Daud Khan Karrani, the last Karrani sultan of Bengal, near Rajmahal; Daud was captured and executed. Bengal was then organised as a Mughal province, although local rulers in eastern Bengal resisted Mughal control for several decades.
+  bn: খান জাহানের নেতৃত্বে মুঘল বাহিনী রাজমহলের কাছে বাংলার শেষ কররানী সুলতান দাউদ খান কররানীকে পরাজিত করে; দাউদ খান বন্দি হন এবং তাঁর প্রাণদণ্ড কার্যকর করা হয়। এরপর বাংলাকে মুঘল সুবাহ হিসেবে সংগঠিত করা হয়, যদিও পূর্ব বাংলার স্থানীয় শাসকরা কয়েক দশক মুঘল নিয়ন্ত্রণ প্রতিরোধ করেন।
+sources:
+  - akbarnama-beveridge

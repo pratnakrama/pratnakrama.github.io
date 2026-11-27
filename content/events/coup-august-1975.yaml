@@ -1,0 +1,31 @@
+id: coup-august-1975
+date:
+  start:
+    year: 1975
+    month: 8
+    day: 15
+  display:
+    en: 15 August 1975
+    bn: ১৫ আগস্ট ১৯৭৫
+domain: conflict_society
+tags:
+  - coup
+  - assassination
+  - martial-law
+  - military
+  - indemnity
+headline:
+  en: Army officers kill President Sheikh Mujibur Rahman
+  bn: সামরিক অভ্যুত্থানে রাষ্ট্রপতি শেখ মুজিবুর রহমান নিহত
+record:
+  en: A group of army officers attacked President Sheikh Mujibur Rahman's residence at Road 32, Dhanmondi, killing him and members of his family and household. Commerce Minister Khondaker Mostaq Ahmad became President, and martial law was proclaimed.
+  bn: সেনাবাহিনীর একদল কর্মকর্তা ধানমন্ডির ৩২ নম্বর সড়কে রাষ্ট্রপতি শেখ মুজিবুর রহমানের বাসভবনে আক্রমণ করে তাঁকে এবং তাঁর পরিবার ও বাসভবনের কয়েকজনকে হত্যা করে। বাণিজ্যমন্ত্রী খন্দকার মোশতাক আহমদ রাষ্ট্রপতি হন এবং সামরিক আইন জারি করা হয়।
+sources:
+  - martial-law-proclamation-1975-08-20
+outcomes:
+  en:
+    - A Proclamation dated 20 August 1975 declared martial law with effect from the morning of 15 August 1975.
+    - The Indemnity Ordinance of 26 September 1975 barred legal proceedings against those involved in the events of 15 August; it was repealed by Parliament in 1996.
+  bn:
+    - ২০ আগস্ট ১৯৭৫ তারিখের একটি ঘোষণায় ১৫ আগস্ট ১৯৭৫ সকাল থেকে কার্যকর ধরে সামরিক আইন জারি করা হয়।
+    - ২৬ সেপ্টেম্বর ১৯৭৫ তারিখের ইনডেমনিটি অধ্যাদেশে ১৫ আগস্টের ঘটনায় জড়িতদের বিরুদ্ধে আইনি ব্যবস্থা নেওয়া রুদ্ধ করা হয়; ১৯৯৬ সালে সংসদ অধ্যাদেশটি বাতিল করে।

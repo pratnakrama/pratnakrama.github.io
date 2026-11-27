@@ -1,11 +1,10 @@
 import type { Config } from "tailwindcss";
+import animate from "tailwindcss-animate";
 
 const config: Config = {
   darkMode: "class",
   content: [
-    "./pages/**/*.{js,ts,jsx,tsx,mdx}",
-    "./components/**/*.{js,ts,jsx,tsx,mdx}",
-    "./app/**/*.{js,ts,jsx,tsx,mdx}",
+    "./src/**/*.{astro,html,js,ts,jsx,tsx,md,mdx}",
   ],
   theme: {
     extend: {
@@ -54,7 +53,7 @@ const config: Config = {
         serif: ["var(--font-academic-serif)", "Georgia", "Cambria", "serif"],
         headline: ["var(--font-instrument-serif)", "Georgia", "serif"],
         academic: ["var(--font-academic-serif)", "Georgia", "Cambria", "serif"],
-        typewriter: ["var(--font-typewriter-dirty)", "Courier New", "monospace"],
+        record: ["var(--font-instrument-sans)", "system-ui", "sans-serif"],
         title: ["var(--font-instrument-sans)", "system-ui", "sans-serif"],
         "instrument-sans": ["var(--font-instrument-sans)", "system-ui", "sans-serif"],
         "bn-head": ["var(--font-shokuntola)", "var(--font-purno)", "serif"],
@@ -70,7 +69,7 @@ const config: Config = {
       },
     },
   },
-  plugins: [],
+  plugins: [animate],
 };
 
 export default config;

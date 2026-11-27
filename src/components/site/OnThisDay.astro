@@ -1,0 +1,88 @@
+---
+/**
+ * "On this day": records whose exact date shares today's month and day, or,
+ * if none, the next anniversary. Chosen in the browser (the site is static),
+ * so the panel stays hidden without JavaScript.
+ */
+import { type Locale, localePath, paths } from '@/lib/i18n';
+import { events } from '@/lib/registry';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const isBn = locale === 'bn';
+
+const dated = events
+  .filter((e) => e.granularity === 'exact_date' && e.date.start.month && e.date.start.day)
+  .map((e) => ({
+    m: e.date.start.month!,
+    d: e.date.start.day!,
+    date: e.date.display[locale],
+    headline: e.headline[locale],
+    href: localePath(locale, paths.event(e.id)),
+  }));
+
+const labels = isBn
+  ? { today: 'আজকের তারিখে', next: 'পরবর্তী বার্ষিকী' }
+  : { today: 'On this day', next: 'Next anniversary' };
+---
+
+<section
+  hidden
+  data-on-this-day
+  data-items={JSON.stringify(dated)}
+  data-label-today={labels.today}
+  data-label-next={labels.next}
+  class="mb-10 border border-archival dark:border-archival-border bg-paper-tint/60 dark:bg-archival-surface p-4"
+  aria-live="polite"
+>
+  <h2 class:list={['text-[11px] tracking-wider text-terracotta mb-2', isBn ? 'font-bn-text' : 'font-mono uppercase']} data-otd-label></h2>
+  <ul class="space-y-2" data-otd-list></ul>
+</section>
+
+<script>
+  interface Item {
+    m: number;
+    d: number;
+    date: string;
+    headline: string;
+    href: string;
+  }
+  for (const section of document.querySelectorAll<HTMLElement>('[data-on-this-day]')) {
+    const items = JSON.parse(section.dataset.items || '[]') as Item[];
+    if (!items.length) continue;
+    const now = new Date();
+    const today = { m: now.getMonth() + 1, d: now.getDate() };
+    // Days from today to the next occurrence of month/day (0 = today).
+    const until = (it: Item) => {
+      const y = now.getFullYear();
+      const start = Date.UTC(y, today.m - 1, today.d);
+      let next = Date.UTC(y, it.m - 1, it.d);
+      if (next < start) next = Date.UTC(y + 1, it.m - 1, it.d);
+      return Math.round((next - start) / 86_400_000);
+    };
+    const soonest = Math.min(...items.map(until));
+    const chosen = items.filter((it) => until(it) === soonest);
+    section.querySelector('[data-otd-label]')!.textContent =
+      soonest === 0 ? section.dataset.labelToday! : section.dataset.labelNext!;
+    const list = section.querySelector('[data-otd-list]')!;
+    const lang = document.documentElement.lang;
+    for (const it of chosen) {
+      const li = document.createElement('li');
+      const a = document.createElement('a');
+      a.href = it.href;
+      a.className = 'group block';
+      const date = document.createElement('span');
+      date.className = `block text-xs text-ink/60 dark:text-archival-pencil ${lang === 'bn' ? 'font-bn-text' : 'font-mono'}`;
+      date.textContent = it.date;
+      const head = document.createElement('span');
+      head.className = `block text-[15px] text-ink dark:text-archival-bone group-hover:text-terracotta ${lang === 'bn' ? 'font-bn-text font-bold' : 'font-record font-semibold'}`;
+      head.textContent = it.headline;
+      a.append(date, head);
+      li.append(a);
+      list.append(li);
+    }
+    section.hidden = false;
+  }
+</script>

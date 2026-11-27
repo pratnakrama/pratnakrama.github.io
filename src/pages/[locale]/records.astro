@@ -1,0 +1,20 @@
+---
+import Base from '@/layouts/Base.astro';
+import PageTitle from '@/components/site/PageTitle.astro';
+import EventList from '@/components/site/EventList.astro';
+import OnThisDay from '@/components/site/OnThisDay.astro';
+import { LOCALES, type Locale, SITE_TAGLINE, UI, num, paths } from '@/lib/i18n';
+import { events } from '@/lib/registry';
+
+export function getStaticPaths() {
+  return LOCALES.map((locale) => ({ params: { locale } }));
+}
+
+const locale = Astro.params.locale as Locale;
+---
+
+<Base locale={locale} title={UI.allRecords[locale]} path={paths.records}>
+  <PageTitle locale={locale} eyebrow={num(locale, UI.count[locale](events.length))} title={UI.allRecords[locale]} subtitle={SITE_TAGLINE[locale]} />
+  <OnThisDay locale={locale} />
+  <EventList locale={locale} events={events} groupByEpoch />
+</Base>

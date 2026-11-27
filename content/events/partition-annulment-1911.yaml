@@ -1,0 +1,23 @@
+id: partition-annulment-1911
+date:
+  start:
+    year: 1911
+    month: 12
+    day: 12
+  display:
+    en: 12 December 1911
+    bn: ১২ ডিসেম্বর ১৯১১
+domain: polity_law
+tags:
+  - annulment
+  - reunification
+  - delhi-durbar
+  - imperial-decree
+headline:
+  en: Imperial Durbar annuls 1905 Bengal partition
+  bn: দিল্লি দরবারে বঙ্গভঙ্গ রদের ঘোষণা জারি
+record:
+  en: King George V announced at the Delhi Durbar the revocation of the 1905 partition of Bengal. Bengali-speaking divisions were reunited under a governor, while the imperial capital of India was simultaneously transferred from Calcutta to Delhi.
+  bn: দিল্লি দরবারে রাজা পঞ্চম জর্জ ১৯০৫ সালের বঙ্গভঙ্গ বাতিলের ঘোষণা দেন। বাংলাভাষী বিভাগগুলোকে পুনরায় একীভূত করে গভর্নরের অধীনে আনা হয় এবং ভারতের রাজধানী কলকাতা থেকে দিল্লিতে স্থানান্তর করা হয়।
+sources:
+  - delhi-durbar-proclamation-1911

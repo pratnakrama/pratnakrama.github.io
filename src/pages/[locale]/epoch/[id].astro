@@ -1,0 +1,38 @@
+---
+import Base from '@/layouts/Base.astro';
+import PageTitle from '@/components/site/PageTitle.astro';
+import EventList from '@/components/site/EventList.astro';
+import { LOCALES, type Locale, UI, num, paths } from '@/lib/i18n';
+import { EVIDENCE_BASIS_LABELS } from '@/lib/content/labels';
+import { epochs, eventsInEpoch } from '@/lib/registry';
+import type { Epoch } from '@/lib/content/schema';
+
+export function getStaticPaths() {
+  return LOCALES.flatMap((locale) => epochs.map((epoch) => ({ params: { locale, id: epoch.id }, props: { epoch } })));
+}
+
+const locale = Astro.params.locale as Locale;
+const { epoch } = Astro.props as { epoch: Epoch };
+const isBn = locale === 'bn';
+const list = eventsInEpoch(epoch.id);
+const index = epochs.findIndex((e) => e.id === epoch.id) + 1;
+---
+
+<Base locale={locale} title={epoch.title[locale]} description={epoch.evidence.text[locale]} path={paths.epoch(epoch.id)}>
+  <PageTitle
+    locale={locale}
+    eyebrow={`${UI.epoch[locale]} ${num(locale, index)} · ${epoch.period[locale]}`}
+    title={epoch.title[locale]}
+  >
+    <p class:list={['mt-4 text-sm leading-relaxed text-ink/80 dark:text-archival-bone', isBn ? 'font-bn-text' : 'font-academic']}>
+      <span class:list={['block text-[10px] tracking-wider text-terracotta mb-1', isBn ? 'font-bn-text' : 'font-mono uppercase']}>
+        {EVIDENCE_BASIS_LABELS[epoch.evidence.basis][locale]}
+      </span>
+      {epoch.evidence.text[locale]}
+    </p>
+  </PageTitle>
+  <h2 class:list={['text-[11px] tracking-wider text-ink/55 dark:text-archival-pencil mb-3', isBn ? 'font-bn-text' : 'font-mono uppercase']}>
+    {UI.recordsInEpoch[locale]} · {num(locale, UI.count[locale](list.length))}
+  </h2>
+  <EventList locale={locale} events={list} />
+</Base>

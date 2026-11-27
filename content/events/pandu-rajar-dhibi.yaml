@@ -1,0 +1,24 @@
+id: pandu-rajar-dhibi
+date:
+  start:
+    year: -1600
+  end:
+    year: -750
+  approx: true
+  display:
+    en: c. 1600–750 BCE (attributed)
+    bn: আনু. খ্রিস্টপূর্ব ১৬০০–৭৫০ (আরোপিত)
+domain: culture_thought
+tags:
+  - archaeology
+  - chalcolithic
+  - prehistory
+  - ajay-valley
+headline:
+  en: Chalcolithic settlement layers at Pandu Rajar Dhibi
+  bn: পাণ্ডু রাজার ঢিবিতে তাম্রপ্রস্তর যুগের বসতিস্তর
+record:
+  en: Excavations at Pandu Rajar Dhibi in the Ajay valley, Bardhaman, between 1962 and 1965 found a sequence of six periods, the first two Chalcolithic, the first such site recorded in West Bengal. The Chalcolithic of the region is placed at about 1600 to 750 BCE; that range is a period attribution, not a radiocarbon date from this site.
+  bn: ১৯৬২ থেকে ১৯৬৫ সালের মধ্যে বর্ধমানের অজয় উপত্যকায় পাণ্ডু রাজার ঢিবিতে খননে ছয়টি পর্বের ধারা পাওয়া যায়, যার প্রথম দুটি তাম্রপ্রস্তর যুগের; পশ্চিমবঙ্গে নথিভুক্ত এমন প্রথম স্থান এটি। অঞ্চলের তাম্রপ্রস্তর যুগ খ্রিস্টপূর্ব প্রায় ১৬০০ থেকে ৭৫০ ধরা হয়; এটি পর্বভিত্তিক আরোপ, এই স্থানের রেডিওকার্বন তারিখ নয়।
+sources:
+  - pandu-rajar-dhibi-excavations

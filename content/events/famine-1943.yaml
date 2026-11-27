@@ -1,0 +1,41 @@
+id: famine-1943
+date:
+  start:
+    year: 1943
+  display:
+    en: "1943"
+    bn: ১৯৪৩
+domain: ecology_health
+tags:
+  - famine
+  - panchasher-monnontor
+  - wartime-denial
+  - food-crisis
+  - mortality
+  - colonial
+headline:
+  en: Famine in Bengal during the Second World War
+  bn: দ্বিতীয় বিশ্বযুদ্ধকালে বাংলায় দুর্ভিক্ষ
+record:
+  en: Rice prices in Bengal rose steeply through 1943, following wartime measures that included the 1942 "denial policy" removing rice stocks and boats from coastal districts to deny them to a possible Japanese invasion. The Famine Inquiry Commission reported in 1945 that about 1.5 million people died from the famine and the epidemics that followed.
+  bn: ১৯৪৩ সাল জুড়ে বাংলায় চালের দাম তীব্রভাবে বাড়ে; এর আগে যুদ্ধকালীন ব্যবস্থার অংশ হিসেবে ১৯৪২ সালের "ডিনায়াল পলিসি" বা অপসারণ নীতিতে সম্ভাব্য জাপানি আক্রমণ ঠেকাতে উপকূলীয় জেলাগুলো থেকে চালের মজুত ও নৌকা সরিয়ে নেওয়া হয়। ১৯৪৫ সালে দুর্ভিক্ষ তদন্ত কমিশন জানায় যে দুর্ভিক্ষ ও পরবর্তী মহামারিতে প্রায় ১৫ লক্ষ মানুষের মৃত্যু হয়।
+sources:
+  - famine-inquiry-commission-report-1945
+  - sen-poverty-and-famines-1981
+disputed:
+  metric:
+    en: Deaths attributed to the famine
+    bn: দুর্ভিক্ষজনিত মৃত্যু
+  claims:
+    - source:
+        en: Famine Inquiry Commission, Report on Bengal (1945)
+        bn: দুর্ভিক্ষ তদন্ত কমিশন, বাংলা বিষয়ক প্রতিবেদন (১৯৪৫)
+      figure:
+        en: about 1.5 million
+        bn: প্রায় ১৫ লক্ষ
+    - source:
+        en: Amartya Sen, Poverty and Famines (1981)
+        bn: অমর্ত্য সেন, পভার্টি অ্যান্ড ফেমিনস (১৯৮১)
+      figure:
+        en: about 2.7 to 3 million
+        bn: প্রায় ২৭ থেকে ৩০ লক্ষ

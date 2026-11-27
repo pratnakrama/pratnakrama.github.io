@@ -1,0 +1,26 @@
+id: sasanka-gold
+date:
+  start:
+    year: 600
+  end:
+    year: 625
+  approx: true
+  display:
+    en: c. 600–625 CE
+    bn: আনু. ৬০০–৬২৫ খ্রিস্টাব্দ
+domain: polity_law
+tags:
+  - coinage
+  - numismatics
+  - gold-coins
+  - sasanka
+  - gauda
+  - karnasuvarna
+headline:
+  en: Sasanka rules Gauda from Karnasuvarna
+  bn: কর্ণসুবর্ণ থেকে শশাঙ্কের গৌড় শাসন
+record:
+  en: Sasanka, king of Gauda, ruled from his capital Karnasuvarna in the early 7th century. Gold coins issued in his name show Shiva with a bull, and a stone seal-matrix from Rohtasgarh names him as Mahasamanta Shashankadeva.
+  bn: গৌড়ের রাজা শশাঙ্ক সপ্তম শতকের গোড়ায় তাঁর রাজধানী কর্ণসুবর্ণ থেকে শাসন করেন। তাঁর নামে জারি করা স্বর্ণমুদ্রায় ষাঁড়সহ শিবের মূর্তি রয়েছে, এবং রোহতাসগড়ের একটি প্রস্তর-সিলমোহরে তাঁকে মহাসামন্ত শশাঙ্কদেব নামে উল্লেখ করা হয়েছে।
+sources:
+  - cii-vol-3-rohtasgarh-seal

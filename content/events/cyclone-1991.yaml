@@ -1,0 +1,24 @@
+id: cyclone-1991
+date:
+  start:
+    year: 1991
+    month: 4
+    day: 29
+  display:
+    en: 29 April 1991
+    bn: ২৯ এপ্রিল ১৯৯১
+domain: ecology_health
+tags:
+  - cyclone
+  - storm-surge
+  - chittagong
+  - disaster
+  - casualties
+headline:
+  en: Cyclone strikes Chittagong coast
+  bn: চট্টগ্রাম উপকূলে ঘূর্ণিঝড়
+record:
+  en: A tropical cyclone made landfall south of Chittagong on the night of 29–30 April, with a storm surge across the coast and offshore islands including Kutubdia, Sandwip and Maheshkhali. About 138,000 to 139,000 deaths are commonly cited; local surveys have questioned the precision of that figure.
+  bn: ২৯–৩০ এপ্রিল রাতে একটি ঘূর্ণিঝড় চট্টগ্রামের দক্ষিণে আঘাত হানে এবং উপকূল ও কুতুবদিয়া, সন্দ্বীপ ও মহেশখালীসহ দ্বীপগুলোতে জলোচ্ছ্বাস হয়। সাধারণত প্রায় ১,৩৮,০০০ থেকে ১,৩৯,০০০ জনের মৃত্যুর কথা উল্লেখ করা হয়; স্থানীয় জরিপে এই সংখ্যার নির্ভুলতা নিয়ে প্রশ্ন তোলা হয়েছে।
+sources:
+  - banglapedia-cyclone

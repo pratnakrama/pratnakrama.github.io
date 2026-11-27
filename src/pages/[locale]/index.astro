@@ -1,0 +1,31 @@
+---
+import Base from '@/layouts/Base.astro';
+import LedgerApp from '@/components/LedgerApp';
+import { LOCALES, type Locale, SITE_NAME, SITE_TAGLINE, localePath } from '@/lib/i18n';
+
+export function getStaticPaths() {
+  return LOCALES.map((locale) => ({ params: { locale } }));
+}
+
+const locale = Astro.params.locale as Locale;
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    name: SITE_NAME[locale],
+    alternateName: SITE_NAME[locale === 'en' ? 'bn' : 'en'],
+    url: new URL(localePath(locale), Astro.site).href,
+    inLanguage: locale,
+    description: SITE_TAGLINE[locale],
+    potentialAction: {
+      '@type': 'SearchAction',
+      target: `${new URL(localePath(locale, 'search'), Astro.site).href}?q={query}`,
+      'query-input': 'required name=query',
+    },
+  },
+];
+---
+
+<Base locale={locale} path="" bare jsonLd={jsonLd}>
+  <LedgerApp client:load locale={locale} />
+</Base>

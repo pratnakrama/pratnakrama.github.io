@@ -1,0 +1,32 @@
+id: plassey-battle
+date:
+  start:
+    year: 1757
+    month: 6
+    day: 23
+  display:
+    en: 23 June 1757
+    bn: ২৩ জুন ১৭৫৭
+domain: conflict_society
+tags:
+  - battle
+  - plassey
+  - east-india-company
+  - colonial
+  - mir-jafar
+  - siraj-ud-daulah
+headline:
+  en: East India Company defeats Siraj-ud-Daulah at Plassey
+  bn: পলাশীতে ইস্ট ইন্ডিয়া কোম্পানির কাছে সিরাজউদ্দৌলার পরাজয়
+record:
+  en: East India Company forces under Robert Clive defeated the army of Nawab Siraj-ud-Daulah at Plassey after the Nawab's commander Mir Jafar, who had agreed terms with the Company beforehand, kept his troops out of the battle. Mir Jafar was installed as Nawab; Siraj-ud-Daulah was captured and killed at Murshidabad on 2 July.
+  bn: রবার্ট ক্লাইভের নেতৃত্বে ইস্ট ইন্ডিয়া কোম্পানির বাহিনী পলাশীতে নবাব সিরাজউদ্দৌলার সেনাবাহিনীকে পরাজিত করে; আগে থেকেই কোম্পানির সঙ্গে চুক্তিবদ্ধ নবাবের সেনাপতি মীর জাফর তাঁর সৈন্যদের যুদ্ধ থেকে বিরত রাখেন। মীর জাফরকে নবাব করা হয়; ২ জুলাই সিরাজউদ্দৌলাকে আটক করে মুর্শিদাবাদে হত্যা করা হয়।
+sources:
+  - treaty-mir-jafar-1757
+outcomes:
+  en:
+    - Under the treaty with the Company, Mir Jafar granted it the zamindari of the lands south of Calcutta, later the district of 24 Parganas.
+    - Mir Jafar agreed to pay compensation to the Company and to residents of Calcutta for losses in the capture of the town in 1756.
+  bn:
+    - কোম্পানির সঙ্গে চুক্তি অনুযায়ী মীর জাফর কলকাতার দক্ষিণের এলাকার জমিদারি কোম্পানিকে দেন, যা পরে ২৪ পরগনা জেলা হয়।
+    - ১৭৫৬ সালে কলকাতা দখলের সময়ের ক্ষতির জন্য মীর জাফর কোম্পানি ও কলকাতার অধিবাসীদের ক্ষতিপূরণ দিতে সম্মত হন।

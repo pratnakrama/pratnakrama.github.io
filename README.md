@@ -1,6 +1,6 @@
-# Kalrekha (কালরেখা) — Factual Chronicling & Calendar-Date Engine
+# Pratnakrama (প্রত্নক্রম) — Factual Chronicling & Calendar-Date Engine
 
-> **"কালরেখা" (Kalrekha)** is a bespoke, bilingual (English/Bengali) gazette-style chronological register of Bengal and Bangladesh from prehistoric archaeological horizons to contemporary history.
+> **"প্রত্নক্রম" (Pratnakrama, also romanized Protnokrom)** is a bespoke, bilingual (English/Bengali) gazette-style chronological register of Bengal and Bangladesh from prehistoric archaeological horizons to contemporary history.
 
 ---
 
@@ -18,87 +18,103 @@
 
 ---
 
-## Data Schema (`types/timeline.ts`)
+## Content Pipeline
 
-```typescript
-export type Granularity = 'epoch' | 'year' | 'exact_date';
+Records live as bilingual YAML in [`content/`](content/README.md): one file per
+event, one per primary source, plus epoch bands, domains and the editorial
+vocabulary. `npm run content:build` validates every file (schema, calendar-valid
+dates, cross-references, contiguous epochs), runs the editorial linter, and
+writes `src/data/generated/content.json` for the app.
 
-export type Category =
-  | 'epigraphy'
-  | 'legislation'
-  | 'conflict'
-  | 'demography_disaster'
-  | 'treaty_border';
+The linter enforces the policy above in code:
 
-export interface TimelineEntry {
-  id: string;
-  sortKey: number; 
-  granularity: Granularity;
-  
-  date: {
-    iso?: string; // "1952-02-21"
-    displayEn: string; // "21 February 1952" / "c. 450–100 BCE"
-    displayBn: string; // "২১ ফেব্রুয়ারি ১৯৫২" / "আনু. খ্রিস্টপূর্ব ৪৫০–১০০"
-  };
+- **Banned evaluative terms** (English and Bengali) fail the build.
+- **Length limits**: headlines over 8 words or records over 3 sentences are flagged.
+- **EN/BN parity**: figures that appear in only one language, or a Bengali record much
+  shorter than the English, are flagged for review. Bengali numerals and Indian-system
+  units (হাজার, লক্ষ, কোটি) are normalised before comparison.
+- **Sourcing**: every event cites at least one registered source; disputed figures need
+  two or more. Sources carry a `verified` flag that is set only after checking against
+  the holding repository.
 
-  category: Category;
+See the [content guide](content/README.md) for the file format and every rule.
 
-  data: {
-    en: {
-      headline: string; // Max 8 words. Direct, neutral.
-      record: string;   // 2 to 3 sentences maximum. Factual actions only.
-      primarySourceRef: string; // Specific archive catalog / gazette volume
-    };
-    bn: {
-      headline: string; // সর্বোচ্চ ৮ শব্দ। সম্পূর্ণ নিরপেক্ষ ও তথ্যভিত্তিক।
-      record: string;   // সর্বোচ্চ ২-৩ বাক্য। শুধু ঘটনা ও প্রাতিষ্ঠানিক তথ্য।
-      primarySourceRef: string;
-    };
-  };
+**Contributing:** corrections and proposals go through GitHub issue forms (linked from every record and source page); editors can use the browser editor at `/admin/`, where every save becomes a reviewed pull request. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
-  disputedStats?: {
-    en: {
-      metric: string;
-      claims: { source: string; figure: string }[];
-    };
-    bn: {
-      metric: string;
-      claims: { source: string; figure: string }[];
-    };
-  };
-}
+---
+
+## Reading Features
+
+- **Ledger** (`/en/`, `/bn/`): dense chronological table with epoch rail, domain filter and inline search. All rows are rendered into the HTML, so it reads without JavaScript; off-screen rows are skipped by `content-visibility`.
+- **Timeline** (`/{en,bn}/timeline/`): records in domain lanes on a deep-time axis. Each epoch has its own scale (break marks show where it changes), ranges are bars, approximate dates are hollow or dashed. Zoom with the buttons or Ctrl + scroll; a mini-map shows the whole span. Rendered as SVG with real links, so it works without JavaScript too.
+- **Parallel text** on record pages: an EN | বাং toggle shows every text beside its translation, which also makes divergence between the two versions visible. The choice is remembered.
+- **Jump to… (Ctrl/⌘ K)** on every page: records, epochs and domains in either language; type a year (Arabic or Bengali digits) for the nearest records; switch language or theme.
+- **On this day** on the records page: records sharing today's date, or the next anniversary.
+- **Keyboard** on the ledger: `/` search, `L` language, `T` theme, `Esc` close.
+
+---
+
+## Typography
+
+| Role | Face | Files |
+|---|---|---|
+| Latin headings | Instrument Serif | Fontsource (self-hosted) |
+| Latin text | EB Garamond | Fontsource (self-hosted) |
+| Record headlines, brand, labels | Instrument Sans (semibold for headlines) | Fontsource (self-hosted) |
+| Bengali headings | Shokuntola (weight 400 only, no faux bold) | `fonts/` → woff2 subset |
+| Bengali text | Purno Regular / Bold | `fonts/` → woff2 subset |
+
+Short metadata (dates, badges) uses the system monospace; sentences never do.
+Source TTFs live in `fonts/` and are not shipped (the typewriter faces there are no longer used). `npm run fonts:build` writes Bengali + Latin subsets as WOFF2 to `src/assets/fonts/` (committed). Bengali is never set in italic, so no italic Bengali faces are shipped.
+
+---
+
+## Site Structure
+
+Static site built with [Astro](https://astro.build) and deployed to GitHub Pages.
+The interactive ledger is a React island; every other page is plain HTML.
+
+| URL | Page |
+|---|---|
+| `/` | Sends readers to `/en/` or `/bn/` (saved preference, then browser language) |
+| `/{en,bn}/` | Interactive ledger |
+| `/{en,bn}/records/` | Every record, grouped by epoch (works without JavaScript) |
+| `/{en,bn}/event/{id}/` | Record page: text, excerpt, outcomes, contested figures, sources, citation |
+| `/{en,bn}/epoch/{id}/`, `/domain/{id}/`, `/tag/{tag}/` | Records by epoch, domain, tag |
+| `/{en,bn}/source/{id}/` | Source entry with verification status and the records that cite it |
+| `/{en,bn}/timeline/` | Deep-time timeline |
+| `/{en,bn}/search/` | Full-text search ([Pagefind](https://pagefind.app), built at deploy time, per language) |
+| `/api/v1/` | Open data: `events.json`, `events/{id}.json`, `events.csv`, `sources.json`, `epochs.json` |
+| `/admin/` | Content editor (Sveltia CMS, self-hosted; edits become pull requests) |
+
+Every page has `hreflang` links to its other-language twin, a canonical URL, and
+JSON-LD structured data on record pages. Record pages have a 1200×630 social preview
+image (`/og/en/{id}.png`, rendered at build time with resvg in Instrument Serif/Sans). Previews are English only:
+resvg mis-shapes Bengali with the site's fonts, so Bengali pages reuse the English image. `sitemap-index.xml` and `robots.txt` are
+generated on build.
+
 ```
-
----
-
-## Dynamic Collapsible Navigation
-
-- **Collapsed on Scroll:** When scrolling through the timeline, the top masthead automatically collapses into a compact 48px archival toolbar, maximizing screen real estate for date-by-date reading.
-- **Instant Expansion / Scroll-to-Top:** Clicking the brand title or the expand control smoothly brings the user back to the top and opens the full editorial masthead.
-
----
-
-## Typography Matrix
-
-- **Latin Headline:** *Instrument Serif*
-- **Academic Latin Text:** *EB Garamond* (Regular, Italic, Semi-Bold, Bold)
-- **Bengali Headline:** *Shokuntola* (`font-weight: 400 !important;` without faux bold)
-- **Bengali Text:** *Purno* (Regular, Bold, Italic)
+content/          records (YAML), see content/README.md
+scripts/          content compiler CLI
+src/pages/        routes (Astro)
+src/layouts/      page shell, theme boot script, SEO tags
+src/components/   React ledger island + site/ Astro components
+src/lib/          content pipeline, i18n strings, registry, API helpers
+src/styles/       global CSS and self-hosted fonts
+```
 
 ---
 
 ## Running Locally
 
+Requires Node.js 22.23 or newer.
+
 ```bash
-# Install dependencies
 npm install
-
-# Run development server
-npm run dev
-
-# Build for production
-npm run build
-
-# Start production server
-npm run start
+npm run dev              # builds content, then starts the dev server (search needs a build)
+npm run build            # builds content, the static site in dist/, and the search index
+npm run preview          # serves dist/
+npm test                 # content pipeline tests
+npm run typecheck        # astro check
+npm run content:report   # writes reports/content-report.md
 ```

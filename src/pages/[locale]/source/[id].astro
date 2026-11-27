@@ -1,0 +1,49 @@
+---
+import Base from '@/layouts/Base.astro';
+import PageTitle from '@/components/site/PageTitle.astro';
+import SourceCard from '@/components/site/SourceCard.astro';
+import EventList from '@/components/site/EventList.astro';
+import { LOCALES, type Locale, SOURCE_KIND_LABELS, UI, num, paths } from '@/lib/i18n';
+import { eventsCitingSource, sources } from '@/lib/registry';
+import type { Source } from '@/lib/content/schema';
+import { issueFormUrl } from '@/lib/site';
+
+export function getStaticPaths() {
+  return LOCALES.flatMap((locale) => sources.map((source) => ({ params: { locale, id: source.id }, props: { source } })));
+}
+
+const locale = Astro.params.locale as Locale;
+const { source } = Astro.props as { source: Source };
+const isBn = locale === 'bn';
+const list = eventsCitingSource(source.id);
+const h2 = ['text-[11px] tracking-wider text-ink/55 dark:text-archival-pencil mb-3', isBn ? 'font-bn-text' : 'font-mono uppercase'];
+---
+
+<Base locale={locale} title={source.title[locale]} path={paths.source(source.id)}>
+  <PageTitle locale={locale} eyebrow={`${UI.source[locale]} · ${SOURCE_KIND_LABELS[source.kind]?.[locale] ?? source.kind}`} title={source.title[locale]} />
+  <section class="mb-10">
+    <SourceCard locale={locale} source={source} linkTitle={false} />
+    <p class:list={['mt-3 text-xs text-ink/60 dark:text-archival-pencil', isBn ? 'font-bn-text' : 'font-academic italic']}>
+      {UI.verifyPrompt[locale]}{' '}
+      <a
+        href={issueFormUrl('source-verification.yml', { source: source.id, title: `Verification: ${source.id}` })}
+        rel="noopener"
+        class="text-terracotta hover:underline not-italic"
+      >
+        {UI.reportVerification[locale]}
+      </a>
+    </p>
+  </section>
+  {
+    source.citation && (
+      <section class="mb-10">
+        <h2 class:list={h2}>{UI.citation[locale]}</h2>
+        <p class:list={['text-sm p-3 border border-archival dark:border-archival-border bg-paper-tint/60 dark:bg-archival-surface', isBn ? 'font-bn-text' : 'font-academic']}>
+          {source.citation[locale]}
+        </p>
+      </section>
+    )
+  }
+  <h2 class:list={h2}>{UI.citedBy[locale]} · {num(locale, UI.count[locale](list.length))}</h2>
+  <EventList locale={locale} events={list} />
+</Base>

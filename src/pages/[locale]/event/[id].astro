@@ -1,0 +1,247 @@
+---
+import Base from '@/layouts/Base.astro';
+import PageTitle from '@/components/site/PageTitle.astro';
+import SourceCard from '@/components/site/SourceCard.astro';
+import Parallel from '@/components/site/Parallel.astro';
+import ParallelToggle from '@/components/site/ParallelToggle.astro';
+import { LOCALES, type Locale, SITE_NAME, UI, localePath, num, otherLocale, paths } from '@/lib/i18n';
+import { events, getDomain, getEpoch, getSource, mustGet, neighbours, sourceLineOf } from '@/lib/registry';
+import type { CompiledEvent } from '@/lib/content/schema';
+import { issueFormUrl } from '@/lib/site';
+
+export function getStaticPaths() {
+  return LOCALES.flatMap((locale) =>
+    events.map((ev) => ({ params: { locale, id: ev.id }, props: { ev } }))
+  );
+}
+
+const locale = Astro.params.locale as Locale;
+const { ev } = Astro.props as { ev: CompiledEvent };
+const isBn = locale === 'bn';
+const epoch = mustGet(getEpoch(ev.epochId), `epoch ${ev.epochId}`);
+const domain = mustGet(getDomain(ev.domain), `domain ${ev.domain}`);
+const sources = ev.sources.map((id) => mustGet(getSource(id), `source ${id}`));
+const { prev, next } = neighbours(ev.id);
+const url = new URL(localePath(locale, paths.event(ev.id)), Astro.site).href;
+const correctionUrl = issueFormUrl('correction.yml', { record: ev.id, page: url, title: `Correction: ${ev.id}` });
+const headline = ev.headline[locale];
+
+const citation = isBn
+  ? `“${headline}।” ${SITE_NAME.bn}। ${ev.date.display.bn}। ${url}`
+  : `“${headline}.” ${SITE_NAME.en} (${SITE_NAME.bn}). ${ev.date.display.en}. ${url}`;
+
+const startIso = ev.date.start.year > 0 ? ev.iso : undefined;
+const endIso =
+  ev.date.end && ev.date.end.year > 0
+    ? [String(ev.date.end.year).padStart(4, '0'), ev.date.end.month && String(ev.date.end.month).padStart(2, '0'), ev.date.end.day && String(ev.date.end.day).padStart(2, '0')]
+        .filter(Boolean)
+        .join('-')
+    : undefined;
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Event',
+    name: headline,
+    description: ev.record[locale],
+    url,
+    inLanguage: locale,
+    ...(startIso ? { startDate: startIso } : {}),
+    ...(endIso ? { endDate: endIso } : {}),
+    keywords: ev.tags.join(', '),
+    isPartOf: { '@type': 'WebSite', name: SITE_NAME[locale], url: new URL(localePath(locale), Astro.site).href },
+    subjectOf: sources.map((s) => ({
+      '@type': 'CreativeWork',
+      name: s.title[locale],
+      ...(s.url ? { url: s.url } : {}),
+      ...(s.citation ? { citation: s.citation[locale] } : {}),
+    })),
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: SITE_NAME[locale], item: new URL(localePath(locale), Astro.site).href },
+      { '@type': 'ListItem', position: 2, name: epoch.title[locale], item: new URL(localePath(locale, paths.epoch(epoch.id)), Astro.site).href },
+      { '@type': 'ListItem', position: 3, name: headline, item: url },
+    ],
+  },
+];
+
+const h2 = ['text-[11px] tracking-wider text-ink/55 dark:text-archival-pencil mb-3', isBn ? 'font-bn-text' : 'font-mono uppercase'];
+const body = ['text-[17px] leading-relaxed text-ink/90 dark:text-archival-bone', isBn ? 'font-bn-text' : 'font-academic'];
+const chip = ['inline-block px-2 py-0.5 text-[11px] border border-archival dark:border-archival-border hover:border-terracotta hover:text-terracotta transition-colors', isBn ? 'font-bn-text' : 'font-mono'];
+---
+
+<Base
+  locale={locale}
+  title={headline}
+  description={ev.record[locale]}
+  path={paths.event(ev.id)}
+  jsonLd={jsonLd}
+  ogType="article"
+  ogImage={`/og/en/${ev.id}.png`}
+  ogImageAlt={`${ev.date.display.en} — ${ev.headline.en}`}
+>
+  <article data-pagefind-body>
+    <nav class:list={['text-xs text-ink/60 dark:text-archival-pencil mb-6', isBn ? 'font-bn-text' : 'font-mono']} aria-label="Breadcrumb">
+      <a href={localePath(locale)} class="hover:text-terracotta">{UI.ledger[locale]}</a>
+      <span class="mx-1.5" aria-hidden="true">/</span>
+      <a href={localePath(locale, paths.epoch(epoch.id))} class="hover:text-terracotta">{epoch.title[locale]}</a>
+    </nav>
+
+    <PageTitle locale={locale} eyebrow={ev.date.display[locale]} title={headline}>
+      <p
+        class:list={['parallel-secondary mt-2 text-xl leading-snug', otherLocale(locale) === 'bn' ? 'font-bn-head' : 'font-headline']}
+        lang={otherLocale(locale)}
+        data-pagefind-ignore
+        aria-hidden="true"
+      >
+        {ev.headline[otherLocale(locale)]}
+      </p>
+      <div class="mt-4 flex flex-wrap items-center gap-2">
+        <a href={localePath(locale, paths.domain(domain.id))} class:list={chip} data-pagefind-filter="domain">{domain.label[locale]}</a>
+        <a href={localePath(locale, paths.epoch(epoch.id))} class:list={chip} data-pagefind-filter="epoch">{epoch.title[locale]}</a>
+        <span class="sm:ml-auto" data-pagefind-ignore><ParallelToggle locale={locale} /></span>
+      </div>
+    </PageTitle>
+    <span hidden data-pagefind-meta="date">{ev.date.display[locale]}</span>
+    <span hidden data-pagefind-sort="year">{num('en', ev.date.start.year)}</span>
+
+    <section class="mb-10">
+      <h2 class:list={h2}>{UI.record[locale]}</h2>
+      <Parallel locale={locale} text={ev.record} classFor={(l) => ['text-[17px] leading-relaxed text-ink/90 dark:text-archival-bone', l === 'bn' ? 'font-bn-text' : 'font-academic']} />
+      <div class="mt-4">
+        <Parallel locale={locale} text={sourceLineOf(ev)} classFor={(l) => ['text-sm text-ink/65 dark:text-archival-pencil', l === 'bn' ? 'font-bn-text' : 'font-academic italic']} />
+      </div>
+    </section>
+
+    {
+      ev.disputed && (
+        <section class="mb-10">
+          <h2 class:list={h2}>{UI.disputed[locale]}: {ev.disputed.metric[locale]}</h2>
+          <p class:list={['text-sm mb-3 text-ink/65 dark:text-archival-pencil', isBn ? 'font-bn-text' : 'font-academic italic']}>
+            {UI.disputedNote[locale]}
+          </p>
+          <table class="w-full text-sm border border-archival dark:border-archival-border">
+            <thead>
+              <tr class:list={['text-left text-[10px] tracking-wider text-ink/55 dark:text-archival-pencil', isBn ? 'font-bn-text' : 'font-mono uppercase']}>
+                <th class="px-3 py-2 font-normal border-b border-archival dark:border-archival-border">{UI.claimSource[locale]}</th>
+                <th class="px-3 py-2 font-normal border-b border-archival dark:border-archival-border">{UI.claimFigure[locale]}</th>
+              </tr>
+            </thead>
+            <tbody>
+              {ev.disputed.claims.map((c) => (
+                <tr class="border-b border-archival dark:border-archival-border last:border-0">
+                  <td class="px-3 py-2 align-top">
+                    <Parallel locale={locale} as="span" text={c.source} classFor={(l) => [l === 'bn' ? 'font-bn-text' : 'font-academic']} />
+                  </td>
+                  <td class="px-3 py-2 align-top">
+                    <Parallel locale={locale} as="span" text={c.figure} classFor={(l) => ['font-semibold text-ink dark:text-archival-bone', l === 'bn' ? 'font-bn-text' : 'font-academic']} />
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </section>
+      )
+    }
+
+    {
+      ev.excerpt && (
+        <section class="mb-10">
+          <h2 class:list={h2}>
+            {UI.excerpt[locale]}
+            {ev.excerpt.language && <span class="normal-case tracking-normal"> — {ev.excerpt.language[locale]}</span>}
+          </h2>
+          <div class="border-l-2 border-terracotta pl-4">
+            <Parallel locale={locale} as="blockquote" text={ev.excerpt.text} classFor={(l) => ['text-[16px] leading-relaxed text-ink/85 dark:text-archival-bone', l === 'bn' ? 'font-bn-text' : 'font-academic italic']} />
+          </div>
+        </section>
+      )
+    }
+
+    {
+      ev.outcomes && (
+        <section class="mb-10">
+          <h2 class:list={h2}>{UI.outcomes[locale]}</h2>
+          <ol class:list={['list-decimal pl-5 space-y-2', body, 'text-[15px]']}>
+            {ev.outcomes[locale].map((_, i) => (
+              <li>
+                <Parallel locale={locale} as="span" text={{ en: ev.outcomes!.en[i] ?? '', bn: ev.outcomes!.bn[i] ?? '' } as { en: string; bn: string }} classFor={(l) => [l === 'bn' ? 'font-bn-text' : 'font-academic']} />
+              </li>
+            ))}
+          </ol>
+        </section>
+      )
+    }
+
+    <section class="mb-10">
+      <h2 class:list={h2}>{sources.length > 1 ? UI.sources[locale] : UI.primarySource[locale]}</h2>
+      <div class="space-y-3">
+        {sources.map((s) => <SourceCard locale={locale} source={s} />)}
+      </div>
+    </section>
+
+    <section class="mb-10">
+      <h2 class:list={h2}>{UI.tags[locale]}</h2>
+      <ul class="flex flex-wrap gap-2">
+        {ev.tags.map((t) => <li><a href={localePath(locale, paths.tag(t))} class:list={chip}>{t}</a></li>)}
+      </ul>
+    </section>
+
+    <section class="mb-10" data-pagefind-ignore>
+      <h2 class:list={h2}>{UI.citeThisRecord[locale]}</h2>
+      <div class="flex items-start gap-2">
+        <p class:list={['flex-1 text-sm p-3 border border-archival dark:border-archival-border bg-paper-tint/60 dark:bg-archival-surface break-words', isBn ? 'font-bn-text' : 'font-academic']} data-citation>{citation}</p>
+        <button
+          type="button"
+          class:list={['shrink-0 px-3 py-2 text-xs border border-archival dark:border-archival-border hover:border-terracotta hover:text-terracotta transition-colors', isBn ? 'font-bn-text' : 'font-mono']}
+          data-copy-citation
+          data-copied-label={UI.copied[locale]}
+        >
+          {UI.copy[locale]}
+        </button>
+      </div>
+      <p class:list={['mt-4 text-xs text-ink/60 dark:text-archival-pencil', isBn ? 'font-bn-text' : 'font-academic italic']}>
+        {UI.correctionPrompt[locale]}{' '}
+        <a href={correctionUrl} rel="noopener" class="text-terracotta hover:underline not-italic">{UI.reportCorrection[locale]}</a>
+      </p>
+    </section>
+  </article>
+
+  <nav class="mt-12 pt-6 border-t border-archival dark:border-archival-border grid grid-cols-1 sm:grid-cols-2 gap-4" data-pagefind-ignore aria-label={UI.previous[locale] + ' / ' + UI.next[locale]}>
+    {
+      prev ? (
+        <a href={localePath(locale, paths.event(prev.id))} class="group">
+          <span class:list={['block text-[10px] tracking-wider text-ink/50 dark:text-archival-pencil', isBn ? 'font-bn-text' : 'font-mono uppercase']}>← {UI.previous[locale]} · {prev.date.display[locale]}</span>
+          <span class:list={['block mt-1 text-ink dark:text-archival-bone group-hover:text-terracotta', isBn ? 'font-bn-text' : 'font-record font-semibold text-sm']}>{prev.headline[locale]}</span>
+        </a>
+      ) : <span />
+    }
+    {
+      next && (
+        <a href={localePath(locale, paths.event(next.id))} class="group sm:text-right">
+          <span class:list={['block text-[10px] tracking-wider text-ink/50 dark:text-archival-pencil', isBn ? 'font-bn-text' : 'font-mono uppercase']}>{next.date.display[locale]} · {UI.next[locale]} →</span>
+          <span class:list={['block mt-1 text-ink dark:text-archival-bone group-hover:text-terracotta', isBn ? 'font-bn-text' : 'font-record font-semibold text-sm']}>{next.headline[locale]}</span>
+        </a>
+      )
+    }
+  </nav>
+</Base>
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>('[data-copy-citation]').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      const text = btn.parentElement?.querySelector('[data-citation]')?.textContent ?? '';
+      try {
+        await navigator.clipboard.writeText(text);
+        const original = btn.textContent;
+        btn.textContent = btn.dataset.copiedLabel ?? 'Copied';
+        setTimeout(() => (btn.textContent = original), 2000);
+      } catch {
+        /* clipboard blocked: the citation text is still selectable */
+      }
+    });
+  });
+</script>

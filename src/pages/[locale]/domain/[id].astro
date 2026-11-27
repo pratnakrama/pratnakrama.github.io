@@ -1,0 +1,25 @@
+---
+import Base from '@/layouts/Base.astro';
+import PageTitle from '@/components/site/PageTitle.astro';
+import EventList from '@/components/site/EventList.astro';
+import { LOCALES, type Locale, UI, num, paths } from '@/lib/i18n';
+import { domains, eventsInDomain } from '@/lib/registry';
+import type { Domain } from '@/lib/content/schema';
+
+export function getStaticPaths() {
+  return LOCALES.flatMap((locale) => domains.map((domain) => ({ params: { locale, id: domain.id }, props: { domain } })));
+}
+
+const locale = Astro.params.locale as Locale;
+const { domain } = Astro.props as { domain: Domain };
+const isBn = locale === 'bn';
+const list = eventsInDomain(domain.id);
+---
+
+<Base locale={locale} title={domain.label[locale]} path={paths.domain(domain.id)}>
+  <PageTitle locale={locale} eyebrow={UI.domain[locale]} title={domain.label[locale]} />
+  <h2 class:list={['text-[11px] tracking-wider text-ink/55 dark:text-archival-pencil mb-3', isBn ? 'font-bn-text' : 'font-mono uppercase']}>
+    {UI.recordsInDomain[locale]} · {num(locale, UI.count[locale](list.length))}
+  </h2>
+  <EventList locale={locale} events={list} groupByEpoch />
+</Base>

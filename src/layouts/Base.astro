@@ -1,0 +1,133 @@
+---
+import '@/styles/fonts.css';
+import '@/styles/global.css';
+import { PREFS_STORAGE_KEY } from '@/lib/prefs';
+import { type Locale, SITE_NAME, SITE_TAGLINE, UI, localePath, otherLocale } from '@/lib/i18n';
+import SiteHeader from '@/components/site/SiteHeader.astro';
+import SiteFooter from '@/components/site/SiteFooter.astro';
+
+interface Props {
+  locale: Locale;
+  /** Page title without the site name. Omit on the home page. */
+  title?: string;
+  description?: string;
+  /** Path relative to the locale root, identical in both languages (e.g. "event/plassey-battle"). */
+  path: string;
+  /** Structured data objects, rendered as JSON-LD. */
+  jsonLd?: Record<string, unknown>[];
+  ogType?: 'website' | 'article';
+  /** Full-height app pages (the ledger) render their own chrome. */
+  bare?: boolean;
+  noindex?: boolean;
+  /** Page exists at a single URL, not per language (404, API docs): no hreflang alternates. */
+  standalone?: boolean;
+  /** Full-width main column (timeline). */
+  wide?: boolean;
+  /** Social preview image path (1200×630). Defaults to the site image. */
+  ogImage?: string;
+  ogImageAlt?: string;
+}
+
+const {
+  locale,
+  title,
+  description = SITE_TAGLINE[locale],
+  path,
+  jsonLd = [],
+  ogType = 'website',
+  bare = false,
+  noindex = false,
+  standalone = false,
+  wide = false,
+  ogImage,
+  ogImageAlt,
+} = Astro.props;
+
+const siteName = `${SITE_NAME[locale]} (${SITE_NAME[otherLocale(locale)]})`;
+const fullTitle = title ? `${title} · ${SITE_NAME[locale]}` : siteName;
+const ogImageUrl = new URL(ogImage ?? `/og/site.png`, Astro.site).href;
+const canonical = standalone
+  ? new URL(Astro.url.pathname, Astro.site).href
+  : new URL(localePath(locale, path), Astro.site).href;
+const alternates = {
+  en: new URL(localePath('en', path), Astro.site).href,
+  bn: new URL(localePath('bn', path), Astro.site).href,
+};
+
+// Applies the saved theme (and parallel-reading mode) before first paint so
+// readers don't see a flash.
+const themeBoot = `(function(){try{var p=JSON.parse(localStorage.getItem(${JSON.stringify(
+  PREFS_STORAGE_KEY
+)})||'null');var t=(p&&p.state&&p.state.theme)==='light'?'light':'dark';var r=document.documentElement;r.classList.toggle('dark',t==='dark');r.setAttribute('data-theme',t);if(localStorage.getItem('pratnakrama-reading')==='parallel'){r.setAttribute('data-reading','parallel')}}catch(e){}})();`;
+---
+
+<!doctype html>
+<html lang={locale} class="dark" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex" />}
+    <link rel="canonical" href={canonical} />
+    {
+      !standalone && (
+        <>
+          <link rel="alternate" hreflang="en" href={alternates.en} />
+          <link rel="alternate" hreflang="bn" href={alternates.bn} />
+          <link rel="alternate" hreflang="x-default" href={alternates.en} />
+        </>
+      )
+    }
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <meta name="color-scheme" content="dark light" />
+    <meta name="theme-color" content="#121314" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#F4F1EA" media="(prefers-color-scheme: light)" />
+
+    <meta property="og:site_name" content={siteName} />
+    <meta property="og:title" content={title ?? siteName} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content={ogType} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:locale" content={locale === 'bn' ? 'bn_BD' : 'en_US'} />
+    <meta property="og:locale:alternate" content={locale === 'bn' ? 'en_US' : 'bn_BD'} />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={ogImageAlt ?? title ?? siteName} />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <script is:inline set:html={themeBoot} />
+    {jsonLd.map((obj) => <script type="application/ld+json" set:html={JSON.stringify(obj)} />)}
+  </head>
+  <body
+    data-locale={locale}
+    class:list={[
+      'min-h-screen bg-paper text-ink dark:bg-archival-base dark:text-archival-bone antialiased selection:bg-terracotta selection:text-paper',
+      locale === 'bn' ? 'font-bn-text' : 'font-academic',
+    ]}
+  >
+    {
+      bare ? (
+        <slot />
+      ) : (
+        <div class="min-h-screen flex flex-col">
+          <a
+            href="#main"
+            class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:px-3 focus:py-2 focus:bg-terracotta focus:text-paper"
+          >
+            {UI.skipToContent[locale]}
+          </a>
+          <SiteHeader locale={locale} path={standalone ? '' : path} />
+          <main id="main" class:list={['flex-1 w-full mx-auto px-4 sm:px-6 py-8 sm:py-12', wide ? 'max-w-none' : 'max-w-3xl']}>
+            <slot />
+          </main>
+          <SiteFooter locale={locale} />
+        </div>
+      )
+    }
+    <script>
+      import '@/scripts/palette';
+    </script>
+  </body>
+</html>

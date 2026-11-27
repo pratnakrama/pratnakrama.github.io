@@ -1,0 +1,227 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-canvas: #F4F1EA;
+  --bg-surface: #EFECE3;
+  --bg-surface-hover: #E5E0D3;
+  --text-ink: #121314;
+  --text-pencil: #5A5C61;
+  --color-terracotta: #C85A32;
+  --color-terracotta-muted: #8E3F24;
+  --color-bronze-rule: #2A2B2E;
+  --border-archival: rgba(42, 43, 46, 0.16);
+  --border-archival-strong: rgba(42, 43, 46, 0.85);
+}
+
+.dark,
+[data-theme="dark"] {
+  --bg-canvas: #121314;
+  --bg-surface: #18191C;
+  --bg-surface-hover: #202226;
+  --text-ink: #E8E5DE;
+  --text-pencil: #8E8F94;
+  --color-terracotta: #C85A32;
+  --color-terracotta-muted: #8E3F24;
+  --color-bronze-rule: #27282D;
+  --border-archival: #27282D;
+  --border-archival-strong: #36373E;
+}
+
+/* Strict Archival Editorial Styling */
+body {
+  background-color: var(--bg-canvas);
+  color: var(--text-ink);
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Base Academic Serif for English */
+.font-academic,
+[data-locale="en"] {
+  font-family: var(--font-academic-serif), Georgia, Cambria, "Times New Roman", Times, serif;
+}
+
+/* Record headlines (ledger rows, record lists): Instrument Sans, semibold
+   at the call site. Replaces the earlier typewriter face, which was wide and
+   hard to scan at ledger sizes. */
+.font-record {
+  font-family: var(--font-instrument-sans), system-ui, sans-serif;
+  letter-spacing: -0.005em;
+}
+
+
+/* Touch-optimized horizontal scrolling without scrollbars */
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
+.scrollbar-none {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Bengali Headings: Shokuntola is un-bolded display font — NEVER overridden */
+.font-bn-head,
+[class*="font-bn-head"],
+[data-locale="bn"] h1,
+[data-locale="bn"] h2,
+[data-locale="bn"] h3,
+[data-locale="bn"] h4 {
+  font-family: var(--font-shokuntola), var(--font-purno), Georgia, serif !important;
+  font-weight: 400 !important;
+  letter-spacing: normal;
+  line-height: 1.35;
+}
+
+/* Bengali Body Text: Purno */
+.font-bn-text,
+[class*="font-bn-text"] {
+  font-family: var(--font-purno), Georgia, serif !important;
+}
+
+/* Bengali Locale Defaults: Strictly Purno Serif across all body text, paragraphs, and mono numbers — ZERO SANS-SERIF! */
+[data-locale="bn"] {
+  font-family: var(--font-purno), Georgia, serif;
+}
+
+[data-locale="bn"] p,
+[data-locale="bn"] blockquote,
+[data-locale="bn"] li,
+[data-locale="bn"] select,
+[data-locale="bn"] option {
+  font-family: var(--font-purno), Georgia, serif;
+}
+
+/* Any .font-mono element in Bengali mode uses Purno to avoid system sans-serif fallback, unless explicitly marked as a heading */
+[data-locale="bn"] .font-mono:not([class*="font-bn-head"]):not([class*="font-headline"]) {
+  font-family: var(--font-purno), Georgia, serif !important;
+}
+
+/* English Headings: Instrument Serif */
+[data-locale="en"] h1,
+[data-locale="en"] h2,
+[data-locale="en"] h3,
+[data-locale="en"] h4,
+.font-headline {
+  font-family: var(--font-instrument-serif), var(--font-academic-serif), Georgia, serif;
+  font-weight: 400;
+}
+
+/* Monospace only for strictly Latin numbers/code in English mode */
+[data-locale="en"] .font-mono {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+/* Hairline rule borders */
+.border-archival {
+  border-color: var(--border-archival);
+}
+
+.border-archival-strong {
+  border-color: var(--border-archival-strong);
+}
+
+/* Minimalist archival scrollbars */
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-canvas);
+  border-left: 1px solid var(--border-archival);
+}
+
+::-webkit-scrollbar-thumb {
+  background: #B8AE9E;
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  background: #27282D;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #827768;
+}
+
+.dark ::-webkit-scrollbar-thumb:hover {
+  background: #36373E;
+}
+
+/* Selection styling */
+::selection {
+  background: #C85A32;
+  color: #F4F1EA;
+}
+
+.dark ::selection {
+  background: #C85A32;
+  color: #121314;
+}
+
+/* Respect reduced-motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Ledger rows: skip layout/paint for rows far off-screen. The intrinsic size
+   is a placeholder until a row is first rendered, then the browser remembers
+   its real height ("auto"). */
+.ledger-row {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 49px;
+}
+.ledger-row--epoch {
+  contain-intrinsic-size: auto 52px;
+}
+@media (max-width: 767px) {
+  .ledger-row {
+    contain-intrinsic-size: auto 84px;
+  }
+  .ledger-row--epoch {
+    contain-intrinsic-size: auto 74px;
+  }
+}
+
+/* Parallel reading (record pages): the other-language copy of each text is
+   rendered next to it and shown only when html[data-reading="parallel"]. */
+.parallel-secondary {
+  display: none;
+}
+html[data-reading='parallel'] .parallel-secondary {
+  display: block;
+  color: color-mix(in srgb, currentColor 82%, transparent);
+}
+html[data-reading='parallel'] main#main {
+  max-width: 72rem;
+}
+@media (min-width: 768px) {
+  html[data-reading='parallel'] .parallel-pair {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 2.5rem;
+    align-items: start;
+  }
+  html[data-reading='parallel'] .parallel-secondary {
+    border-left: 1px solid var(--border-archival);
+    padding-left: 1.25rem;
+    margin-left: -1.25rem;
+  }
+}
+@media (max-width: 767px) {
+  html[data-reading='parallel'] .parallel-secondary {
+    margin-top: 0.75rem;
+    padding-top: 0.75rem;
+    border-top: 1px dashed var(--border-archival);
+  }
+}

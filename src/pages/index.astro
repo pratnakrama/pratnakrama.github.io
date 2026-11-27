@@ -1,0 +1,35 @@
+---
+/**
+ * Root: sends readers to /en/ or /bn/. Uses the saved preference, then the
+ * browser language. Without JavaScript the meta refresh goes to English and
+ * both links stay visible.
+ */
+import { PREFS_STORAGE_KEY } from '@/lib/prefs';
+
+const pick = `(function(){var l='en';try{var p=JSON.parse(localStorage.getItem(${JSON.stringify(
+  PREFS_STORAGE_KEY
+)})||'null');var s=p&&p.state&&p.state.locale;if(s==='bn'||s==='en'){l=s}else if((navigator.languages||[navigator.language]).some(function(x){return /^bn\\b/i.test(x)})){l='bn'}}catch(e){}location.replace('/'+l+'/'+location.search+location.hash);})();`;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Pratnakrama (প্রত্নক্রম)</title>
+    <meta name="robots" content="noindex" />
+    <link rel="canonical" href={new URL('/en/', Astro.site).href} />
+    <link rel="alternate" hreflang="en" href={new URL('/en/', Astro.site).href} />
+    <link rel="alternate" hreflang="bn" href={new URL('/bn/', Astro.site).href} />
+    <link rel="alternate" hreflang="x-default" href={new URL('/en/', Astro.site).href} />
+    <noscript><meta http-equiv="refresh" content="0; url=/en/" /></noscript>
+    <script is:inline set:html={pick} />
+    <style>
+      body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #121314; color: #e8e5de; font-family: Georgia, serif; }
+      a { color: #c85a32; margin: 0 0.75rem; }
+    </style>
+  </head>
+  <body>
+    <p><a href="/en/">Pratnakrama (English)</a><a href="/bn/" lang="bn">প্রত্নক্রম (বাংলা)</a></p>
+  </body>
+</html>

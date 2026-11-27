@@ -1,0 +1,23 @@
+id: yahya-takeover-1969
+date:
+  start:
+    year: 1969
+    month: 3
+    day: 25
+  display:
+    en: 25 March 1969
+    bn: ২৫ মার্চ ১৯৬৯
+domain: polity_law
+tags:
+  - martial-law
+  - yahya-khan
+  - military-takeover
+  - resignation
+headline:
+  en: Ayub Khan resigns; Yahya Khan imposes martial law
+  bn: আইয়ুবের পদত্যাগ, ইয়াহিয়া খানের সামরিক আইন জারি
+record:
+  en: President Ayub Khan resigned and handed power to the Army Commander-in-Chief, General A. M. Yahya Khan. Yahya Khan proclaimed martial law, abrogated the 1962 Constitution and dissolved the national and provincial assemblies.
+  bn: প্রেসিডেন্ট আইয়ুব খান পদত্যাগ করে সেনাপ্রধান জেনারেল এ. এম. ইয়াহিয়া খানের হাতে ক্ষমতা হস্তান্তর করেন। ইয়াহিয়া খান সামরিক আইন জারি করেন, ১৯৬২ সালের সংবিধান বাতিল করেন এবং জাতীয় ও প্রাদেশিক পরিষদ ভেঙে দেন।
+sources:
+  - martial-law-proclamation-1969

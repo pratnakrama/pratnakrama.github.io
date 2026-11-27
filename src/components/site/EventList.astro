@@ -1,0 +1,73 @@
+---
+import type { CompiledEvent } from '@/lib/content/schema';
+import { type Locale, localePath, paths } from '@/lib/i18n';
+import { getDomain, getEpoch } from '@/lib/registry';
+
+interface Props {
+  locale: Locale;
+  events: CompiledEvent[];
+  /** Insert an epoch heading whenever the epoch changes. */
+  groupByEpoch?: boolean;
+}
+const { locale, events, groupByEpoch = false } = Astro.props;
+const isBn = locale === 'bn';
+const meta = isBn ? 'font-bn-text' : 'font-mono';
+---
+
+<ol class="border-t border-archival dark:border-archival-border">
+  {
+    events.map((ev, i) => {
+      const domain = getDomain(ev.domain);
+      const epoch = getEpoch(ev.epochId);
+      const newEpoch = groupByEpoch && epoch && (i === 0 || events[i - 1].epochId !== ev.epochId);
+      return (
+        <>
+          {newEpoch && (
+            <li class="pt-6 pb-2 border-b border-archival dark:border-archival-border" aria-hidden="false">
+              <a
+                href={localePath(locale, paths.epoch(epoch.id))}
+                class:list={[
+                  'text-lg text-ink dark:text-archival-bone hover:text-terracotta',
+                  isBn ? 'font-bn-head' : 'font-headline italic',
+                ]}
+              >
+                {epoch.title[locale]}
+              </a>
+              <span class:list={['ml-2 text-xs text-ink/60 dark:text-archival-pencil', meta]}>{epoch.period[locale]}</span>
+            </li>
+          )}
+          <li class="border-b border-archival dark:border-archival-border">
+            <a
+              href={localePath(locale, paths.event(ev.id))}
+              class="group grid grid-cols-1 sm:grid-cols-[9.5rem_1fr] gap-x-4 gap-y-1 py-3 px-1 hover:bg-paper-tint dark:hover:bg-archival-surfaceHover transition-colors"
+            >
+              <span class:list={['text-xs text-ink/70 dark:text-archival-pencil pt-0.5', meta]}>
+                {ev.date.display[locale]}
+              </span>
+              <span>
+                <span
+                  class:list={[
+                    'block text-[15px] leading-snug text-ink dark:text-archival-bone group-hover:text-terracotta',
+                    isBn ? 'font-bn-text font-bold' : 'font-record font-semibold',
+                  ]}
+                >
+                  {ev.headline[locale]}
+                </span>
+                {domain && (
+                  <span
+                    class:list={[
+                      'mt-1 inline-block text-[10px] uppercase tracking-wider text-ink/55 dark:text-archival-pencil',
+                      meta,
+                    ]}
+                  >
+                    {domain.short[locale]}
+                  </span>
+                )}
+              </span>
+            </a>
+          </li>
+        </>
+      );
+    })
+  }
+</ol>

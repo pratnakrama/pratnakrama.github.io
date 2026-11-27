@@ -1,0 +1,24 @@
+id: mujibnagar-government-1971
+date:
+  start:
+    year: 1971
+    month: 4
+    day: 17
+  display:
+    en: 17 April 1971
+    bn: ১৭ এপ্রিল ১৯৭১
+domain: polity_law
+tags:
+  - provisional-government
+  - mujibnagar
+  - baidyanathtala
+  - oath
+headline:
+  en: Provisional government takes oath at Baidyanathtala
+  bn: বৈদ্যনাথতলায় অস্থায়ী সরকারের শপথ গ্রহণ
+record:
+  en: The provisional Government of Bangladesh took its oath at Baidyanathtala, Meherpur, renamed Mujibnagar. With Sheikh Mujibur Rahman in detention in West Pakistan, Syed Nazrul Islam acted as President and Tajuddin Ahmad became Prime Minister.
+  bn: মেহেরপুরের বৈদ্যনাথতলায়, যার নাম রাখা হয় মুজিবনগর, বাংলাদেশের অস্থায়ী সরকার শপথ নেয়। শেখ মুজিবুর রহমান পশ্চিম পাকিস্তানে বন্দি থাকায় সৈয়দ নজরুল ইসলাম ভারপ্রাপ্ত রাষ্ট্রপতি এবং তাজউদ্দীন আহমদ প্রধানমন্ত্রী হন।
+sources:
+  - liberation-war-documents
+  - proclamation-of-independence-1971

@@ -1,0 +1,43 @@
+---
+import type { Locale } from '@/lib/i18n';
+
+interface Props {
+  locale: Locale;
+  eyebrow?: string;
+  title: string;
+  subtitle?: string;
+}
+const { locale, eyebrow, title, subtitle } = Astro.props;
+const isBn = locale === 'bn';
+---
+
+<header class="mb-8 pb-5 border-b border-archival dark:border-archival-border">
+  {
+    eyebrow && (
+      <p
+        class:list={[
+          'text-[11px] tracking-wider text-terracotta mb-2',
+          isBn ? 'font-bn-text' : 'font-mono uppercase',
+        ]}
+      >
+        {eyebrow}
+      </p>
+    )
+  }
+  <h1
+    class:list={[
+      'text-3xl sm:text-4xl leading-tight text-ink dark:text-archival-bone break-words',
+      isBn ? 'font-bn-head' : 'font-headline',
+    ]}
+  >
+    {title}
+  </h1>
+  {
+    subtitle && (
+      <p class:list={['mt-3 text-sm text-ink/70 dark:text-archival-pencil', isBn ? 'font-bn-text' : 'font-academic italic']}>
+        {subtitle}
+      </p>
+    )
+  }
+  <slot />
+</header>

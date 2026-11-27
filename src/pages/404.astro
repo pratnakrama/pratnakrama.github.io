@@ -1,0 +1,18 @@
+---
+import Base from '@/layouts/Base.astro';
+import PageTitle from '@/components/site/PageTitle.astro';
+import { UI, localePath, paths } from '@/lib/i18n';
+
+// GitHub Pages serves this for every unknown path, so it is bilingual.
+---
+
+<Base locale="en" title={UI.notFoundTitle.en} path="" noindex standalone>
+  <PageTitle locale="en" eyebrow="404" title={UI.notFoundTitle.en} subtitle={UI.notFoundBody.en} />
+  <p class="font-bn-text text-lg text-ink dark:text-archival-bone" lang="bn">{UI.notFoundTitle.bn}</p>
+  <p class="font-bn-text text-sm mt-2 text-ink/70 dark:text-archival-pencil" lang="bn">{UI.notFoundBody.bn}</p>
+  <ul class="mt-8 flex flex-wrap gap-4 text-sm">
+    <li><a class="text-terracotta hover:underline" href={localePath('en', paths.records)}>{UI.allRecords.en}</a></li>
+    <li><a class="text-terracotta hover:underline font-bn-text" lang="bn" href={localePath('bn', paths.records)}>{UI.allRecords.bn}</a></li>
+    <li><a class="text-terracotta hover:underline" href={localePath('en', paths.search)}>{UI.search.en}</a></li>
+  </ul>
+</Base>
