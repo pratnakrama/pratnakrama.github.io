@@ -17,7 +17,7 @@ const isBn = locale === 'bn';
   <div id="search" class:list={['pf-theme', isBn ? 'font-bn-text' : 'font-academic']} data-placeholder={UI.searchPlaceholder[locale]}></div>
   <noscript>
     <p class:list={['text-sm', isBn ? 'font-bn-text' : 'font-academic']}>
-      {UI.searchNoJs[locale]} <a class="text-terracotta underline" href={localePath(locale, paths.records)}>{UI.allRecords[locale]}</a>
+      {UI.searchNoJs[locale]} <a class="text-terracotta underline" href={localePath(locale)}>{UI.simpleView[locale]}</a>
     </p>
   </noscript>
 </Base>

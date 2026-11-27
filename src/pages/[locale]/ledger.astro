@@ -1,0 +1,18 @@
+---
+/**
+ * The detailed, filterable ledger (React island) inside the shared site layout.
+ */
+import Base from '@/layouts/Base.astro';
+import LedgerApp from '@/components/LedgerApp';
+import { LOCALES, type Locale, UI, paths } from '@/lib/i18n';
+
+export function getStaticPaths() {
+  return LOCALES.map((locale) => ({ params: { locale } }));
+}
+
+const locale = Astro.params.locale as Locale;
+---
+
+<Base locale={locale} title={UI.detailedLedger[locale]} path={paths.ledger} app>
+  <LedgerApp client:load locale={locale} />
+</Base>

@@ -1,7 +1,7 @@
 /**
  * Social preview images (1200×630 PNG), rendered at build time with resvg.
  *
- * Type matches the site: Instrument Serif for the headline, Instrument Sans
+ * Type matches the site: Instrument Serif for the headline, Source Serif 4
  * for the brand and labels. resvg reads only TrueType/OpenType, so the
  * Fontsource WOFF files are unpacked to TTF in a temp folder first.
  *
@@ -21,7 +21,8 @@ const H = 630;
 const PAD = 72;
 
 const SERIF = 'Instrument Serif';
-const SANS = 'Instrument Sans';
+const TEXT = 'Source Serif 4';
+const TEXT_SEMIBOLD = 'Source Serif 4 SemiBold';
 
 const C = {
   bg: '#121314',
@@ -82,8 +83,8 @@ export function woffToSfnt(woff: Buffer): Buffer {
 
 const FONT_SOURCES = [
   '@fontsource/instrument-serif/files/instrument-serif-latin-400-normal.woff',
-  '@fontsource/instrument-sans/files/instrument-sans-latin-400-normal.woff',
-  '@fontsource/instrument-sans/files/instrument-sans-latin-600-normal.woff',
+  '@fontsource/source-serif-4/files/source-serif-4-latin-400-normal.woff',
+  '@fontsource/source-serif-4/files/source-serif-4-latin-600-normal.woff',
 ];
 
 let fontFiles: string[] | null = null;
@@ -104,7 +105,7 @@ function ensureFonts(): string[] {
 function resvgOptions(width: number): ResvgRenderOptions {
   return {
     fitTo: { mode: 'width', value: width },
-    font: { fontFiles: ensureFonts(), loadSystemFonts: false, defaultFontFamily: SANS },
+    font: { fontFiles: ensureFonts(), loadSystemFonts: false, defaultFontFamily: TEXT },
   };
 }
 
@@ -187,8 +188,8 @@ export function renderOg({ eyebrow, headline, footer }: OgInput): Uint8Array<Arr
   <rect width="${W}" height="${H}" fill="${C.bg}"/>
   <rect x="0" y="${H - 8}" width="${W}" height="8" fill="${C.terracotta}"/>
   <rect x="${PAD}" y="${PAD - 2}" width="16" height="16" fill="${C.terracotta}"/>
-  <text x="${PAD + 30}" y="${PAD + 13}" font-family="${SANS}" font-weight="600" font-size="24" letter-spacing="3" fill="${C.bone}">PRATNAKRAMA</text>
-  <text x="${PAD}" y="${EYEBROW_Y}" font-family="${SANS}" font-weight="600" font-size="24" letter-spacing="2" fill="${C.terracotta}">${esc(eyebrow.toUpperCase())}</text>
+  <text x="${PAD + 30}" y="${PAD + 13}" font-family="${TEXT_SEMIBOLD}" font-size="24" letter-spacing="3" fill="${C.bone}">PRATNAKRAMA</text>
+  <text x="${PAD}" y="${EYEBROW_Y}" font-family="${TEXT_SEMIBOLD}" font-size="24" letter-spacing="2" fill="${C.terracotta}">${esc(eyebrow.toUpperCase())}</text>
   ${lines
     .map(
       (l, i) =>
@@ -196,7 +197,7 @@ export function renderOg({ eyebrow, headline, footer }: OgInput): Uint8Array<Arr
     )
     .join('\n  ')}
   <line x1="${PAD}" y1="${H - 120}" x2="${W - PAD}" y2="${H - 120}" stroke="${C.rule}" stroke-width="1"/>
-  <text x="${PAD}" y="${H - 72}" font-family="${SANS}" font-size="24" fill="${C.pencil}">${esc(footer)}</text>
+  <text x="${PAD}" y="${H - 72}" font-family="${TEXT}" font-size="24" fill="${C.pencil}">${esc(footer)}</text>
 </svg>`;
 
   // Copy into an ArrayBuffer-backed array so it is a valid Response body.

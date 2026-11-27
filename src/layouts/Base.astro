@@ -16,8 +16,8 @@ interface Props {
   /** Structured data objects, rendered as JSON-LD. */
   jsonLd?: Record<string, unknown>[];
   ogType?: 'website' | 'article';
-  /** Full-height app pages (the ledger) render their own chrome. */
-  bare?: boolean;
+  /** Full-height app page (the ledger): site header, then a fixed-height work area, no footer. */
+  app?: boolean;
   noindex?: boolean;
   /** Page exists at a single URL, not per language (404, API docs): no hreflang alternates. */
   standalone?: boolean;
@@ -35,7 +35,7 @@ const {
   path,
   jsonLd = [],
   ogType = 'website',
-  bare = false,
+  app = false,
   noindex = false,
   standalone = false,
   wide = false,
@@ -108,8 +108,19 @@ const themeBoot = `(function(){try{var p=JSON.parse(localStorage.getItem(${JSON.
     ]}
   >
     {
-      bare ? (
-        <slot />
+      app ? (
+        <div class="h-dvh flex flex-col overflow-hidden">
+          <a
+            href="#main"
+            class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:px-3 focus:py-2 focus:bg-terracotta focus:text-paper"
+          >
+            {UI.skipToContent[locale]}
+          </a>
+          <SiteHeader locale={locale} path={path} />
+          <div id="main" class="flex-1 min-h-0">
+            <slot />
+          </div>
+        </div>
       ) : (
         <div class="min-h-screen flex flex-col">
           <a

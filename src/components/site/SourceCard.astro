@@ -10,7 +10,7 @@ interface Props {
 }
 const { locale, source, linkTitle = true } = Astro.props;
 const isBn = locale === 'bn';
-const label = ['text-[10px] tracking-wider text-ink/50 dark:text-archival-pencil', isBn ? 'font-bn-text' : 'font-mono uppercase'];
+const label = ['text-[11px] tracking-wider text-ink/65 dark:text-archival-pencil', isBn ? 'font-bn-text' : 'font-mono uppercase'];
 const value = ['text-sm text-ink/90 dark:text-archival-bone', isBn ? 'font-bn-text' : 'font-academic'];
 const rows: [string, string | undefined][] = [
   [UI.kind[locale], SOURCE_KIND_LABELS[source.kind]?.[locale]],

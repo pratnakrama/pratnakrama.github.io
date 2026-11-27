@@ -30,9 +30,9 @@ const T = {
   epoch: { en: 'Epochs', bn: 'যুগ' },
   domain: { en: 'Domains', bn: 'ক্ষেত্র' },
   search: { en: 'Search full text for', bn: 'পূর্ণ পাঠ্যে খুঁজুন' },
-  ledger: { en: 'Open the ledger', bn: 'খতিয়ান খুলুন' },
-  timeline: { en: 'Open the timeline', bn: 'সময়রেখা খুলুন' },
-  records: { en: 'All records', bn: 'সকল নথি' },
+  ledger: { en: 'Open the detailed ledger', bn: 'বিস্তারিত খতিয়ান খুলুন' },
+  timeline: { en: 'Open the deep-time chart', bn: 'সময়চিত্র খুলুন' },
+  records: { en: 'Simple view (home)', bn: 'সহজ পাঠ (প্রথম পাতা)' },
   language: { en: 'Read this page in Bengali', bn: 'এই পাতা ইংরেজিতে পড়ুন' },
   theme: { en: 'Toggle light/dark theme', bn: 'আলো/অন্ধকার থিম পরিবর্তন' },
   nearest: { en: 'nearest to', bn: 'নিকটতম' },
@@ -84,9 +84,9 @@ function buildItems(raw: string): Item[] {
   const q = norm(raw.trim());
   const items: Item[] = [];
   const actions: Item[] = [
-    { group: 'action', title: T.ledger[locale], href: path(), score: 0 },
+    { group: 'action', title: T.ledger[locale], href: path('ledger'), score: 0 },
     { group: 'action', title: T.timeline[locale], href: path('timeline'), score: 0 },
-    { group: 'action', title: T.records[locale], href: path('records'), score: 0 },
+    { group: 'action', title: T.records[locale], href: path(), score: 0 },
     { group: 'action', title: T.language[locale], href: otherLanguageHref(), score: 0 },
     { group: 'action', title: T.theme[locale], run: toggleTheme, score: 0 },
   ];
@@ -166,10 +166,10 @@ function ensureDialog() {
   dialog.innerHTML = `
     <div class="flex flex-col max-h-[70vh]">
       <input type="text" role="combobox" aria-expanded="true" aria-controls="palette-list" aria-autocomplete="list"
-        class="w-full px-4 py-3 text-base bg-transparent border-b border-archival dark:border-archival-border outline-none placeholder:text-ink/40 dark:placeholder:text-archival-pencil/60 ${font}"
+        class="w-full px-4 py-3 text-base bg-transparent border-b border-archival dark:border-archival-border outline-none placeholder:text-ink/65 dark:placeholder:text-archival-pencil/60 ${font}"
         placeholder="${T.placeholder[locale]}" />
       <ul id="palette-list" role="listbox" class="overflow-y-auto py-1"></ul>
-      <p class="px-4 py-2 text-[11px] border-t border-archival dark:border-archival-border text-ink/50 dark:text-archival-pencil ${meta}">${T.hint[locale]}</p>
+      <p class="px-4 py-2 text-[11px] border-t border-archival dark:border-archival-border text-ink/65 dark:text-archival-pencil ${meta}">${T.hint[locale]}</p>
     </div>`;
   document.body.appendChild(dialog);
   input = dialog.querySelector('input')!;
@@ -209,13 +209,13 @@ function render() {
     .map((it, i) => {
       const heading =
         it.group !== lastGroup
-          ? `<li role="presentation" class="px-4 pt-3 pb-1 text-[10px] tracking-wider text-terracotta ${locale === 'bn' ? 'font-bn-text' : 'font-mono uppercase'}">${T[it.group][locale]}</li>`
+          ? `<li role="presentation" class="px-4 pt-3 pb-1 text-[11px] tracking-wider text-terracotta ${locale === 'bn' ? 'font-bn-text' : 'font-mono uppercase'}">${T[it.group][locale]}</li>`
           : '';
       lastGroup = it.group;
       return `${heading}<li role="option" id="palette-opt-${i}" data-index="${i}" aria-selected="false"
         class="mx-1 px-3 py-2 cursor-pointer flex items-baseline justify-between gap-3 aria-selected:bg-paper-tint dark:aria-selected:bg-archival-surfaceHover">
         <span class="text-[15px] leading-snug ${font}">${escapeHtml(it.title)}</span>
-        ${it.meta ? `<span class="shrink-0 text-xs text-ink/55 dark:text-archival-pencil ${meta}">${escapeHtml(it.meta)}</span>` : ''}
+        ${it.meta ? `<span class="shrink-0 text-xs text-ink/65 dark:text-archival-pencil ${meta}">${escapeHtml(it.meta)}</span>` : ''}
       </li>`;
     })
     .join('');

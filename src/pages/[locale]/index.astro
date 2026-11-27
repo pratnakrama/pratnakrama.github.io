@@ -1,7 +1,14 @@
 ---
+/**
+ * Home: the simple reading view. The detailed ledger is at /{locale}/ledger/.
+ */
 import Base from '@/layouts/Base.astro';
-import LedgerApp from '@/components/LedgerApp';
-import { LOCALES, type Locale, SITE_NAME, SITE_TAGLINE, localePath } from '@/lib/i18n';
+import PageTitle from '@/components/site/PageTitle.astro';
+import SimpleTimeline from '@/components/site/SimpleTimeline.astro';
+import ViewSwitch from '@/components/site/ViewSwitch.astro';
+import OnThisDay from '@/components/site/OnThisDay.astro';
+import { LOCALES, type Locale, SITE_NAME, SITE_TAGLINE, UI, localePath, num } from '@/lib/i18n';
+import { epochs, events } from '@/lib/registry';
 
 export function getStaticPaths() {
   return LOCALES.map((locale) => ({ params: { locale } }));
@@ -26,6 +33,15 @@ const jsonLd = [
 ];
 ---
 
-<Base locale={locale} path="" bare jsonLd={jsonLd}>
-  <LedgerApp client:load locale={locale} />
+<Base locale={locale} path="" jsonLd={jsonLd}>
+  <PageTitle locale={locale} eyebrow={num(locale, UI.count[locale](events.length))} title={SITE_NAME[locale]} subtitle={SITE_TAGLINE[locale]}>
+    <div class="mt-5 flex flex-wrap items-center gap-3">
+      <ViewSwitch locale={locale} current="simple" />
+      <p class:list={['text-sm text-ink/70 dark:text-archival-pencil', locale === 'bn' ? 'font-bn-text' : 'font-academic italic']}>
+        {UI.simpleIntro[locale]}
+      </p>
+    </div>
+  </PageTitle>
+  <OnThisDay locale={locale} />
+  <SimpleTimeline locale={locale} events={events} epochs={epochs} />
 </Base>

@@ -5,10 +5,10 @@ export type EvidenceBasis = (typeof EVIDENCE_BASES)[number];
 
 /** Display labels for each epoch evidence basis. */
 export const EVIDENCE_BASIS_LABELS: Record<EvidenceBasis, { en: string; bn: string }> = {
-  archaeological: { en: 'Primary Archaeological Evidence', bn: 'প্রত্নতাত্ত্বিক প্রমাণ' },
+  archaeological: { en: 'Archaeological evidence', bn: 'প্রত্নতাত্ত্বিক প্রমাণ' },
   'numismatic-epigraphic': {
-    en: 'Primary Numismatic & Epigraphic Evidence',
+    en: 'Numismatic and epigraphic evidence',
     bn: 'মুদ্রা ও শিলালিপিগত প্রমাণ',
   },
-  archival: { en: 'Primary Archival Evidence', bn: 'মহাফেজখানা প্রমাণ' },
+  archival: { en: 'Archival evidence', bn: 'মহাফেজখানা প্রমাণ' },
 };

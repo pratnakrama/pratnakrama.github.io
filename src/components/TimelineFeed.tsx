@@ -208,60 +208,19 @@ export const TimelineFeed: React.FC<TimelineFeedProps> = ({
       role="feed"
       aria-label="Chronological Tabular Archival Ledger"
     >
-      {/* ================= 1. DESKTOP STICKY HEADER (hidden md:flex) ================= */}
-      <div data-ledger-header className="sticky top-0 z-20 hidden md:flex items-center px-4 py-2 border-b border-archival dark:border-archival-border bg-paper-tint dark:bg-archival-surface text-[11px] text-ink/65 dark:text-archival-pencil uppercase tracking-wider select-none shrink-0 shadow-sm gap-3">
-        <div
-          className={`w-[130px] lg:w-[150px] shrink-0 font-bold ${
-            isBn ? 'font-bn-text' : 'font-mono'
-          }`}
-        >
-          {isBn ? 'তারিখ' : 'DATE'}
-        </div>
-        <div
-          className={`w-[110px] lg:w-[130px] shrink-0 font-bold ${
-            isBn ? 'font-bn-text' : 'font-mono'
-          }`}
-        >
-          {isBn ? 'শ্রেণিবিভাগ' : 'CATEGORY'}
-        </div>
-        <div
-          className={`flex-1 min-w-0 font-bold truncate pr-2 ${
-            isBn ? 'font-bn-text' : 'font-mono'
-          }`}
-        >
-          {isBn ? 'প্রাতিষ্ঠানিক রেকর্ড বিবরণ' : 'OFFICIAL HISTORICAL RECORD'}
-        </div>
-        <div className="w-10 shrink-0 text-center">
-          <button
-            onClick={() => {
-              if (hasExpandedRows) {
-                collapseAllRows();
-              } else {
-                expandAllRows(feedEntries.filter((e) => e.type === 'event').map((e) => e.id));
-              }
-            }}
-            className="hover:text-ink dark:hover:text-archival-bone hover:underline text-[10px] font-bold text-ink/70 dark:text-archival-pencil px-1"
-            title={
-              hasExpandedRows
-                ? isBn
-                  ? 'সব সংক্ষেপ করুন'
-                  : 'Collapse All'
-                : isBn
-                ? 'সব বিস্তার করুন'
-                : 'Expand All'
-            }
-          >
-            {hasExpandedRows ? '−' : '+'}
-          </button>
-        </div>
-      </div>
-
-      {/* ================= 2. MOBILE STICKY HEADER (md:hidden flex) ================= */}
-      <div data-ledger-header className="sticky top-0 z-20 md:hidden flex items-center justify-between px-3 py-1.5 border-b border-archival dark:border-archival-border bg-paper-tint dark:bg-archival-surface text-[10px] text-ink/65 dark:text-archival-pencil uppercase tracking-wider select-none shrink-0 shadow-sm">
-        <span className={`font-bold ${isBn ? 'font-bn-text' : 'font-mono'}`}>
-          {isBn ? 'ঐতিহাসিক খতিয়ান (কালানুক্রমিক)' : 'ARCHIVAL LEDGER (CHRONOLOGICAL)'}
-        </span>
+      {/* Sticky column header: sentence case, quiet. Widths match EventLedgerRow. */}
+      <div
+        data-ledger-header
+        className={`sticky top-0 z-20 flex items-center gap-4 pl-4 pr-1 md:px-6 py-1 border-b border-archival dark:border-archival-border bg-paper-tint dark:bg-archival-surface text-[13px] text-ink/70 dark:text-archival-pencil select-none shrink-0 ${
+          isBn ? 'font-bn-text' : 'font-academic italic'
+        }`}
+      >
+        <span className="md:hidden flex-1">{isBn ? 'কালানুক্রমিক খতিয়ান' : 'Chronological ledger'}</span>
+        <span className="hidden md:block w-[150px] lg:w-[170px] shrink-0">{isBn ? 'তারিখ' : 'Date'}</span>
+        <span className="hidden md:block w-[150px] lg:w-[180px] shrink-0">{isBn ? 'বিষয়' : 'Domain'}</span>
+        <span className="hidden md:block flex-1 min-w-0">{isBn ? 'নথি' : 'Record'}</span>
         <button
+          type="button"
           onClick={() => {
             if (hasExpandedRows) {
               collapseAllRows();
@@ -269,18 +228,9 @@ export const TimelineFeed: React.FC<TimelineFeedProps> = ({
               expandAllRows(feedEntries.filter((e) => e.type === 'event').map((e) => e.id));
             }
           }}
-          className="hover:text-ink dark:hover:text-archival-bone text-xs font-bold text-terracotta px-2 py-0.5 border border-archival dark:border-archival-border bg-paper dark:bg-archival-base"
-          title={
-            hasExpandedRows
-              ? isBn
-                ? 'সব সংক্ষেপ করুন'
-                : 'Collapse All'
-              : isBn
-              ? 'সব বিস্তার করুন'
-              : 'Expand All'
-          }
+          className="min-h-10 px-2 not-italic text-terracotta hover:underline"
         >
-          {hasExpandedRows ? (isBn ? 'সব সংক্ষেপ' : 'Collapse') : (isBn ? 'সব বিস্তার' : 'Expand')}
+          {hasExpandedRows ? (isBn ? 'সব সংক্ষেপ' : 'Collapse all') : isBn ? 'সব বিস্তার' : 'Expand all'}
         </button>
       </div>
 

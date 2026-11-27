@@ -76,7 +76,7 @@ export const AboutModal: React.FC = () => {
 
           <div className="space-y-3 text-xs text-ink/80 dark:text-archival-bone/80">
             <div className="flex items-start gap-2.5">
-              <Scale className="w-4 h-4 text-ink/50 dark:text-archival-pencil shrink-0 mt-0.5" />
+              <Scale className="w-4 h-4 text-ink/65 dark:text-archival-pencil shrink-0 mt-0.5" />
               <div>
                 <strong className="text-ink dark:text-archival-bone font-semibold">
                   {isBn ? 'নিরপেক্ষ প্রাতিষ্ঠানিক ভাষা:' : 'Anti-Editorial Stance:'}
@@ -90,7 +90,7 @@ export const AboutModal: React.FC = () => {
             </div>
 
             <div className="flex items-start gap-2.5">
-              <CheckCircle2 className="w-4 h-4 text-ink/50 dark:text-archival-pencil shrink-0 mt-0.5" />
+              <CheckCircle2 className="w-4 h-4 text-ink/65 dark:text-archival-pencil shrink-0 mt-0.5" />
               <div>
                 <strong className="text-ink dark:text-archival-bone font-semibold">
                   {isBn ? 'দিনের সূক্ষ্মতায় ক্যালেন্ডার তারিখ:' : 'Granular Calendar Precision:'}
@@ -104,7 +104,7 @@ export const AboutModal: React.FC = () => {
             </div>
 
             <div className="flex items-start gap-2.5">
-              <FileText className="w-4 h-4 text-ink/50 dark:text-archival-pencil shrink-0 mt-0.5" />
+              <FileText className="w-4 h-4 text-ink/65 dark:text-archival-pencil shrink-0 mt-0.5" />
               <div>
                 <strong className="text-ink dark:text-archival-bone font-semibold">
                   {isBn ? 'বিতর্কিত পরিসংখ্যানে বহু-উৎস নীতি:' : 'Multi-Perspective Disputed Data:'}
@@ -121,7 +121,7 @@ export const AboutModal: React.FC = () => {
 
         {/* Footer / Dismiss */}
         <div className="mt-7 pt-4 border-t border-archival dark:border-archival-border flex items-center justify-between text-xs">
-          <span className="font-mono text-ink/50 dark:text-archival-pencil text-[11px]">
+          <span className="font-mono text-ink/65 dark:text-archival-pencil text-[11px]">
             {isBn ? 'মোট ৪৬টি প্রাতিষ্ঠানিক রেকর্ড' : '46 Cataloged Records'}
           </span>
           <button

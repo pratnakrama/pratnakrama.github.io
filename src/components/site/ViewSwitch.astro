@@ -1,0 +1,42 @@
+---
+/**
+ * Segmented switch between the simple reading view and the detailed ledger.
+ * Choosing a view remembers it, so the site root opens that view next time.
+ */
+import { type Locale, UI, localePath, paths } from '@/lib/i18n';
+
+interface Props {
+  locale: Locale;
+  current: 'simple' | 'ledger';
+}
+const { locale, current } = Astro.props;
+const isBn = locale === 'bn';
+const item =
+  'px-3 py-1.5 text-sm transition-colors aria-[current=page]:bg-ink aria-[current=page]:text-paper dark:aria-[current=page]:bg-archival-bone dark:aria-[current=page]:text-archival-base hover:text-terracotta aria-[current=page]:hover:text-paper';
+---
+
+<div
+  role="group"
+  aria-label={UI.viewMode[locale]}
+  class:list={['inline-flex border border-archival dark:border-archival-border', isBn ? 'font-bn-text' : 'font-academic']}
+>
+  <a href={localePath(locale)} class={item} aria-current={current === 'simple' ? 'page' : undefined} data-view="simple">
+    {UI.simpleView[locale]}
+  </a>
+  <a href={localePath(locale, paths.ledger)} class={item} aria-current={current === 'ledger' ? 'page' : undefined} data-view="ledger">
+    {UI.detailedLedger[locale]}
+  </a>
+</div>
+
+<script>
+  import { VIEW_STORAGE_KEY } from '@/lib/prefs';
+  document.querySelectorAll<HTMLAnchorElement>('[data-view]').forEach((a) =>
+    a.addEventListener('click', () => {
+      try {
+        localStorage.setItem(VIEW_STORAGE_KEY, a.dataset.view!);
+      } catch {
+        /* not remembered */
+      }
+    })
+  );
+</script>

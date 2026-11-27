@@ -168,7 +168,7 @@ export default function DeepTimeline({ locale, epochs, events, domains, labels }
           {domains.map((d, i) => (
             <div
               key={d.id}
-              className={`absolute left-0 right-0 px-2 sm:px-3 flex items-center text-[10px] sm:text-[11px] leading-tight text-ink/70 dark:text-archival-pencil ${isBn ? 'font-bn-text' : 'font-mono uppercase tracking-wide'}`}
+              className={`absolute left-0 right-0 px-2 sm:px-3 flex items-center text-[11px] sm:text-[11px] leading-tight text-ink/70 dark:text-archival-pencil ${isBn ? 'font-bn-text' : 'font-mono uppercase tracking-wide'}`}
               style={{ top: laneTops[i], height: rowsPerLane[i] * ROW_H + LANE_PAD * 2 }}
             >
               {d.label}
@@ -209,7 +209,7 @@ export default function DeepTimeline({ locale, epochs, events, domains, labels }
                       {s.title}
                     </text>
                   </a>
-                  <text x={s.x + 10} y={36} className={`fill-ink/55 dark:fill-archival-pencil text-[10px] ${metaFont}`}>
+                  <text x={s.x + 10} y={36} className={`fill-ink/65 dark:fill-archival-pencil text-[11px] ${metaFont}`}>
                     {s.period}
                   </text>
                 </g>
@@ -226,7 +226,7 @@ export default function DeepTimeline({ locale, epochs, events, domains, labels }
                   return (
                     <g key={t}>
                       <line x1={tx} x2={tx} y1={HEADER_H + 16} y2={HEADER_H + 22} className="stroke-ink/40 dark:stroke-archival-pencil" />
-                      <text x={tx} y={HEADER_H + 12} textAnchor="middle" className={`fill-ink/55 dark:fill-archival-pencil text-[10px] ${metaFont}`}>
+                      <text x={tx} y={HEADER_H + 12} textAnchor="middle" className={`fill-ink/65 dark:fill-archival-pencil text-[11px] ${metaFont}`}>
                         {yearLabel(t, locale)}
                       </text>
                     </g>
@@ -317,7 +317,7 @@ export default function DeepTimeline({ locale, epochs, events, domains, labels }
           <>
             <p className={`text-[11px] tracking-wider text-terracotta ${isBn ? 'font-bn-text' : 'font-mono uppercase'}`}>
               {sel.date}
-              {sel.approx && <span className="ml-2 text-ink/50 dark:text-archival-pencil normal-case">({labels.approx})</span>}
+              {sel.approx && <span className="ml-2 text-ink/65 dark:text-archival-pencil normal-case">({labels.approx})</span>}
             </p>
             <p className={`mt-1 text-lg leading-snug text-ink dark:text-archival-bone ${isBn ? 'font-bn-head' : 'font-headline'}`}>{sel.headline}</p>
             <p className={`mt-2 text-sm leading-relaxed text-ink/80 dark:text-archival-bone/90 ${textFont}`}>{sel.summary}</p>

@@ -21,6 +21,7 @@ if (existsSync(contentFile)) {
 function inSitemap(page) {
   const path = new URL(page).pathname;
   if (path === '/' || path === '/api/v1/' || path.startsWith('/admin/')) return false;
+  if (/^\/(?:en|bn)\/records\/$/.test(path)) return false; // redirect to home
   const tag = path.match(/^\/(?:en|bn)\/tag\/([^/]+)\/$/);
   if (tag) return (tagCounts.get(decodeURIComponent(tag[1])) ?? 0) >= 2;
   return true;

@@ -23,7 +23,8 @@ export function localePath(locale: Locale, path = ''): string {
 
 export const paths = {
   home: '',
-  records: 'records',
+  records: 'records', // redirects to the home page (simple view)
+  ledger: 'ledger',
   search: 'search',
   timeline: 'timeline',
   event: (id: string) => `event/${id}`,
@@ -34,10 +35,21 @@ export const paths = {
 };
 
 export const UI = {
-  ledger: { en: 'Ledger', bn: 'খতিয়ান' },
   allRecords: { en: 'All records', bn: 'সকল নথি' },
+  simpleView: { en: 'Simple view', bn: 'সহজ পাঠ' },
+  detailedLedger: { en: 'Detailed ledger', bn: 'বিস্তারিত খতিয়ান' },
+  viewMode: { en: 'Choose how to read', bn: 'পাঠের ধরন বেছে নিন' },
+  simpleIntro: {
+    en: 'Every record in date order. Tap a headline to read the short record.',
+    bn: 'তারিখ অনুযায়ী সব নথি। সংক্ষিপ্ত বিবরণ পড়তে শিরোনামে চাপুন।',
+  },
+  jumpToEpoch: { en: 'Jump to an epoch', bn: 'যুগে যান' },
+  expandAll: { en: 'Show all details', bn: 'সব বিবরণ দেখুন' },
+  collapseAll: { en: 'Hide all details', bn: 'সব বিবরণ লুকান' },
+  readFullRecord: { en: 'Full record', bn: 'পূর্ণ নথি' },
   search: { en: 'Search', bn: 'অনুসন্ধান' },
-  timeline: { en: 'Timeline', bn: 'সময়রেখা' },
+  timeline: { en: 'Chart', bn: 'সময়চিত্র' },
+  ledger: { en: 'Ledger', bn: 'খতিয়ান' },
   openPalette: { en: 'Jump to… (Ctrl K)', bn: 'দ্রুত যান… (Ctrl K)' },
   searchPlaceholder: { en: 'Search records, places, sources…', bn: 'নথি, স্থান বা উৎস খুঁজুন…' },
   searchIntro: {

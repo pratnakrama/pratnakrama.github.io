@@ -68,7 +68,7 @@ const jsonLd = [
   },
 ];
 
-const h2 = ['text-[11px] tracking-wider text-ink/55 dark:text-archival-pencil mb-3', isBn ? 'font-bn-text' : 'font-mono uppercase'];
+const h2 = ['text-[11px] tracking-wider text-ink/65 dark:text-archival-pencil mb-3', isBn ? 'font-bn-text' : 'font-mono uppercase'];
 const body = ['text-[17px] leading-relaxed text-ink/90 dark:text-archival-bone', isBn ? 'font-bn-text' : 'font-academic'];
 const chip = ['inline-block px-2 py-0.5 text-[11px] border border-archival dark:border-archival-border hover:border-terracotta hover:text-terracotta transition-colors', isBn ? 'font-bn-text' : 'font-mono'];
 ---
@@ -125,7 +125,7 @@ const chip = ['inline-block px-2 py-0.5 text-[11px] border border-archival dark:
           </p>
           <table class="w-full text-sm border border-archival dark:border-archival-border">
             <thead>
-              <tr class:list={['text-left text-[10px] tracking-wider text-ink/55 dark:text-archival-pencil', isBn ? 'font-bn-text' : 'font-mono uppercase']}>
+              <tr class:list={['text-left text-[11px] tracking-wider text-ink/65 dark:text-archival-pencil', isBn ? 'font-bn-text' : 'font-mono uppercase']}>
                 <th class="px-3 py-2 font-normal border-b border-archival dark:border-archival-border">{UI.claimSource[locale]}</th>
                 <th class="px-3 py-2 font-normal border-b border-archival dark:border-archival-border">{UI.claimFigure[locale]}</th>
               </tr>
@@ -214,7 +214,7 @@ const chip = ['inline-block px-2 py-0.5 text-[11px] border border-archival dark:
     {
       prev ? (
         <a href={localePath(locale, paths.event(prev.id))} class="group">
-          <span class:list={['block text-[10px] tracking-wider text-ink/50 dark:text-archival-pencil', isBn ? 'font-bn-text' : 'font-mono uppercase']}>← {UI.previous[locale]} · {prev.date.display[locale]}</span>
+          <span class:list={['block text-[11px] tracking-wider text-ink/65 dark:text-archival-pencil', isBn ? 'font-bn-text' : 'font-mono uppercase']}>← {UI.previous[locale]} · {prev.date.display[locale]}</span>
           <span class:list={['block mt-1 text-ink dark:text-archival-bone group-hover:text-terracotta', isBn ? 'font-bn-text' : 'font-record font-semibold text-sm']}>{prev.headline[locale]}</span>
         </a>
       ) : <span />
@@ -222,7 +222,7 @@ const chip = ['inline-block px-2 py-0.5 text-[11px] border border-archival dark:
     {
       next && (
         <a href={localePath(locale, paths.event(next.id))} class="group sm:text-right">
-          <span class:list={['block text-[10px] tracking-wider text-ink/50 dark:text-archival-pencil', isBn ? 'font-bn-text' : 'font-mono uppercase']}>{next.date.display[locale]} · {UI.next[locale]} →</span>
+          <span class:list={['block text-[11px] tracking-wider text-ink/65 dark:text-archival-pencil', isBn ? 'font-bn-text' : 'font-mono uppercase']}>{next.date.display[locale]} · {UI.next[locale]} →</span>
           <span class:list={['block mt-1 text-ink dark:text-archival-bone group-hover:text-terracotta', isBn ? 'font-bn-text' : 'font-record font-semibold text-sm']}>{next.headline[locale]}</span>
         </a>
       )

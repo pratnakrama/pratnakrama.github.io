@@ -45,11 +45,12 @@ See the [content guide](content/README.md) for the file format and every rule.
 
 ## Reading Features
 
-- **Ledger** (`/en/`, `/bn/`): dense chronological table with epoch rail, domain filter and inline search. All rows are rendered into the HTML, so it reads without JavaScript; off-screen rows are skipped by `content-visibility`.
+- **Simple view** (`/en/`, `/bn/`, the home page): every record in date order under epoch headings; tap a headline to read the short record. Plain HTML, no JavaScript needed.
+- **Ledger** (`/{en,bn}/ledger/`): dense chronological table with epoch rail, domain filter and inline search. All rows are rendered into the HTML, so it reads without JavaScript; off-screen rows are skipped by `content-visibility`.
 - **Timeline** (`/{en,bn}/timeline/`): records in domain lanes on a deep-time axis. Each epoch has its own scale (break marks show where it changes), ranges are bars, approximate dates are hollow or dashed. Zoom with the buttons or Ctrl + scroll; a mini-map shows the whole span. Rendered as SVG with real links, so it works without JavaScript too.
 - **Parallel text** on record pages: an EN | বাং toggle shows every text beside its translation, which also makes divergence between the two versions visible. The choice is remembered.
 - **Jump to… (Ctrl/⌘ K)** on every page: records, epochs and domains in either language; type a year (Arabic or Bengali digits) for the nearest records; switch language or theme.
-- **On this day** on the records page: records sharing today's date, or the next anniversary.
+- **On this day** on the home page: records sharing today's date, or the next anniversary.
 - **Keyboard** on the ledger: `/` search, `L` language, `T` theme, `Esc` close.
 
 ---
@@ -59,12 +60,12 @@ See the [content guide](content/README.md) for the file format and every rule.
 | Role | Face | Files |
 |---|---|---|
 | Latin headings | Instrument Serif | Fontsource (self-hosted) |
-| Latin text | EB Garamond | Fontsource (self-hosted) |
-| Record headlines, brand, labels | Instrument Sans (semibold for headlines) | Fontsource (self-hosted) |
+| Latin text, record headlines, brand (small caps) | Source Serif 4 (400, 600, 700, italic) | Fontsource (self-hosted) |
+| Dates and short metadata | IBM Plex Mono | Fontsource (self-hosted) |
 | Bengali headings | Shokuntola (weight 400 only, no faux bold) | `fonts/` → woff2 subset |
 | Bengali text | Purno Regular / Bold | `fonts/` → woff2 subset |
 
-Short metadata (dates, badges) uses the system monospace; sentences never do.
+No sans-serif face is used anywhere. Dates and short metadata use IBM Plex Mono; sentences never do.
 Source TTFs live in `fonts/` and are not shipped (the typewriter faces there are no longer used). `npm run fonts:build` writes Bengali + Latin subsets as WOFF2 to `src/assets/fonts/` (committed). Bengali is never set in italic, so no italic Bengali faces are shipped.
 
 ---
@@ -76,20 +77,21 @@ The interactive ledger is a React island; every other page is plain HTML.
 
 | URL | Page |
 |---|---|
-| `/` | Sends readers to `/en/` or `/bn/` (saved preference, then browser language) |
-| `/{en,bn}/` | Interactive ledger |
-| `/{en,bn}/records/` | Every record, grouped by epoch (works without JavaScript) |
+| `/` | Sends readers to `/en/` or `/bn/` (saved preference, then browser language), and to the ledger if that was the last view opened |
+| `/{en,bn}/` | Home: simple view, every record grouped by epoch (works without JavaScript) |
+| `/{en,bn}/ledger/` | Detailed ledger (interactive, filterable) |
+| `/{en,bn}/records/` | Old address of the simple view; redirects home |
 | `/{en,bn}/event/{id}/` | Record page: text, excerpt, outcomes, contested figures, sources, citation |
 | `/{en,bn}/epoch/{id}/`, `/domain/{id}/`, `/tag/{tag}/` | Records by epoch, domain, tag |
 | `/{en,bn}/source/{id}/` | Source entry with verification status and the records that cite it |
-| `/{en,bn}/timeline/` | Deep-time timeline |
+| `/{en,bn}/timeline/` | Chart: deep-time timeline |
 | `/{en,bn}/search/` | Full-text search ([Pagefind](https://pagefind.app), built at deploy time, per language) |
 | `/api/v1/` | Open data: `events.json`, `events/{id}.json`, `events.csv`, `sources.json`, `epochs.json` |
 | `/admin/` | Content editor (Sveltia CMS, self-hosted; edits become pull requests) |
 
 Every page has `hreflang` links to its other-language twin, a canonical URL, and
 JSON-LD structured data on record pages. Record pages have a 1200×630 social preview
-image (`/og/en/{id}.png`, rendered at build time with resvg in Instrument Serif/Sans). Previews are English only:
+image (`/og/en/{id}.png`, rendered at build time with resvg in Instrument Serif and Source Serif 4). Previews are English only:
 resvg mis-shapes Bengali with the site's fonts, so Bengali pages reuse the English image. `sitemap-index.xml` and `robots.txt` are
 generated on build.
 

@@ -50,12 +50,13 @@ const config: Config = {
         },
       },
       fontFamily: {
-        serif: ["var(--font-academic-serif)", "Georgia", "Cambria", "serif"],
+        // Serif only (plus monospace): the archival register has no sans-serif.
+        serif: ["var(--font-academic-serif)", "Georgia", "serif"],
         headline: ["var(--font-instrument-serif)", "Georgia", "serif"],
-        academic: ["var(--font-academic-serif)", "Georgia", "Cambria", "serif"],
-        record: ["var(--font-instrument-sans)", "system-ui", "sans-serif"],
-        title: ["var(--font-instrument-sans)", "system-ui", "sans-serif"],
-        "instrument-sans": ["var(--font-instrument-sans)", "system-ui", "sans-serif"],
+        academic: ["var(--font-academic-serif)", "Georgia", "serif"],
+        record: ["var(--font-academic-serif)", "Georgia", "serif"],
+        brand: ["var(--font-academic-serif)", "Georgia", "serif"],
+        mono: ["var(--font-mono)", "ui-monospace", "Consolas", "monospace"],
         "bn-head": ["var(--font-shokuntola)", "var(--font-purno)", "serif"],
         "bn-text": ["var(--font-purno)", "serif"],
       },

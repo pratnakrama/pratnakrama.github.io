@@ -1,20 +1,28 @@
 ---
-import Base from '@/layouts/Base.astro';
-import PageTitle from '@/components/site/PageTitle.astro';
-import EventList from '@/components/site/EventList.astro';
-import OnThisDay from '@/components/site/OnThisDay.astro';
-import { LOCALES, type Locale, SITE_TAGLINE, UI, num, paths } from '@/lib/i18n';
-import { events } from '@/lib/registry';
+/**
+ * Former address of the simple view; it is now the home page. Static hosting
+ * has no server redirects, so this page refreshes to the new address.
+ */
+import { LOCALES, type Locale, UI, localePath } from '@/lib/i18n';
 
 export function getStaticPaths() {
   return LOCALES.map((locale) => ({ params: { locale } }));
 }
 
 const locale = Astro.params.locale as Locale;
+const target = localePath(locale);
 ---
 
-<Base locale={locale} title={UI.allRecords[locale]} path={paths.records}>
-  <PageTitle locale={locale} eyebrow={num(locale, UI.count[locale](events.length))} title={UI.allRecords[locale]} subtitle={SITE_TAGLINE[locale]} />
-  <OnThisDay locale={locale} />
-  <EventList locale={locale} events={events} groupByEpoch />
-</Base>
+<!doctype html>
+<html lang={locale}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="robots" content="noindex" />
+    <meta http-equiv="refresh" content={`0; url=${target}`} />
+    <link rel="canonical" href={new URL(target, Astro.site).href} />
+    <title>{UI.simpleView[locale]}</title>
+  </head>
+  <body>
+    <p><a href={target}>{UI.simpleView[locale]}</a></p>
+  </body>
+</html>

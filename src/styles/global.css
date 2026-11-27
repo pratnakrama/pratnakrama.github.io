@@ -45,12 +45,16 @@ body {
   font-family: var(--font-academic-serif), Georgia, Cambria, "Times New Roman", Times, serif;
 }
 
-/* Record headlines (ledger rows, record lists): Instrument Sans, semibold
-   at the call site. Replaces the earlier typewriter face, which was wide and
-   hard to scan at ledger sizes. */
+/* Record headlines (ledger rows, lists): Source Serif 4, semibold at the call site. */
 .font-record {
-  font-family: var(--font-instrument-sans), system-ui, sans-serif;
-  letter-spacing: -0.005em;
+  font-family: var(--font-academic-serif), Georgia, serif;
+}
+
+/* Brand wordmark: serif small capitals. */
+.font-brand {
+  font-family: var(--font-academic-serif), Georgia, serif;
+  font-variant-caps: all-small-caps;
+  letter-spacing: 0.08em;
 }
 
 
@@ -112,7 +116,7 @@ body {
 
 /* Monospace only for strictly Latin numbers/code in English mode */
 [data-locale="en"] .font-mono {
-  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-family: var(--font-mono);
 }
 
 /* Hairline rule borders */
@@ -224,4 +228,16 @@ html[data-reading='parallel'] main#main {
     padding-top: 0.75rem;
     border-top: 1px dashed var(--border-archival);
   }
+}
+
+/* Keyboard focus is always visible. `html :focus-visible` outranks the
+   outline-none utility, so no component can hide it by accident. */
+html :focus-visible {
+  outline: 2px solid #c85a32;
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+html input:focus-visible,
+html [role='feed']:focus-visible {
+  outline-offset: -2px;
 }

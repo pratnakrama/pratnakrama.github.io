@@ -1,0 +1,129 @@
+---
+/**
+ * Simple reading view: one vertical line, epochs as headings, each record as
+ * a date and a headline that expands (native <details>, no JavaScript needed)
+ * to its short record and a link to the full page.
+ */
+import type { CompiledEvent, Epoch } from '@/lib/content/schema';
+import { type Locale, UI, localePath, paths } from '@/lib/i18n';
+
+interface Props {
+  locale: Locale;
+  events: CompiledEvent[];
+  epochs: Epoch[];
+}
+const { locale, events, epochs } = Astro.props;
+const isBn = locale === 'bn';
+const groups = epochs
+  .map((epoch) => ({ epoch, items: events.filter((e) => e.epochId === epoch.id) }))
+  .filter((g) => g.items.length > 0);
+
+const meta = isBn ? 'font-bn-text' : 'font-academic';
+---
+
+<nav aria-label={UI.jumpToEpoch[locale]} class="mb-6">
+  <ul class="flex flex-wrap gap-2">
+    {
+      groups.map(({ epoch }) => (
+        <li>
+          <a
+            href={`#${epoch.id}`}
+            class:list={[
+              'inline-block px-2.5 py-1 text-xs border border-archival dark:border-archival-border hover:border-terracotta hover:text-terracotta transition-colors',
+              isBn ? 'font-bn-text' : 'font-academic',
+            ]}
+          >
+            {epoch.title[locale]}
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</nav>
+
+<div class="flex justify-end mb-2">
+  <button
+    type="button"
+    data-toggle-all
+    data-label-open={UI.expandAll[locale]}
+    data-label-close={UI.collapseAll[locale]}
+    class:list={['text-xs text-ink/60 dark:text-archival-pencil hover:text-terracotta underline-offset-2 hover:underline', meta]}
+  >
+    {UI.expandAll[locale]}
+  </button>
+</div>
+
+<div class="simple-timeline">
+  {
+    groups.map(({ epoch, items }) => (
+      <section id={epoch.id} class="scroll-mt-20">
+        <h2
+          class:list={[
+            'sticky top-[52px] z-10 -mx-1 px-1 py-2 bg-paper/95 dark:bg-archival-base/95 backdrop-blur-sm',
+            'text-xl text-ink dark:text-archival-bone',
+            isBn ? 'font-bn-head' : 'font-headline',
+          ]}
+        >
+          {epoch.title[locale]}
+          <span class:list={['ml-2 text-sm text-ink/65 dark:text-archival-pencil', meta]}>{epoch.period[locale]}</span>
+        </h2>
+
+        <ol class="relative ml-1.5 border-l border-archival dark:border-archival-border mt-2 mb-10">
+          {items.map((ev) => (
+            <li class="relative pl-6 pb-5 last:pb-1">
+              <span
+                class="absolute -left-[5px] top-[0.45rem] w-[9px] h-[9px] rounded-full bg-terracotta ring-4 ring-paper dark:ring-archival-base"
+                aria-hidden="true"
+              />
+              <details class="group" data-simple-item>
+                <summary class="list-none cursor-pointer select-none [&::-webkit-details-marker]:hidden">
+                  <span class:list={['block text-[13px] text-ink/60 dark:text-archival-pencil', meta]}>
+                    {ev.date.display[locale]}
+                  </span>
+                  <span class="flex items-start gap-2">
+                    <span
+                      class:list={[
+                        'flex-1 text-[17px] sm:text-lg leading-snug text-ink dark:text-archival-bone group-hover:text-terracotta transition-colors',
+                        isBn ? 'font-bn-text font-bold' : 'font-record font-semibold',
+                      ]}
+                    >
+                      {ev.headline[locale]}
+                    </span>
+                    <span
+                      class="shrink-0 mt-1 w-5 h-5 inline-flex items-center justify-center text-ink/65 dark:text-archival-pencil text-base leading-none group-open:rotate-45 transition-transform"
+                      aria-hidden="true"
+                    >
+                      +
+                    </span>
+                  </span>
+                </summary>
+                <div class="mt-2 pr-7">
+                  <p class:list={['text-[16px] leading-relaxed text-ink/85 dark:text-archival-bone/90', meta]}>
+                    {ev.record[locale]}
+                  </p>
+                  <a
+                    href={localePath(locale, paths.event(ev.id))}
+                    class:list={['mt-2 inline-block text-sm text-terracotta hover:underline', meta]}
+                  >
+                    {UI.readFullRecord[locale]} →
+                  </a>
+                </div>
+              </details>
+            </li>
+          ))}
+        </ol>
+      </section>
+    ))
+  }
+</div>
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>('[data-toggle-all]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const items = document.querySelectorAll<HTMLDetailsElement>('[data-simple-item]');
+      const open = !Array.from(items).every((d) => d.open);
+      items.forEach((d) => (d.open = open));
+      btn.textContent = open ? btn.dataset.labelClose! : btn.dataset.labelOpen!;
+    });
+  });
+</script>

@@ -1,14 +1,17 @@
 ---
 /**
- * Root: sends readers to /en/ or /bn/. Uses the saved preference, then the
- * browser language. Without JavaScript the meta refresh goes to English and
- * both links stay visible.
+ * Root: sends readers to /en/ or /bn/ (saved language, then browser language),
+ * and to the detailed ledger instead of the simple view (home) if that is the
+ * view they chose last. Without JavaScript the meta refresh goes to English and both links
+ * stay visible.
  */
-import { PREFS_STORAGE_KEY } from '@/lib/prefs';
+import { PREFS_STORAGE_KEY, VIEW_STORAGE_KEY } from '@/lib/prefs';
 
-const pick = `(function(){var l='en';try{var p=JSON.parse(localStorage.getItem(${JSON.stringify(
+const pick = `(function(){var l='en',v='';try{var p=JSON.parse(localStorage.getItem(${JSON.stringify(
   PREFS_STORAGE_KEY
-)})||'null');var s=p&&p.state&&p.state.locale;if(s==='bn'||s==='en'){l=s}else if((navigator.languages||[navigator.language]).some(function(x){return /^bn\\b/i.test(x)})){l='bn'}}catch(e){}location.replace('/'+l+'/'+location.search+location.hash);})();`;
+)})||'null');var s=p&&p.state&&p.state.locale;if(s==='bn'||s==='en'){l=s}else if((navigator.languages||[navigator.language]).some(function(x){return /^bn\\b/i.test(x)})){l='bn'}if(localStorage.getItem(${JSON.stringify(
+  VIEW_STORAGE_KEY
+)})==='ledger'){v='ledger/'}}catch(e){}location.replace('/'+l+'/'+v+location.search+location.hash);})();`;
 ---
 
 <!doctype html>

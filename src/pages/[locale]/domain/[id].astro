@@ -18,7 +18,7 @@ const list = eventsInDomain(domain.id);
 
 <Base locale={locale} title={domain.label[locale]} path={paths.domain(domain.id)}>
   <PageTitle locale={locale} eyebrow={UI.domain[locale]} title={domain.label[locale]} />
-  <h2 class:list={['text-[11px] tracking-wider text-ink/55 dark:text-archival-pencil mb-3', isBn ? 'font-bn-text' : 'font-mono uppercase']}>
+  <h2 class:list={['text-[11px] tracking-wider text-ink/65 dark:text-archival-pencil mb-3', isBn ? 'font-bn-text' : 'font-mono uppercase']}>
     {UI.recordsInDomain[locale]} · {num(locale, UI.count[locale](list.length))}
   </h2>
   <EventList locale={locale} events={list} groupByEpoch />

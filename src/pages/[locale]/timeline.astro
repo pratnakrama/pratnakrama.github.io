@@ -75,7 +75,7 @@ const labels = isBn
   />
   <noscript>
     <p class:list={['mt-4 text-sm', isBn ? 'font-bn-text' : 'font-academic']}>
-      <a class="text-terracotta underline" href={localePath(locale, paths.records)}>{UI.allRecords[locale]}</a>
+      <a class="text-terracotta underline" href={localePath(locale)}>{UI.simpleView[locale]}</a>
     </p>
   </noscript>
 </Base>
