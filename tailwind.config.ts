@@ -8,57 +8,61 @@ const config: Config = {
   ],
   theme: {
     extend: {
+      // The palette of প্রত্নকোষ (pratna.directory): cream ground, warm ink, stone greys, maroon accent
+      // (rose in dark mode). The accent and ground are CSS variables (global.css) so they flip with the theme.
       colors: {
+        ground: 'rgb(var(--ground) / <alpha-value>)',
+        accent: 'rgb(var(--accent) / <alpha-value>)',
         archival: {
-          base: "#121314",       // Primary background (deep soot/carbon)
-          surface: "#18191C",    // Elevated ledger rows, drawers, search input
-          surfaceHover: "#202226",
-          border: "#27282D",     // 1px hairline dividers
-          borderLight: "#36373E",
-          bone: "#E8E5DE",       // Primary high-readability text
-          pencil: "#8E8F94",     // Metadata, mono dates, citations
-          terracotta: "#C85A32", // Active epoch rule, document reference accent
-          terracottaMuted: "#8E3F24",
+          base: '#121110', // dark ground
+          surface: '#1A1816',
+          surfaceHover: '#221F1D',
+          border: '#292524', // stone-800
+          borderLight: '#44403C', // stone-700
+          bone: '#ECEBE4', // dark-mode text
+          pencil: '#A8A29E', // stone-400: dark-mode muted text
+          terracotta: 'rgb(var(--accent) / <alpha-value>)',
+          terracottaMuted: 'rgb(var(--accent) / 0.7)',
         },
         ink: {
-          DEFAULT: "#121314",
-          soft: "#1C1D1F",
-          muted: "#2A2B2E",
-          faint: "#45474D",
+          DEFAULT: '#1A1715',
+          soft: '#292524',
+          muted: '#44403C',
+          faint: '#78716C', // stone-500: light-mode muted text
         },
         paper: {
-          DEFAULT: "#F4F1EA",
-          tint: "#EFECE3",
-          aged: "#E5E0D3",
-          darker: "#DDD6C7",
+          DEFAULT: '#FDFCF7',
+          tint: '#F7F5EE',
+          aged: '#F0EDE4',
+          darker: '#E7E5E4', // stone-200
         },
+        // Kept under its old name so every component follows the accent without renaming classes.
         terracotta: {
-          DEFAULT: "#C85A32",
-          dark: "#9E3C1B",
-          faint: "#F1DDD4",
-          burnished: "#853014",
+          DEFAULT: 'rgb(var(--accent) / <alpha-value>)',
+          dark: 'rgb(var(--accent) / <alpha-value>)',
+          faint: 'rgb(var(--accent) / 0.08)',
+          burnished: 'rgb(var(--accent) / <alpha-value>)',
         },
         bronze: {
-          DEFAULT: "#827768",
-          dark: "#4E463B",
-          light: "#B8AE9E",
-          rule: "#2A2B2E",
+          DEFAULT: '#78716C',
+          dark: '#44403C',
+          light: '#A8A29E',
+          rule: '#292524',
         },
         ochre: {
-          DEFAULT: "#B37D2A",
-          muted: "#8A6120",
+          DEFAULT: '#8A6120',
+          muted: '#8A6120',
         },
       },
+      // Text faces as on প্রত্নকোষ; headings in Instrument Serif and Shokuntola. See src/styles/fonts.css.
       fontFamily: {
-        // Serif only (plus monospace): the archival register has no sans-serif.
-        serif: ["var(--font-academic-serif)", "Georgia", "serif"],
-        headline: ["var(--font-instrument-serif)", "Georgia", "serif"],
-        academic: ["var(--font-academic-serif)", "Georgia", "serif"],
-        record: ["var(--font-academic-serif)", "Georgia", "serif"],
-        brand: ["var(--font-academic-serif)", "Georgia", "serif"],
-        mono: ["var(--font-mono)", "ui-monospace", "Consolas", "monospace"],
-        "bn-head": ["var(--font-shokuntola)", "var(--font-purno)", "serif"],
-        "bn-text": ["var(--font-purno)", "serif"],
+        serif: ['var(--font-newsreader)'],
+        headline: ['var(--font-instrument-serif)'],
+        academic: ['var(--font-newsreader)'],
+        record: ['var(--font-newsreader)'],
+        mono: ['var(--font-mono)'],
+        'bn-head': ['var(--font-shokuntola)'],
+        'bn-text': ['var(--font-bengali)'],
       },
       borderWidth: {
         hairline: "0.5px",

@@ -27,7 +27,7 @@ export const AboutModal: React.FC = () => {
             <BookOpen className="w-4 h-4 text-terracotta" />
             <h3
               className={`text-lg text-ink dark:text-archival-bone font-semibold ${
-                isBn ? 'font-bn-head font-normal' : 'font-mono uppercase tracking-wider text-sm'
+                isBn ? 'font-bn-head font-normal' : 'font-headline text-lg'
               }`}
             >
               {isBn ? 'প্রত্নক্রম পরিচিতি ও নীতি' : 'About the Register'}
@@ -67,7 +67,7 @@ export const AboutModal: React.FC = () => {
         {/* Editorial Standards */}
         <div className="mt-6 space-y-4">
           <h4
-            className={`text-xs uppercase tracking-wider text-terracotta font-semibold ${
+            className={`text-sm text-terracotta ${
               isBn ? 'font-bn-text' : 'font-mono'
             }`}
           >

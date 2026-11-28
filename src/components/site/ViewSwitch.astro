@@ -11,20 +11,21 @@ interface Props {
 }
 const { locale, current } = Astro.props;
 const isBn = locale === 'bn';
+// As the Simple / Detailed switch on প্রত্নকোষ entry pages: the current side filled with the accent.
 const item =
-  'px-3 py-1.5 text-sm transition-colors aria-[current=page]:bg-ink aria-[current=page]:text-paper dark:aria-[current=page]:bg-archival-bone dark:aria-[current=page]:text-archival-base hover:text-terracotta aria-[current=page]:hover:text-paper';
+  'px-3 py-1 text-sm transition-colors hover:text-accent aria-[current=page]:bg-accent aria-[current=page]:text-ground aria-[current=page]:hover:text-ground';
 ---
 
 <div
   role="group"
   aria-label={UI.viewMode[locale]}
-  class:list={['inline-flex border border-archival dark:border-archival-border', isBn ? 'font-bn-text' : 'font-academic']}
+  class:list={['inline-flex border border-stone-300 dark:border-archival-borderLight', isBn ? 'font-bn-text' : 'font-academic']}
 >
   <a href={localePath(locale)} class={item} aria-current={current === 'simple' ? 'page' : undefined} data-view="simple">
-    {UI.simpleView[locale]}
+    {isBn ? 'সহজ' : 'Simple'}
   </a>
   <a href={localePath(locale, paths.ledger)} class={item} aria-current={current === 'ledger' ? 'page' : undefined} data-view="ledger">
-    {UI.detailedLedger[locale]}
+    {isBn ? 'বিস্তারিত' : 'Detailed'}
   </a>
 </div>
 

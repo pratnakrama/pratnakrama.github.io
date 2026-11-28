@@ -55,18 +55,19 @@ See the [content guide](content/README.md) for the file format and every rule.
 
 ---
 
-## Typography
+## Look and type
+
+Pratnakrama is a sister site of [প্রত্নকোষ (Pratnakoṣa)](https://pratna.vercel.app/) and shares its look: the mark 古, the favicon and app icons (`public/`), the cream-and-maroon palette (rose accent in dark mode), the thin top bar, and its text typefaces. Headings keep this site's own display faces. The mark's geometry is in `src/lib/mark.ts`, copied from প্রত্নকোষ's `src/components/brand/marks.ts`; change both together. The theme is light unless the reader picks dark.
 
 | Role | Face | Files |
 |---|---|---|
-| Latin headings | Instrument Serif | Fontsource (self-hosted) |
-| Latin text, record headlines, brand (small caps) | Source Serif 4 (400, 600, 700, italic) | Fontsource (self-hosted) |
-| Dates and short metadata | IBM Plex Mono | Fontsource (self-hosted) |
-| Bengali headings | Shokuntola (weight 400 only, no faux bold) | `fonts/` → woff2 subset |
-| Bengali text | Purno Regular / Bold | `fonts/` → woff2 subset |
+| Bengali headings, the name প্রত্নক্রম | Shokuntola (400 only; bold is never synthesised) | `fonts/` → woff2 subset |
+| English headings | Instrument Serif | Fontsource (self-hosted) |
+| Bengali text | Tiro Bangla (400 only), as on প্রত্নকোষ | Fontsource (self-hosted) |
+| English text, record headlines | Newsreader (400, 500, 600, italic), as on প্রত্নকোষ | Fontsource (self-hosted) |
+| Dates and short metadata | JetBrains Mono, as on প্রত্নকোষ | Fontsource (self-hosted) |
 
-No sans-serif face is used anywhere. Dates and short metadata use IBM Plex Mono; sentences never do.
-Source TTFs live in `fonts/` and are not shipped (the typewriter faces there are no longer used). `npm run fonts:build` writes Bengali + Latin subsets as WOFF2 to `src/assets/fonts/` (committed). Bengali is never set in italic, so no italic Bengali faces are shipped.
+No sans-serif face is used anywhere. `npm run fonts:build` writes the Bengali subsets to `src/assets/fonts/` from the source files in `fonts/`. The Purno subsets there are no longer loaded.
 
 ---
 
@@ -91,7 +92,7 @@ The interactive ledger is a React island; every other page is plain HTML.
 
 Every page has `hreflang` links to its other-language twin, a canonical URL, and
 JSON-LD structured data on record pages. Record pages have a 1200×630 social preview
-image (`/og/en/{id}.png`, rendered at build time with resvg in Instrument Serif and Source Serif 4). Previews are English only:
+image (`/og/en/{id}.png`, rendered at build time with resvg, drawn like প্রত্নকোষ's cards: Instrument Serif headline, Newsreader text, the mark on the right). Previews are English only:
 resvg mis-shapes Bengali with the site's fonts, so Bengali pages reuse the English image. `sitemap-index.xml` and `robots.txt` are
 generated on build.
 

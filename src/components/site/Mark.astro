@@ -1,0 +1,28 @@
+---
+/** The mark 古, shared with প্রত্নকোষ. Decorative unless given a label; colour comes from the text colour. */
+import { MARK_STROKE, MARK_VIEWBOX, markPaths, type MarkWeight } from '@/lib/mark';
+
+interface Props {
+  /** Height in px; the mark is half as wide. */
+  size?: number;
+  weight?: MarkWeight;
+  label?: string;
+  class?: string;
+}
+const { size = 18, weight = 'small', label, class: className } = Astro.props;
+---
+
+<svg
+  viewBox={MARK_VIEWBOX}
+  width={size / 2}
+  height={size}
+  fill="none"
+  stroke="currentColor"
+  overflow="visible"
+  role={label ? 'img' : undefined}
+  aria-label={label}
+  aria-hidden={label ? undefined : 'true'}
+  class:list={['shrink-0', className]}
+>
+  {markPaths(weight).map((d) => <path d={d} stroke-width={MARK_STROKE[weight]} />)}
+</svg>

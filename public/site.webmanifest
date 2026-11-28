@@ -1,0 +1,16 @@
+{
+  "name": "প্রত্নক্রম · Pratnakrama",
+  "short_name": "প্রত্নক্রম",
+  "description": "A bilingual register of Bengal and Bangladesh, from archaeological strata to the present.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#FDFCF7",
+  "theme_color": "#FDFCF7",
+  "icons": [
+    { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}

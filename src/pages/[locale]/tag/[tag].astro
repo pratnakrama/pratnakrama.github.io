@@ -17,7 +17,7 @@ const list = eventsWithTag(tag);
 
 <Base locale={locale} title={`${UI.tag[locale]}: ${tag}`} path={paths.tag(tag)} noindex={list.length < 2}>
   <PageTitle locale={locale} eyebrow={UI.tag[locale]} title={tag} />
-  <h2 class:list={['text-[11px] tracking-wider text-ink/65 dark:text-archival-pencil mb-3', isBn ? 'font-bn-text' : 'font-mono uppercase']}>
+  <h2 class:list={['text-xl text-ink dark:text-archival-bone mt-10 mb-4 pb-2 border-b border-archival dark:border-archival-border', 'font-headline']}>
     {UI.recordsWithTag[locale]} · {num(locale, UI.count[locale](list.length))}
   </h2>
   <EventList locale={locale} events={list} groupByEpoch />

@@ -1,25 +1,30 @@
 ---
-import { type Locale, SITE_NAME, UI } from '@/lib/i18n';
+/** One quiet line, as on প্রত্নকোষ (pratna.directory): the name, then the reference links. */
+import { type Locale, UI, localePath } from '@/lib/i18n';
+import { REPO_URL, SISTER_URL } from '@/lib/site';
 
 interface Props {
   locale: Locale;
 }
 const { locale } = Astro.props;
 const isBn = locale === 'bn';
+const link = 'inline-flex h-10 shrink-0 items-center px-0.5 hover:text-accent';
 ---
 
 <footer
-  class="border-t border-archival dark:border-archival-border bg-paper-aged dark:bg-archival-surface text-xs text-ink/70 dark:text-archival-pencil"
+  class:list={[
+    'flex h-10 shrink-0 items-center justify-between gap-4 whitespace-nowrap border-t border-archival dark:border-archival-border px-4 sm:px-6 text-[13px] text-ink-faint dark:text-archival-pencil',
+    isBn ? 'font-bn-text' : 'font-academic',
+  ]}
 >
-  <div class="max-w-5xl mx-auto px-4 sm:px-6 py-4 flex flex-col sm:flex-row gap-2 sm:items-center sm:justify-between">
-    <p class:list={[isBn ? 'font-bn-text' : 'font-academic italic']}>
-      <span class:list={['not-italic mr-1 text-ink dark:text-archival-bone', isBn ? 'font-bn-head' : 'font-mono uppercase tracking-wider text-[11px] font-bold']}>
-        {SITE_NAME[locale]}
-      </span>
-      — {UI.footerPolicy[locale]}
-    </p>
-    <a href="/api/v1/" class:list={['hover:text-ink dark:hover:text-archival-bone underline-offset-2 hover:underline shrink-0', isBn ? 'font-bn-text' : 'font-mono']}>
-      {UI.openData[locale]}
+  <a href={localePath(locale)} lang="bn" class:list={[link, 'hidden sm:inline-flex font-bn-head']}>প্রত্নক্রম</a>
+  <nav class="flex min-w-0 items-center gap-2 sm:gap-3 overflow-x-auto scrollbar-none" aria-label={isBn ? 'তথ্যসূত্র' : 'Reference'}>
+    <a href="/api/v1/" class={link}>{isBn ? 'উন্মুক্ত উপাত্ত' : 'Open data'}</a>
+    <span aria-hidden="true">·</span>
+    <a href={REPO_URL} class={link}>GitHub</a>
+    <span aria-hidden="true">·</span>
+    <a href={SISTER_URL} class={link} title={isBn ? 'সহোদর সাইট: নামের উৎস ও ইতিহাস' : 'The sister site: names and their histories'}>
+      <span lang="bn" class="font-bn-text">প্রত্নকোষ</span>&nbsp;↗
     </a>
-  </div>
+  </nav>
 </footer>

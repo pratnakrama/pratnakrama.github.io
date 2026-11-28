@@ -1,36 +1,43 @@
 /**
  * Social preview images (1200×630 PNG), rendered at build time with resvg.
  *
- * Type matches the site: Instrument Serif for the headline, Source Serif 4
- * for the brand and labels. resvg reads only TrueType/OpenType, so the
- * Fontsource WOFF files are unpacked to TTF in a temp folder first.
+ * Drawn like the entry cards of প্রত্নকোষ (pratna.directory), the sister site: cream ground, the mark 古 in
+ * maroon on the right, the rest in Newsreader. The headline is in Instrument Serif, the site's English heading face.
+ * resvg reads only TrueType/OpenType, so the Fontsource WOFF files are unpacked to TTF in a temp folder first.
  *
- * English only. resvg 2.6 mis-shapes Bengali with the site's Bengali fonts
- * (vowel signs reorder wrongly, spaces collapse), so Bengali pages reuse the
- * English image of the same record. Revisit with a renderer that shapes
- * Bengali correctly (e.g. a headless browser) before adding Bengali images.
+ * English only. resvg 2.6 does not shape Bengali correctly (vowel signs reorder, conjuncts break), so Bengali
+ * pages reuse the English image of the same record. প্রত্নকোষ shapes its Bengali cards with harfbuzzjs;
+ * that is the way to add Bengali images here too.
  */
 import { mkdirSync, readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { inflateSync } from 'node:zlib';
 import { Resvg, type ResvgRenderOptions } from '@resvg/resvg-js';
+import { markSvgGroup } from './mark';
 
 const W = 1200;
 const H = 630;
-const PAD = 72;
+const PAD = 80;
 
-const SERIF = 'Instrument Serif';
-const TEXT = 'Source Serif 4';
-const TEXT_SEMIBOLD = 'Source Serif 4 SemiBold';
+const HEAD = 'Instrument Serif';
+const TEXT = 'Newsreader';
+const TEXT_MEDIUM = 'Newsreader Medium';
 
+// The palette of প্রত্নকোষ's cards.
 const C = {
-  bg: '#121314',
-  rule: '#36373E',
-  bone: '#E8E5DE',
-  pencil: '#8E8F94',
-  terracotta: '#C85A32',
+  ground: '#FDFCF7',
+  accent: '#4B0101',
+  ink: '#1C1917',
+  muted: '#78716C',
+  rule: '#E7E5E4',
 };
+
+/** The mark, on the right as on প্রত্নকোষ's entry cards; the text column stays clear of it. */
+const MARK_HEIGHT = 280;
+const MARK_X = W - PAD - MARK_HEIGHT / 2;
+const MARK_Y = 150;
+const TEXT_WIDTH = MARK_X - PAD - 72;
 
 // ---------- fonts ----------
 
@@ -83,8 +90,8 @@ export function woffToSfnt(woff: Buffer): Buffer {
 
 const FONT_SOURCES = [
   '@fontsource/instrument-serif/files/instrument-serif-latin-400-normal.woff',
-  '@fontsource/source-serif-4/files/source-serif-4-latin-400-normal.woff',
-  '@fontsource/source-serif-4/files/source-serif-4-latin-600-normal.woff',
+  '@fontsource/newsreader/files/newsreader-latin-400-normal.woff',
+  '@fontsource/newsreader/files/newsreader-latin-500-normal.woff',
 ];
 
 let fontFiles: string[] | null = null;
@@ -123,7 +130,7 @@ function measure(text: string): number {
   if (cached !== undefined) return cached;
   // Bracket with "|" so leading/trailing spaces are measured too.
   const svgFor = (t: string) =>
-    `<svg xmlns="http://www.w3.org/2000/svg" width="6000" height="200"><text x="0" y="150" font-family="${SERIF}" font-size="${REF_SIZE}">${esc(t)}</text></svg>`;
+    `<svg xmlns="http://www.w3.org/2000/svg" width="6000" height="200"><text x="0" y="150" font-family="${HEAD}" font-size="${REF_SIZE}">${esc(t)}</text></svg>`;
   const bbox = (t: string) => new Resvg(svgFor(t), resvgOptions(6000)).getBBox()?.width ?? 0;
   const width = bbox(`|${text}|`) - bbox('||');
   widthCache.set(text, width);
@@ -151,11 +158,11 @@ function wrap(text: string, size: number, maxWidth: number): string[] {
   return lines;
 }
 
-const EYEBROW_Y = 172;
+const EYEBROW_Y = 190;
 /** Lowest allowed headline baseline: keeps clear of the footer rule. */
-const HEADLINE_FLOOR = H - 150;
-const lineHeight = (size: number) => Math.round(size * 1.12);
-const firstBaseline = (size: number) => EYEBROW_Y + 30 + size * 0.95;
+const HEADLINE_FLOOR = H - 140;
+const lineHeight = (size: number) => Math.round(size * 1.18);
+const firstBaseline = (size: number) => EYEBROW_Y + 24 + size * 0.95;
 
 /** Largest size at which the wrapped headline fits above the footer. */
 function fitHeadline(text: string, maxWidth: number) {
@@ -180,24 +187,23 @@ export interface OgInput {
 }
 
 export function renderOg({ eyebrow, headline, footer }: OgInput): Uint8Array<ArrayBuffer> {
-  const { size, lines } = fitHeadline(headline, W - PAD * 2);
+  const { size, lines } = fitHeadline(headline, TEXT_WIDTH);
   const lineH = lineHeight(size);
   const first = firstBaseline(size);
 
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">
-  <rect width="${W}" height="${H}" fill="${C.bg}"/>
-  <rect x="0" y="${H - 8}" width="${W}" height="8" fill="${C.terracotta}"/>
-  <rect x="${PAD}" y="${PAD - 2}" width="16" height="16" fill="${C.terracotta}"/>
-  <text x="${PAD + 30}" y="${PAD + 13}" font-family="${TEXT_SEMIBOLD}" font-size="24" letter-spacing="3" fill="${C.bone}">PRATNAKRAMA</text>
-  <text x="${PAD}" y="${EYEBROW_Y}" font-family="${TEXT_SEMIBOLD}" font-size="24" letter-spacing="2" fill="${C.terracotta}">${esc(eyebrow.toUpperCase())}</text>
+  <rect width="${W}" height="${H}" fill="${C.ground}"/>
+  <text x="${PAD}" y="${PAD + 18}" font-family="${TEXT_MEDIUM}" font-size="34" fill="${C.accent}">Pratnakrama</text>
+  <text x="${PAD}" y="${EYEBROW_Y}" font-family="${TEXT}" font-size="30" fill="${C.muted}">${esc(eyebrow)}</text>
   ${lines
     .map(
       (l, i) =>
-        `<text x="${PAD}" y="${Math.round(first + i * lineH)}" font-family="${SERIF}" font-size="${size}" fill="${C.bone}">${esc(l)}</text>`
+        `<text x="${PAD}" y="${Math.round(first + i * lineH)}" font-family="${HEAD}" font-size="${size}" fill="${C.ink}">${esc(l)}</text>`
     )
     .join('\n  ')}
-  <line x1="${PAD}" y1="${H - 120}" x2="${W - PAD}" y2="${H - 120}" stroke="${C.rule}" stroke-width="1"/>
-  <text x="${PAD}" y="${H - 72}" font-family="${TEXT}" font-size="24" fill="${C.pencil}">${esc(footer)}</text>
+  ${markSvgGroup({ x: MARK_X, y: MARK_Y, height: MARK_HEIGHT, color: C.accent })}
+  <line x1="${PAD}" y1="${H - 112}" x2="${W - PAD}" y2="${H - 112}" stroke="${C.rule}" stroke-width="2"/>
+  <text x="${PAD}" y="${H - 62}" font-family="${TEXT}" font-size="28" fill="${C.ink}">${esc(footer)}</text>
 </svg>`;
 
   // Copy into an ArrayBuffer-backed array so it is a valid Response body.

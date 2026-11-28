@@ -168,7 +168,7 @@ export default function DeepTimeline({ locale, epochs, events, domains, labels }
           {domains.map((d, i) => (
             <div
               key={d.id}
-              className={`absolute left-0 right-0 px-2 sm:px-3 flex items-center text-[11px] sm:text-[11px] leading-tight text-ink/70 dark:text-archival-pencil ${isBn ? 'font-bn-text' : 'font-mono uppercase tracking-wide'}`}
+              className={`absolute left-0 right-0 px-2 sm:px-3 flex items-center text-[13px] leading-tight text-ink/70 dark:text-archival-pencil ${isBn ? 'font-bn-text' : 'font-academic italic'}`}
               style={{ top: laneTops[i], height: rowsPerLane[i] * ROW_H + LANE_PAD * 2 }}
             >
               {d.label}
@@ -315,7 +315,7 @@ export default function DeepTimeline({ locale, epochs, events, domains, labels }
       <div className="mt-4 min-h-[8.5rem] border border-archival dark:border-archival-border bg-paper-tint/60 dark:bg-archival-surface p-4" aria-live="polite">
         {sel ? (
           <>
-            <p className={`text-[11px] tracking-wider text-terracotta ${isBn ? 'font-bn-text' : 'font-mono uppercase'}`}>
+            <p className={`text-[13px] text-terracotta ${isBn ? 'font-bn-text' : 'font-academic'}`}>
               {sel.date}
               {sel.approx && <span className="ml-2 text-ink/65 dark:text-archival-pencil normal-case">({labels.approx})</span>}
             </p>

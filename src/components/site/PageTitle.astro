@@ -11,13 +11,13 @@ const { locale, eyebrow, title, subtitle } = Astro.props;
 const isBn = locale === 'bn';
 ---
 
-<header class="mb-8 pb-5 border-b border-archival dark:border-archival-border">
+<header class="mb-8">
   {
     eyebrow && (
       <p
         class:list={[
-          'text-[11px] tracking-wider text-terracotta mb-2',
-          isBn ? 'font-bn-text' : 'font-mono uppercase',
+          'text-sm text-ink-faint dark:text-archival-pencil mb-1',
+          isBn ? 'font-bn-text' : 'font-academic',
         ]}
       >
         {eyebrow}
@@ -26,7 +26,7 @@ const isBn = locale === 'bn';
   }
   <h1
     class:list={[
-      'text-3xl sm:text-4xl leading-tight text-ink dark:text-archival-bone break-words',
+      'text-4xl leading-snug tracking-tight text-ink dark:text-archival-bone break-words',
       isBn ? 'font-bn-head' : 'font-headline',
     ]}
   >

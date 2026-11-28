@@ -209,7 +209,7 @@ function render() {
     .map((it, i) => {
       const heading =
         it.group !== lastGroup
-          ? `<li role="presentation" class="px-4 pt-3 pb-1 text-[11px] tracking-wider text-terracotta ${locale === 'bn' ? 'font-bn-text' : 'font-mono uppercase'}">${T[it.group][locale]}</li>`
+          ? `<li role="presentation" class="px-4 pt-3 pb-1 text-[13px] text-terracotta ${locale === 'bn' ? 'font-bn-text' : 'font-academic'}">${T[it.group][locale]}</li>`
           : '';
       lastGroup = it.group;
       return `${heading}<li role="option" id="palette-opt-${i}" data-index="${i}" aria-selected="false"

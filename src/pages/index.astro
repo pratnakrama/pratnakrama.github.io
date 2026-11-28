@@ -27,9 +27,11 @@ const pick = `(function(){var l='en',v='';try{var p=JSON.parse(localStorage.getI
     <link rel="alternate" hreflang="x-default" href={new URL('/en/', Astro.site).href} />
     <noscript><meta http-equiv="refresh" content="0; url=/en/" /></noscript>
     <script is:inline set:html={pick} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta name="theme-color" content="#FDFCF7" />
     <style>
-      body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #121314; color: #e8e5de; font-family: Georgia, serif; }
-      a { color: #c85a32; margin: 0 0.75rem; }
+      body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #fdfcf7; color: #1a1715; font-family: Georgia, serif; }
+      a { color: #4b0101; margin: 0 0.75rem; }
     </style>
   </head>
   <body>

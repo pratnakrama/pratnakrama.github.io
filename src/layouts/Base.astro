@@ -54,15 +54,15 @@ const alternates = {
   bn: new URL(localePath('bn', path), Astro.site).href,
 };
 
-// Applies the saved theme (and parallel-reading mode) before first paint so
-// readers don't see a flash.
+// Applies the saved theme (and parallel-reading mode) before first paint so readers don't see a flash.
+// Light unless the reader has picked dark, as on প্রত্নকোষ.
 const themeBoot = `(function(){try{var p=JSON.parse(localStorage.getItem(${JSON.stringify(
   PREFS_STORAGE_KEY
-)})||'null');var t=(p&&p.state&&p.state.theme)==='light'?'light':'dark';var r=document.documentElement;r.classList.toggle('dark',t==='dark');r.setAttribute('data-theme',t);if(localStorage.getItem('pratnakrama-reading')==='parallel'){r.setAttribute('data-reading','parallel')}}catch(e){}})();`;
+)})||'null');var t=(p&&p.state&&p.state.theme)==='dark'?'dark':'light';var r=document.documentElement;r.classList.toggle('dark',t==='dark');r.setAttribute('data-theme',t);if(localStorage.getItem('pratnakrama-reading')==='parallel'){r.setAttribute('data-reading','parallel')}}catch(e){}})();`;
 ---
 
 <!doctype html>
-<html lang={locale} class="dark" data-theme="dark">
+<html lang={locale} data-theme="light">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -80,9 +80,12 @@ const themeBoot = `(function(){try{var p=JSON.parse(localStorage.getItem(${JSON.
       )
     }
     <link rel="sitemap" href="/sitemap-index.xml" />
-    <meta name="color-scheme" content="dark light" />
-    <meta name="theme-color" content="#121314" media="(prefers-color-scheme: dark)" />
-    <meta name="theme-color" content="#F4F1EA" media="(prefers-color-scheme: light)" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#FDFCF7" />
+    {/* The mark and icons of প্রত্নকোষ (pratna.directory), the sister site. */}
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
 
     <meta property="og:site_name" content={siteName} />
     <meta property="og:title" content={title ?? siteName} />
@@ -103,7 +106,7 @@ const themeBoot = `(function(){try{var p=JSON.parse(localStorage.getItem(${JSON.
   <body
     data-locale={locale}
     class:list={[
-      'min-h-screen bg-paper text-ink dark:bg-archival-base dark:text-archival-bone antialiased selection:bg-terracotta selection:text-paper',
+      'min-h-screen bg-paper text-ink dark:bg-archival-base dark:text-archival-bone antialiased selection:bg-accent selection:text-ground',
       locale === 'bn' ? 'font-bn-text' : 'font-academic',
     ]}
   >
@@ -112,7 +115,7 @@ const themeBoot = `(function(){try{var p=JSON.parse(localStorage.getItem(${JSON.
         <div class="h-dvh flex flex-col overflow-hidden">
           <a
             href="#main"
-            class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:px-3 focus:py-2 focus:bg-terracotta focus:text-paper"
+            class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:px-3 focus:py-2 focus:bg-accent focus:text-ground"
           >
             {UI.skipToContent[locale]}
           </a>
@@ -125,7 +128,7 @@ const themeBoot = `(function(){try{var p=JSON.parse(localStorage.getItem(${JSON.
         <div class="min-h-screen flex flex-col">
           <a
             href="#main"
-            class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:px-3 focus:py-2 focus:bg-terracotta focus:text-paper"
+            class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:px-3 focus:py-2 focus:bg-accent focus:text-ground"
           >
             {UI.skipToContent[locale]}
           </a>

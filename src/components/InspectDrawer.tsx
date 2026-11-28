@@ -75,7 +75,7 @@ export const InspectDrawer: React.FC = () => {
           <div className="flex items-center justify-between border-b border-archival dark:border-archival-border pb-3.5">
             <div className="flex items-center gap-2">
               <span
-                className={`inline-block px-2 py-0.5 text-[11px] sm:text-xs tracking-wider uppercase border border-archival dark:border-archival-border bg-paper-tint dark:bg-archival-base text-ink/70 dark:text-archival-pencil ${
+                className={`inline-block px-2 py-0.5 text-[13px] border border-archival dark:border-archival-border bg-paper-tint dark:bg-archival-base text-ink/70 dark:text-archival-pencil ${
                   isBn ? 'font-bn-text' : 'font-mono'
                 }`}
               >
@@ -116,8 +116,8 @@ export const InspectDrawer: React.FC = () => {
             {excerptLanguage && (
               <div className="mb-2">
                 <span
-                  className={`text-[11px] text-terracotta tracking-wider font-medium ${
-                    isBn ? 'font-bn-text' : 'font-mono uppercase'
+                  className={`text-[13px] text-terracotta ${
+                    isBn ? 'font-bn-text' : 'font-academic'
                   }`}
                 >
                   [{excerptLanguage}]
@@ -138,7 +138,7 @@ export const InspectDrawer: React.FC = () => {
             <div className="mt-5 p-3 bg-paper-tint dark:bg-archival-base border-l-2 border-terracotta">
               <div className="flex items-center gap-1.5 text-terracotta font-medium text-xs mb-1.5">
                 <HelpCircle className="w-3.5 h-3.5" />
-                <span className={isBn ? 'font-bn-text' : 'font-mono uppercase text-[11px]'}>
+                <span className={isBn ? 'font-bn-text' : 'font-academic text-[13px]'}>
                   {disputed.metric}
                 </span>
               </div>
@@ -171,13 +171,13 @@ export const InspectDrawer: React.FC = () => {
           {/* 4. Archival Provenance (Single Footer Line): Quiet border, holding reference printed ONCE */}
           <div className="mt-7 pt-3.5 border-t border-archival dark:border-archival-border">
             <span
-              className={`block text-[11px] font-mono uppercase tracking-wider text-ink/65 dark:text-archival-pencil mb-1 ${
+              className={`block text-[13px] font-academic text-ink/65 dark:text-archival-pencil mb-1 ${
                 isBn ? 'font-bn-text' : ''
               }`}
             >
               {isBn
                 ? 'সূত্র ও মহাফেজখানা খতিয়ান / PRIMARY SOURCE & PROVENANCE'
-                : 'PRIMARY SOURCE & PROVENANCE'}
+                : 'Primary source and provenance'}
             </span>
             <div
               className={`text-xs text-ink/85 dark:text-archival-bone/90 break-words leading-relaxed ${

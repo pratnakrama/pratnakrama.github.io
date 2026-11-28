@@ -16,7 +16,7 @@ const locale = Astro.params.locale as Locale;
 const { source } = Astro.props as { source: Source };
 const isBn = locale === 'bn';
 const list = eventsCitingSource(source.id);
-const h2 = ['text-[11px] tracking-wider text-ink/65 dark:text-archival-pencil mb-3', isBn ? 'font-bn-text' : 'font-mono uppercase'];
+const h2 = ['text-xl text-ink dark:text-archival-bone mt-10 mb-4 pb-2 border-b border-archival dark:border-archival-border', 'font-headline'];
 ---
 
 <Base locale={locale} title={source.title[locale]} path={paths.source(source.id)}>
