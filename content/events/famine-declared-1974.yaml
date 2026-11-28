@@ -1,0 +1,22 @@
+id: famine-declared-1974
+date:
+  start:
+    year: 1974
+    month: 9
+  display:
+    en: September 1974
+    bn: সেপ্টেম্বর ১৯৭৪
+domain: polity_law
+tags:
+  - famine
+  - relief
+  - langarkhana
+headline:
+  en: Government declares famine and opens langarkhanas
+  bn: সরকারের দুর্ভিক্ষ ঘোষণা ও লঙ্গরখানা চালু
+record:
+  en: In late September 1974 the Government of Bangladesh officially declared famine conditions and opened langarkhanas (gruel kitchens) across the country. According to Amartya Sen, nearly 6,000 langarkhanas provided cooked food to about 4.35 million people, more than 6 per cent of the population.
+  bn: ১৯৭৪ সালের সেপ্টেম্বরের শেষভাগে বাংলাদেশ সরকার আনুষ্ঠানিকভাবে দুর্ভিক্ষাবস্থা ঘোষণা করে এবং সারা দেশে লঙ্গরখানা খোলে। অমর্ত্য সেনের হিসাবে প্রায় ৬,০০০ লঙ্গরখানা প্রায় ৪৩.৫ লক্ষ মানুষকে রান্না করা খাবার দেয়, যা মোট জনসংখ্যার ৬ শতাংশের বেশি।
+sources:
+  - sen-poverty-and-famines-1981
+  - alamgir-famine-in-south-asia-1980

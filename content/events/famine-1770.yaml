@@ -1,10 +1,12 @@
 id: famine-1770
 date:
   start:
+    year: 1769
+  end:
     year: 1770
   display:
-    en: 1770 CE
-    bn: ১৭৭০ খ্রিস্টাব্দ
+    en: 1769–1770 CE
+    bn: ১৭৬৯–১৭৭০ খ্রিস্টাব্দ
 domain: ecology_health
 tags:
   - famine

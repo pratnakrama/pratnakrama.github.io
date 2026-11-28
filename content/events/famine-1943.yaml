@@ -2,9 +2,11 @@ id: famine-1943
 date:
   start:
     year: 1943
+  end:
+    year: 1944
   display:
-    en: "1943"
-    bn: ১৯৪৩
+    en: 1943–1944
+    bn: ১৯৪৩–১৯৪৪
 domain: ecology_health
 tags:
   - famine

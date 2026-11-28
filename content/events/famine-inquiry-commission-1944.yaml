@@ -1,0 +1,23 @@
+id: famine-inquiry-commission-1944
+date:
+  start:
+    year: 1944
+    month: 7
+    day: 18
+  display:
+    en: 18 July 1944
+    bn: ১৮ জুলাই ১৯৪৪
+domain: polity_law
+tags:
+  - famine
+  - panchasher-monnontor
+  - inquiry
+  - colonial
+headline:
+  en: Famine Inquiry Commission first meets in New Delhi
+  bn: নয়াদিল্লিতে দুর্ভিক্ষ তদন্ত কমিশনের প্রথম সভা
+record:
+  en: The commission appointed by the Government of India under an ordinance of 1944 to inquire into the causes of the 1943 famine in Bengal met for the first time in New Delhi, with John Woodhead as chairman. Its Report on Bengal was published in May 1945.
+  bn: ১৯৪৩ সালের বাংলার দুর্ভিক্ষের কারণ অনুসন্ধানে ১৯৪৪ সালের একটি অধ্যাদেশের অধীনে ভারত সরকার নিযুক্ত কমিশন জন উডহেডের সভাপতিত্বে নয়াদিল্লিতে প্রথম সভায় মিলিত হয়। ১৯৪৫ সালের মে মাসে এর বাংলা বিষয়ক প্রতিবেদন প্রকাশিত হয়।
+sources:
+  - famine-inquiry-commission-report-1945
