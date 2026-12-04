@@ -44,8 +44,9 @@ jobs:
         env:
           SITE_URL: ${{ steps.pages.outputs.origin }}
           BASE_PATH: ${{ steps.pages.outputs.base_path }}/
-          # Switch to "verified" once data/manifests/latest.json exists.
-          PUBLIC_DATA_MODE: fixture
+          # Real rates from data/manifests/latest.json (written by ingestion/).
+          # The build fails if that file is missing or contains fixture records.
+          PUBLIC_DATA_MODE: verified
 
       - uses: actions/upload-pages-artifact@v3
         with:

@@ -1,0 +1,68 @@
+Dealing Room, Treasury & FI SL Number 221/2026
+Tel Direct : +88 02 8801255-60 Date 3-Dec-26
+Tel PABX : +88 0967-7552412 Time 11:11:09 AM
+Email: dealing.room@bracbank.com
+Bank's Sell Bank's Buy
+Currency Currency Currency
+Cash Notes* TT & OD B.C. T.T. Clean T.T. Doc OD Sight Cash Notes
+USD 125.9200 125.9200 125.9200 USD 124.9200 124.9200 124.9200 124.9200 USD
+GBP 164.2019 164.2019 164.2019 GBP 160.3522 160.3522 160.3522 162.8802 GBP
+EUR 137.6716 137.6716 137.6716 EUR 133.8064 133.8064 133.8064 136.5645 EUR
+JPY N/A 0.7922 0.7922 JPY 0.7672 0.7672 0.7672 N/A JPY
+CHF N/A 148.8374 148.8374 CHF 145.0288 145.0288 145.0288 N/A CHF
+SGD N/A 98.4018 98.4018 SGD 95.1445 95.1445 95.1445 N/A SGD
+CAD N/A 89.3381 89.3381 CAD 86.3701 86.3701 86.3701 N/A CAD
+AUD N/A 84.3461 84.3461 AUD 81.5485 81.5485 81.5485 N/A AUD
+AED N/A 34.6475 34.6475 AED 33.6656 33.6656 33.6656 N/A AED
+CNY N/A 19.1309 19.1309 CNY 18.5277 18.5277 18.5277 N/A CNY
+SAR N/A 33.9640 33.9640 SAR 32.8229 32.8229 32.8229 N/A SAR
+KRW N/A N/A N/A KRW 0.0934 N/A N/A N/A KRW
+Currency/USD Bank's Buy Bank's Sell
+Reference Rate Over Night 1 month 3 months 6 months 12 months GBP 1.2763 1.3165
+USD SOFR (02-Dec-2026) 4.02000 4.15359 4.26520 4.43699 4.66742 EUR 1.0617 1.1019
+ESTR/EURIBOR (01-Dec-2026) 2.44400 2.49100 2.78300 3.05000 3.32400 AUD 0.6466 0.6768
+GBP SONIA (01-Dec-2026) 3.98540 4.10580 4.22720 4.42130 4.69400 Currency/USD Bank's Buy Bank's Sell
+JPY 162.4200 159.3800
+CHF 0.8669 0.8366
+FC/NFCD Interest Rates 3 months 6 months 12 months CNY 6.8130 6.5120
+USD 5.1500 5.4100 5.6000 SGD 1.3104 1.2802
+EUR 3.1100 3.5000 3.8300 SAR 3.7700 3.7375
+GBP 4.5600 4.6400 4.7700 AED 3.6799 3.6677
+CAD 1.4470 1.4066
+RFCD Balance (in Rate** Rates for other currencies
+50,000 & Above 1.00% USD/HKD 7.7090
+25,000-<50,000 0.50% USD/SEK 10.1864
+<25,000 0.25% USD/MYR 4.0603
+**RFCD interest rates are applicable for December '2026 USD/INR 91.3979
+USD/THB 33.4458
+Indicative Forward Rate of USD/BDT USD/NOK 9.6817
+7 days 14 days 30 days 60 days 90 days
+Forward Selling Rate 126.0171 126.1142 126.3361 126.7288 127.1333
+Forward Buying Rate 125.0163 125.1127 125.3328 125.7224 126.1236
+Exchange Rate for Student Files
+USD/BDT GBP/BDT EUR/BDT JPY/BDT CHF/BDT SGD/BDT CAD/BDT AUD/BDT AED/BDT CNY/BDT SAR/BDT KRW/BDT
+126.1700 163.774 136.6656 0.7852 148.3325 97.5293 88.5462 83.5985 34.3943 18.9613 33.6629 0.0939
+Card Settlement Rate***
+USD/BDT GBP/BDT EUR/BDT JPY/BDT CHF/BDT SGD/BDT CAD/BDT AUD/BDT AED/BDT CNY/BDT SAR/BDT KRW/BDT
+125.9200 164.2019 137.6716 0.7922 148.8374 98.4018 89.3381 84.3461 34.6475 19.1309 33.9640 0.0948
+Note:
+1. For forward calculations, BRAC Bank PLC'sB.C. sell rate and T.T. Clean rate has been considered as spot rate for Forward Sellrate and Forward Buy rate
+respectively.
+2. All the above rates are indicative only and subject to change without prior notice. Transaction rates may vary from the above rates based on market condition.
+Exchange rates of any amount will be based on freely negotiated market rates as per FE Circular 38, dated 31-December-2024.
+3. Rates in the published exchange rate sheet are applicable for import transactions up to USD 50,000 or equivalent. Rates for FX transactions larger than USD
+50,000 or equivalent will be based on freely negotiated market rates.
+4. This exchange rate sheet is applicable only for all authorized dealers of BRAC Bank Ltd.
+5. These Exchange Rates are quoted for Customers of BRAC Bank ( Bangladesh Taka for 1 unit of FC).
+6. All Fx. transactions should adhere to GFET and relevant Circulars issued by BB.
+7. 1 ACU Dollar is equivalent to 1 US Dollar.
+8. Any Fx. transaction after 3.00 pm would require authorization from Treasury
+9. If forward rates are required please communicatewith Treasury Dealing Room.
+10.The interest on Non-Resident Foreign Currency Deposits is exempted from the tax payable under Income tax Act.
+11.Hard cash notesare available in only 3 currencies-USD,GBP & EUR.
+12.Cash Notes with Denomination of 1, 2, 5 and 10 will be bought at 3 taka less than the above mentioned rates. Cash notes with denomination of 1, 2 and 5 will
+be sold at 2 taka less than the above mentioned rates.
+13. Forcredit card transactions, rates for currencies other than USD are indicative only.
+14. Deposits made prior to the issuance of this rate will continue to bear the interest at the rates prevailing on the dates of suchDeposits till their maturities & in
+case of premature encashment, the accrued interest amount will be forfeited.
+** ** ** ** ** This is a computer generated sheet, hence no signature is required ** ** ** ** **

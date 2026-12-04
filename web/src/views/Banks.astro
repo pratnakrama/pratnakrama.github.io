@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
 import SourceAge from '../components/SourceAge.astro';
+import BankLogo from '../components/BankLogo.astro';
 import { translator, href, type MessageKey } from '../i18n';
 import { snapshot } from '../data/snapshot';
 import type { Lang } from '../domain/types';
@@ -24,14 +25,17 @@ const t = translator(lang);
       {
         snapshot.banks.map((b) => {
           const doc = snapshot.sources.find((d) => d.bankId === b.id);
-          const rates = snapshot.rates.filter((r) => r.bankId === b.id && r.validationState === 'accepted');
+          const rates = snapshot.rates.filter((r) => r.bankId === b.id && r.baseCurrency === 'USD' && r.validationState === 'accepted');
           const profiles = snapshot.profiles.filter((p) => p.bankId === b.id);
           return (
             <article class="card bank">
               <header class="bank-head">
-                <h2>
+                <div class="bank-id">
+                  <BankLogo bank={b} size="md" />
+                  <h2>
                   <a href={href(lang, `banks/${b.slug}/`)}>{b.name[lang]}</a>
-                </h2>
+                  </h2>
+                </div>
                 {doc && (
                   <span class={`badge ${doc.collectionStatus === 'fetch_failed' || doc.collectionStatus === 'parse_failed' ? 'badge-red' : 'badge-plain'}`}>
                     {t(`collection.${doc.collectionStatus}` as MessageKey)}
@@ -77,6 +81,11 @@ const t = translator(lang);
 </Base>
 
 <style>
+  .bank-id {
+    display: grid;
+    gap: 12px;
+    min-width: 0;
+  }
   .bank-list {
     display: grid;
     gap: 16px;

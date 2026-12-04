@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
 import SourceAge from '../components/SourceAge.astro';
+import BankLogo from '../components/BankLogo.astro';
 import { translator, href, formatDate, formatDateTime, type MessageKey } from '../i18n';
 import { snapshot, isDemo } from '../data/snapshot';
 import { formatPercent, formatRate } from '../domain/numbers';
@@ -14,7 +15,7 @@ interface Props {
 const { lang, bank } = Astro.props;
 const t = translator(lang);
 const doc = snapshot.sources.find((d) => d.bankId === bank.id);
-const rates = snapshot.rates.filter((r) => r.bankId === bank.id && r.validationState === 'accepted');
+const rates = snapshot.rates.filter((r) => r.bankId === bank.id && r.baseCurrency === 'USD' && r.validationState === 'accepted');
 const profiles = snapshot.profiles.filter((p) => p.bankId === bank.id);
 const ruleFor = (id: string | null) => snapshot.feeRules.find((r) => r.id === id);
 ---
@@ -25,6 +26,7 @@ const ruleFor = (id: string | null) => snapshot.feeRules.find((r) => r.id === id
       <a href={href(lang, 'banks/')}>{t('nav.banks')}</a> / <span aria-current="page">{bank.name[lang]}</span>
     </nav>
     <header class="page-head">
+      <div class="head-logo"><BankLogo bank={bank} size="lg" /></div>
       <h1>{bank.name[lang]}</h1>
       <p>
         <a href={bank.ratesPage} rel="noopener" target="_blank">
@@ -126,10 +128,33 @@ const ruleFor = (id: string | null) => snapshot.feeRules.find((r) => r.id === id
                       </div>
                     )}
                     <div>
+                      <dt>{t('banks.reviewed')}</dt>
+                      <dd>{formatDate(rule.reviewedAt, lang)}</dd>
+                    </div>
+                    <div>
                       <dt>{t('banks.reviewDue')}</dt>
                       <dd>{formatDate(rule.nextReviewDueAt, lang)}</dd>
                     </div>
                   </dl>
+                )}
+                {rule && !rule.isFixture && rule.evidence.length > 0 && (
+                  <div class="small">
+                    <h4 class="ev-h">{t('banks.feeEvidence')}</h4>
+                    <ul class="ev">
+                      {rule.evidence.map((e) => (
+                        <li>
+                          {e.url ? (
+                            <a href={e.url} rel="noopener" target="_blank">
+                              {e.title} <span class="sr-only">{t('common.openExternal')}</span>
+                            </a>
+                          ) : (
+                            e.title
+                          )}
+                          <div class="muted">{e.note}</div>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
                 )}
               </article>
             );
@@ -152,6 +177,9 @@ const ruleFor = (id: string | null) => snapshot.feeRules.find((r) => r.id === id
   }
   .crumbs + .page-head {
     padding-top: 8px;
+  }
+  .head-logo {
+    margin-bottom: 18px;
   }
   .sec-h {
     margin-bottom: 12px;
@@ -184,6 +212,18 @@ const ruleFor = (id: string | null) => snapshot.feeRules.find((r) => r.id === id
     display: inline-flex;
     gap: 8px;
     flex-wrap: wrap;
+  }
+  .ev-h {
+    margin: 6px 0 6px;
+    font-size: inherit;
+    color: var(--ink-2);
+    font-weight: 600;
+  }
+  .ev {
+    margin: 0;
+    padding-left: 1.1em;
+    display: grid;
+    gap: 8px;
   }
   .products {
     display: grid;

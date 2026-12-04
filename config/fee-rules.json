@@ -1,0 +1,160 @@
+[
+  {
+    "id": "city-debit-usd",
+    "version": "r1",
+    "profileIds": [
+      "city-mastercard-debit"
+    ],
+    "effectiveFrom": "2026-09-01",
+    "effectiveTo": null,
+    "reviewedAt": "2026-12-04",
+    "nextReviewDueAt": "2027-01-04",
+    "components": [
+      {
+        "id": "city-usd-markup",
+        "label": {
+          "bn": "ডলারে লেনদেনে মার্কআপ (ব্যাংকের তালিকায় ফ্রি)",
+          "en": "Markup on USD transactions (listed as free)"
+        },
+        "kind": "percentage",
+        "fraction": "0",
+        "basis": "converted_principal",
+        "includedInRate": false,
+        "taxTreatment": "not_applicable",
+        "vatFraction": null
+      }
+    ],
+    "transactionTax": {
+      "status": "unresolved",
+      "fraction": "0.15",
+      "basis": "converted_principal",
+      "label": {
+        "bn": "১৫% ভ্যাট — কিছু ধরনের দোকানে (MCC 7311, 5968, 4899, 7841)",
+        "en": "15% VAT on some merchant categories (MCC 7311, 5968, 4899, 7841)"
+      }
+    },
+    "evidence": [
+      {
+        "title": "City Bank Mastercard Debit Card FAQ",
+        "url": "https://www.citybankplc.com/edm/city_mastercard_debit_card_faq/",
+        "effectiveDate": null,
+        "note": "USD POS and e-commerce: no markup (\"Free\"). Non-USD: 3% + VAT. 15% VAT on the transaction amount for MCC 7311, 5968, 4899, 7841 (\"list may change\"); example: USD 10 Netflix billed as USD 11.50."
+      },
+      {
+        "title": "City Bank debit card fees and charges, effective 1 Sep 2026",
+        "url": "https://www.citybankplc.com/upload/All-Debit-Card-Fees_Charges.pdf",
+        "effectiveDate": "2026-09-01",
+        "note": "All-Debit-Card-Fees_Charges.pdf: 3% currency conversion markup on any foreign currency except USD; 15% VAT on charges; pre-authorisations hold an extra 20% temporarily; refunds may differ because of rate movement."
+      }
+    ],
+    "isFixture": false
+  },
+  {
+    "id": "ebl-debit-usd",
+    "version": "r1",
+    "profileIds": [
+      "ebl-visa-debit"
+    ],
+    "effectiveFrom": "2026-11-01",
+    "effectiveTo": null,
+    "reviewedAt": "2026-12-04",
+    "nextReviewDueAt": "2027-01-04",
+    "components": [
+      {
+        "id": "ebl-usd-factor",
+        "label": {
+          "bn": "মুদ্রা বদলের চার্জ (৩%, শুধু ডলার ছাড়া অন্য মুদ্রায়)",
+          "en": "Foreign currency conversion factor (3% on non-USD only)"
+        },
+        "kind": "percentage",
+        "fraction": "0",
+        "basis": "converted_principal",
+        "includedInRate": false,
+        "taxTreatment": "not_applicable",
+        "vatFraction": null
+      }
+    ],
+    "transactionTax": null,
+    "evidence": [
+      {
+        "title": "EBL card charges, effective 1 Nov 2026",
+        "url": "https://www.ebl.com.bd/assets/home/schedule/SoC-Cards_Effective_from-01_Nov-2026.pdf",
+        "effectiveDate": "2026-11-01",
+        "note": "SoC-Cards_Effective_from-01_Nov-2026.pdf (scanned, read by hand). Note 18: transactions in currencies other than the billing currency (USD) are converted to USD by the card scheme and a 3% conversion factor applies. Note 1: 15% VAT on all fees. No foreign-currency fee row in the table."
+      }
+    ],
+    "isFixture": false
+  },
+  {
+    "id": "brac-debit-usd",
+    "version": "r1",
+    "profileIds": [
+      "brac-visa-debit"
+    ],
+    "effectiveFrom": "2026-10-13",
+    "effectiveTo": null,
+    "reviewedAt": "2026-12-04",
+    "nextReviewDueAt": "2027-01-04",
+    "components": [
+      {
+        "id": "brac-usd-factor",
+        "label": {
+          "bn": "মুদ্রা বদলের চার্জ (৩%, শুধু ডলার ছাড়া অন্য মুদ্রায়)",
+          "en": "Foreign currency factor (3% on non-USD only)"
+        },
+        "kind": "percentage",
+        "fraction": "0",
+        "basis": "converted_principal",
+        "includedInRate": false,
+        "taxTreatment": "not_applicable",
+        "vatFraction": null
+      }
+    ],
+    "transactionTax": null,
+    "evidence": [
+      {
+        "title": "BRAC Bank schedule of charges — retail deposits, 13 Oct 2026",
+        "url": "https://brackweb.s3.ap-southeast-1.amazonaws.com/uploads/all/SoC_Retail_Deposits_13-10-20266ace161e868c6.pdf",
+        "effectiveDate": "2026-10-13",
+        "note": "\"All overseas transactions will be converted using VISA/Mastercard exchange rates. A foreign currency factor of 3% will be applied … when the transaction currency is non US$.\" 15% VAT on fees and charges."
+      }
+    ],
+    "isFixture": false
+  },
+  {
+    "id": "ucb-debit-usd",
+    "version": "r1",
+    "profileIds": [
+      "ucb-visa-debit"
+    ],
+    "effectiveFrom": "2026-05-11",
+    "effectiveTo": null,
+    "reviewedAt": "2026-12-04",
+    "nextReviewDueAt": "2027-01-04",
+    "components": [
+      {
+        "id": "ucb-intl-markup",
+        "label": {
+          "bn": "বিদেশি লেনদেনের মার্কআপ",
+          "en": "Markup on international transactions"
+        },
+        "kind": "percentage",
+        "fraction": "0.03",
+        "basis": "converted_principal",
+        "includedInRate": false,
+        "taxTreatment": "exclusive",
+        "vatFraction": "0.15"
+      }
+    ],
+    "transactionTax": null,
+    "evidence": [
+      {
+        "title": "UCB schedule of charges, effective 11 May 2026",
+        "url": "https://www.ucb.com.bd/reports/schedule-of-charges/ucb-plc-conventional-soc-may2026.pdf",
+        "effectiveDate": "2026-05-11",
+        "note": "ATM / Debit Card section: \"Mark-up Fee for International Transaction 3%\" (not limited to non-USD, unlike EBL, City, BRAC, MTB and Prime). General note: \"VAT is applicable @ 15% on all Fees, Charges & Commissions\"; items that already include VAT say so, and this one doesn't."
+      }
+    ],
+    "isFixture": false
+  }
+]

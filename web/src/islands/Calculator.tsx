@@ -166,6 +166,8 @@ export default function Calculator({ lang, snapshot }: Props) {
     });
   }
 
+  // "International markup" → "VAT on international markup"; acronyms such as "EBL markup" stay as they are.
+  const lowerFirst = (name: string) => (lang === 'en' && /^[A-Z][a-z]/.test(name) ? name[0].toLowerCase() + name.slice(1) : name);
   function lineLabel(l: CalcResult['lines'][number]): string {
     switch (l.kind) {
       case 'principal':
@@ -173,7 +175,7 @@ export default function Calculator({ lang, snapshot }: Props) {
       case 'fee':
         return l.label ? l.label[lang] : t('result.line.customFee');
       case 'fee_vat':
-        return `${t('result.line.feeVat')}${l.label ? ` (${l.label[lang]})` : ''}`;
+        return l.label ? t('result.line.feeVatOn', { label: lowerFirst(l.label[lang]) }) : t('result.line.feeVat');
       case 'tx_tax':
         return l.label ? l.label[lang] : t('result.line.txTax');
     }

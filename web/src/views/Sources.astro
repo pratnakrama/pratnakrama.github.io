@@ -1,7 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import SourceAge from '../components/SourceAge.astro';
-import { translator, href, formatDateTime, type MessageKey } from '../i18n';
+import { translator, href, formatDate, formatDateTime, type MessageKey } from '../i18n';
 import { snapshot } from '../data/snapshot';
 import type { Lang } from '../domain/types';
 
@@ -11,6 +11,7 @@ interface Props {
 const { lang } = Astro.props;
 const t = translator(lang);
 const bank = (id: string) => snapshot.banks.find((b) => b.id === id)!;
+const profileName = (id: string) => snapshot.profiles.find((p) => p.id === id)?.name[lang] ?? id;
 ---
 
 <Base lang={lang} route="sources/" title={t('sources.title')}>
@@ -20,6 +21,7 @@ const bank = (id: string) => snapshot.banks.find((b) => b.id === id)!;
       <p>{t('sources.intro')}</p>
     </header>
 
+    <h2 class="sec-h">{t('sources.ratesHead')}</h2>
     <div class="table-wrap">
       <table class="ledger">
         <thead>
@@ -60,10 +62,70 @@ const bank = (id: string) => snapshot.banks.find((b) => b.id === id)!;
         </tbody>
       </table>
     </div>
+
+    <h2 class="sec-h fees-h">{t('sources.feesHead')}</h2>
+    <p class="muted">{t('sources.feesIntro')}</p>
+    <div class="table-wrap">
+      <table class="ledger">
+        <thead>
+          <tr>
+            <th scope="col">{t('sources.card')}</th>
+            <th scope="col">{t('sources.document')}</th>
+            <th scope="col">{t('banks.reviewed')}</th>
+            <th scope="col">{t('sources.evidence')}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {
+            snapshot.feeRules.flatMap((rule) =>
+              rule.evidence.map((e, i) => (
+                <tr>
+                  <th scope="row">
+                    {i === 0 ? rule.profileIds.map((id) => <div>{profileName(id)}</div>) : null}
+                    {i === 0 && <div class="small muted num">{rule.id} · {rule.version}</div>}
+                  </th>
+                  <td class="small">
+                    {e.url ? (
+                      <a href={e.url} rel="noopener" target="_blank">
+                        {e.title} <span class="sr-only">{t('common.openExternal')}</span>
+                      </a>
+                    ) : (
+                      e.title
+                    )}
+                    {e.effectiveDate && (
+                      <div class="muted">
+                        {t('sources.docDate')} {formatDate(e.effectiveDate, lang)}
+                      </div>
+                    )}
+                  </td>
+                  <td class="small">
+                    {i === 0 && (
+                      <>
+                        {formatDate(rule.reviewedAt, lang)}
+                        <div class="muted">
+                          {t('banks.reviewDue')}: {formatDate(rule.nextReviewDueAt, lang)}
+                        </div>
+                      </>
+                    )}
+                  </td>
+                  <td class="small">{rule.isFixture ? <span class="badge badge-amber">{t('sources.fixtureNote')}</span> : e.note}</td>
+                </tr>
+              )),
+            )
+          }
+        </tbody>
+      </table>
+    </div>
   </div>
 </Base>
 
 <style>
+  .sec-h {
+    margin-bottom: 12px;
+  }
+  .fees-h {
+    margin-top: 40px;
+  }
   .ext {
     color: var(--ink-2);
   }

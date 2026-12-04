@@ -38,9 +38,9 @@ Revised 4 Dec 2026 at the owner's request (replaces the earlier light "bank slip
 | i18n | Message catalogs (`bn.json`, `en.json`), ICU-style | Bangla at `/`, English at `/en/` |
 | Charts | Lightweight (uPlot or hand SVG), lazy-loaded | Only on history views |
 | Tests | Vitest (domain), Playwright (E2E), pytest (ingestion) | |
-| Ingestion | Python 3.12 via `uv`; `httpx`, `selectolax`, `pdfplumber` | |
+| Ingestion | Python 3.11+; standard library `urllib`/`html.parser`, `pdfplumber` | Built 4 Dec 2026 (`ingestion/`) |
 | CI / schedule | GitHub Actions | |
-| Hosting | Cloudflare Pages or GitHub Pages | Owner decision |
+| Hosting | GitHub Pages (`kalrekha.github.io`) | Owner decision |
 
 ---
 

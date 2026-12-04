@@ -26,12 +26,18 @@ export type Route =
   | 'status/'
   | 'about/'
   | 'privacy/'
-  | 'tools/actual-charge/';
+  | 'tools/actual-charge/'
+  | 'words/';
 
 const BASE = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL : `${import.meta.env.BASE_URL}/`;
 
 export function href(lang: Lang, route: Route): string {
   return `${BASE}${lang === 'en' ? 'en/' : ''}${route}`;
+}
+
+/** URL of a file under public/, respecting the deploy base path. */
+export function asset(path: string): string {
+  return `${BASE}${path.replace(/^\//, '')}`;
 }
 
 export const contactEmail = 'synagogueofsodom@gmail.com';

@@ -37,13 +37,16 @@ export function rankRows(rows: CompareRow[]): RankedRow[] {
     .filter((r) => r.eligibility === 'eligible')
     .sort((a, b) => new Big(a.result.total!).cmp(b.result.total!));
   const others = withElig.filter((r) => r.eligibility !== 'eligible');
-  const lowest = eligible[0]?.result.total ?? null;
+  // Differences are taken between the totals as displayed (2 dp, half-up), so the
+  // "X more" figure always matches the subtraction a reader does on screen.
+  const shown = (v: string) => new Big(v).round(2, Big.roundHalfUp);
+  const lowest = eligible[0] ? shown(eligible[0].result.total!) : null;
   const canWin = eligible.length >= 2;
 
   return [
     ...eligible.map((r, i) => ({
       ...r,
-      diff: lowest ? new Big(r.result.total!).minus(lowest).toString() : null,
+      diff: lowest ? shown(r.result.total!).minus(lowest).toString() : null,
       isLowest: canWin && i === 0,
     })),
     ...others.map((r) => ({ ...r, diff: null, isLowest: false })),

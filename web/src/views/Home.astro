@@ -3,6 +3,7 @@ import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
 import Calculator from '../islands/Calculator';
 import { translator, href } from '../i18n';
+import { localNumber } from '../domain/numbers';
 import { snapshot } from '../data/snapshot';
 import type { Lang } from '../domain/types';
 
@@ -43,7 +44,10 @@ const t = translator(lang);
             <a href={href(lang, 'tools/actual-charge/')}><span>{t('home.more.actual')}</span><Icon name="arrowRight" /></a>
           </li>
           <li>
-            <a href={href(lang, 'rates/')}><span>{t('home.more.rates')}</span><Icon name="arrowRight" /></a>
+            <a href={href(lang, 'rates/')}><span>{t('home.more.rates', { n: localNumber(snapshot.banks.length, lang) })}</span><Icon name="arrowRight" /></a>
+          </li>
+          <li>
+            <a href={href(lang, 'words/')}><span>{t('home.more.words')}</span><Icon name="arrowRight" /></a>
           </li>
           <li>
             <a href={href(lang, 'status/')}><span>{t('home.more.status')}</span><Icon name="arrowRight" /></a>

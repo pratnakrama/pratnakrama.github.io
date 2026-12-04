@@ -1,0 +1,74 @@
+[
+  {
+    "id": "ebl",
+    "slug": "ebl",
+    "name": {
+      "bn": "ইস্টার্ন ব্যাংক (EBL)",
+      "en": "Eastern Bank (EBL)"
+    },
+    "shortName": "EBL",
+    "website": "https://www.ebl.com.bd/",
+    "ratesPage": "https://www.ebl.com.bd/forexrate",
+    "logo": "logos/ebl.png"
+  },
+  {
+    "id": "city",
+    "slug": "city-bank",
+    "name": {
+      "bn": "সিটি ব্যাংক",
+      "en": "City Bank"
+    },
+    "shortName": "City",
+    "website": "https://www.citybankplc.com/",
+    "ratesPage": "https://www.citybankplc.com/exchange-rates",
+    "logo": "logos/city.png"
+  },
+  {
+    "id": "brac",
+    "slug": "brac-bank",
+    "name": {
+      "bn": "ব্র্যাক ব্যাংক",
+      "en": "BRAC Bank"
+    },
+    "shortName": "BRAC",
+    "website": "https://www.bracbank.com/",
+    "ratesPage": "https://www.bracbank.com/",
+    "logo": "logos/brac.svg"
+  },
+  {
+    "id": "mtb",
+    "slug": "mtb",
+    "name": {
+      "bn": "মিউচুয়াল ট্রাস্ট ব্যাংক (MTB)",
+      "en": "Mutual Trust Bank (MTB)"
+    },
+    "shortName": "MTB",
+    "website": "https://www.mutualtrustbank.com/",
+    "ratesPage": "https://www.mutualtrustbank.com/",
+    "logo": "logos/mtb.png"
+  },
+  {
+    "id": "prime",
+    "slug": "prime-bank",
+    "name": {
+      "bn": "প্রাইম ব্যাংক",
+      "en": "Prime Bank"
+    },
+    "shortName": "Prime",
+    "website": "https://www.primebank.com.bd/",
+    "ratesPage": "https://www.primebank.com.bd/exchange-rate",
+    "logo": "logos/prime.png"
+  },
+  {
+    "id": "ucb",
+    "slug": "ucb",
+    "name": {
+      "bn": "ইউনাইটেড কমার্শিয়াল ব্যাংক (UCB)",
+      "en": "United Commercial Bank (UCB)"
+    },
+    "shortName": "UCB",
+    "website": "https://www.ucb.com.bd/",
+    "ratesPage": "https://www.ucb.com.bd/rates/fx-interest-rates/",
+    "logo": "logos/ucb.png"
+  }
+]

@@ -1,0 +1,35 @@
+---
+import { asset } from '../i18n';
+import type { Bank } from '../domain/types';
+
+interface Props {
+  bank: Bank;
+  size?: 'sm' | 'md' | 'lg';
+}
+const { bank, size = 'md' } = Astro.props;
+---
+
+{
+  bank.logo && (
+    <img class={`bank-logo bank-logo-${size}`} src={asset(bank.logo)} alt="" loading="lazy" decoding="async" />
+  )
+}
+
+<style>
+  .bank-logo {
+    display: block;
+    width: auto;
+    max-width: 100%;
+    object-fit: contain;
+    object-position: left center;
+  }
+  .bank-logo-sm {
+    height: 18px;
+  }
+  .bank-logo-md {
+    height: 26px;
+  }
+  .bank-logo-lg {
+    height: 40px;
+  }
+</style>

@@ -160,6 +160,11 @@ describe('comparison', () => {
     expect(ranked[0].isLowest).toBe(true);
     expect(ranked[1].diff).toBe('20');
   });
+  it('difference matches the displayed (rounded) totals', () => {
+    // 155.88 × 125.70 = 19594.116 → 19,594.12; 155.88 × 125.90 = 19625.292 → 19,625.29
+    const ranked = rankRows([row('ebl', '19625.292'), row('city', '19594.116')]);
+    expect(ranked[1].diff).toBe('31.17');
+  });
   it('stale, custom and partial rows cannot win', () => {
     const ranked = rankRows([
       { ...row('stale', '50'), stale: true },

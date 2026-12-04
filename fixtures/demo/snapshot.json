@@ -8,26 +8,38 @@
     {
       "id": "ebl",
       "slug": "ebl",
-      "name": { "bn": "ইস্টার্ন ব্যাংক (EBL)", "en": "Eastern Bank (EBL)" },
+      "name": {
+        "bn": "ইস্টার্ন ব্যাংক (EBL)",
+        "en": "Eastern Bank (EBL)"
+      },
       "shortName": "EBL",
       "website": "https://www.ebl.com.bd/",
-      "ratesPage": "https://www.ebl.com.bd/forexrate"
+      "ratesPage": "https://www.ebl.com.bd/forexrate",
+      "logo": "logos/ebl.png"
     },
     {
       "id": "city",
       "slug": "city-bank",
-      "name": { "bn": "সিটি ব্যাংক", "en": "City Bank" },
+      "name": {
+        "bn": "সিটি ব্যাংক",
+        "en": "City Bank"
+      },
       "shortName": "City",
       "website": "https://www.citybankplc.com/",
-      "ratesPage": "https://www.citybankplc.com/exchange-rates"
+      "ratesPage": "https://www.citybankplc.com/exchange-rates",
+      "logo": "logos/city.png"
     },
     {
       "id": "brac",
       "slug": "brac-bank",
-      "name": { "bn": "ব্র্যাক ব্যাংক", "en": "BRAC Bank" },
+      "name": {
+        "bn": "ব্র্যাক ব্যাংক",
+        "en": "BRAC Bank"
+      },
       "shortName": "BRAC",
       "website": "https://www.bracbank.com/",
-      "ratesPage": "https://www.bracbank.com/"
+      "ratesPage": "https://www.bracbank.com/",
+      "logo": "logos/brac.svg"
     }
   ],
   "sources": [
@@ -72,28 +84,181 @@
     }
   ],
   "rates": [
-    { "id": "demo-ebl-usd-tt-buy", "bankId": "ebl", "sourceDocumentId": "demo-ebl-doc-1", "baseCurrency": "USD", "quoteCurrency": "BDT", "rateType": "tt_clean_buy", "bankDirection": "buys_foreign_currency", "originalLabel": "TT Clean Buying", "rawValue": "121.50", "rawBaseUnits": "1", "normalizedQuotePerBaseUnit": "121.50", "sourceEffectiveDate": "2026-12-03", "validationState": "accepted", "isFixture": true },
-    { "id": "demo-ebl-usd-bc-sell", "bankId": "ebl", "sourceDocumentId": "demo-ebl-doc-1", "baseCurrency": "USD", "quoteCurrency": "BDT", "rateType": "bc_sell", "bankDirection": "sells_foreign_currency", "originalLabel": "BC Selling", "rawValue": "122.75", "rawBaseUnits": "1", "normalizedQuotePerBaseUnit": "122.75", "sourceEffectiveDate": "2026-12-03", "validationState": "accepted", "isFixture": true },
-    { "id": "demo-ebl-usd-cash-sell", "bankId": "ebl", "sourceDocumentId": "demo-ebl-doc-1", "baseCurrency": "USD", "quoteCurrency": "BDT", "rateType": "cash_sell", "bankDirection": "sells_foreign_currency", "originalLabel": "Cash Selling", "rawValue": "123.50", "rawBaseUnits": "1", "normalizedQuotePerBaseUnit": "123.50", "sourceEffectiveDate": "2026-12-03", "validationState": "accepted", "isFixture": true },
-    { "id": "demo-ebl-usd-card", "bankId": "ebl", "sourceDocumentId": "demo-ebl-doc-1", "baseCurrency": "USD", "quoteCurrency": "BDT", "rateType": "card_payment", "bankDirection": "sells_foreign_currency", "originalLabel": "Card Payment", "rawValue": "125.80", "rawBaseUnits": "1", "normalizedQuotePerBaseUnit": "125.80", "sourceEffectiveDate": "2026-12-03", "validationState": "accepted", "isFixture": true },
-
-    { "id": "demo-city-usd-tt-buy", "bankId": "city", "sourceDocumentId": "demo-city-doc-1", "baseCurrency": "USD", "quoteCurrency": "BDT", "rateType": "tt_clean_buy", "bankDirection": "buys_foreign_currency", "originalLabel": "TT Clean Buying", "rawValue": "121.40", "rawBaseUnits": "1", "normalizedQuotePerBaseUnit": "121.40", "sourceEffectiveDate": "2026-12-03", "validationState": "accepted", "isFixture": true },
-    { "id": "demo-city-usd-bc-sell", "bankId": "city", "sourceDocumentId": "demo-city-doc-1", "baseCurrency": "USD", "quoteCurrency": "BDT", "rateType": "bc_sell", "bankDirection": "sells_foreign_currency", "originalLabel": "BC Selling", "rawValue": "122.80", "rawBaseUnits": "1", "normalizedQuotePerBaseUnit": "122.80", "sourceEffectiveDate": "2026-12-03", "validationState": "accepted", "isFixture": true },
-    { "id": "demo-city-usd-card", "bankId": "city", "sourceDocumentId": "demo-city-doc-1", "baseCurrency": "USD", "quoteCurrency": "BDT", "rateType": "card_payment", "bankDirection": "sells_foreign_currency", "originalLabel": "Card rate (hypothetical)", "rawValue": "126.00", "rawBaseUnits": "1", "normalizedQuotePerBaseUnit": "126.00", "sourceEffectiveDate": "2026-12-03", "validationState": "accepted", "isFixture": true },
-
-    { "id": "demo-brac-usd-tt-buy", "bankId": "brac", "sourceDocumentId": "demo-brac-doc-1", "baseCurrency": "USD", "quoteCurrency": "BDT", "rateType": "tt_clean_buy", "bankDirection": "buys_foreign_currency", "originalLabel": "TT Clean Buying", "rawValue": "121.30", "rawBaseUnits": "1", "normalizedQuotePerBaseUnit": "121.30", "sourceEffectiveDate": "2026-11-26", "validationState": "accepted", "isFixture": true },
-    { "id": "demo-brac-usd-bc-sell", "bankId": "brac", "sourceDocumentId": "demo-brac-doc-1", "baseCurrency": "USD", "quoteCurrency": "BDT", "rateType": "bc_sell", "bankDirection": "sells_foreign_currency", "originalLabel": "BC Selling", "rawValue": "122.70", "rawBaseUnits": "1", "normalizedQuotePerBaseUnit": "122.70", "sourceEffectiveDate": "2026-11-26", "validationState": "accepted", "isFixture": true },
-    { "id": "demo-brac-usd-cash-sell", "bankId": "brac", "sourceDocumentId": "demo-brac-doc-1", "baseCurrency": "USD", "quoteCurrency": "BDT", "rateType": "cash_sell", "bankDirection": "sells_foreign_currency", "originalLabel": "Cash Selling", "rawValue": "123.80", "rawBaseUnits": "1", "normalizedQuotePerBaseUnit": "123.80", "sourceEffectiveDate": "2026-11-26", "validationState": "accepted", "isFixture": true }
+    {
+      "id": "demo-ebl-usd-tt-buy",
+      "bankId": "ebl",
+      "sourceDocumentId": "demo-ebl-doc-1",
+      "baseCurrency": "USD",
+      "quoteCurrency": "BDT",
+      "rateType": "tt_clean_buy",
+      "bankDirection": "buys_foreign_currency",
+      "originalLabel": "TT Clean Buying",
+      "rawValue": "121.50",
+      "rawBaseUnits": "1",
+      "normalizedQuotePerBaseUnit": "121.50",
+      "sourceEffectiveDate": "2026-12-03",
+      "validationState": "accepted",
+      "isFixture": true
+    },
+    {
+      "id": "demo-ebl-usd-bc-sell",
+      "bankId": "ebl",
+      "sourceDocumentId": "demo-ebl-doc-1",
+      "baseCurrency": "USD",
+      "quoteCurrency": "BDT",
+      "rateType": "bc_sell",
+      "bankDirection": "sells_foreign_currency",
+      "originalLabel": "BC Selling",
+      "rawValue": "122.75",
+      "rawBaseUnits": "1",
+      "normalizedQuotePerBaseUnit": "122.75",
+      "sourceEffectiveDate": "2026-12-03",
+      "validationState": "accepted",
+      "isFixture": true
+    },
+    {
+      "id": "demo-ebl-usd-cash-sell",
+      "bankId": "ebl",
+      "sourceDocumentId": "demo-ebl-doc-1",
+      "baseCurrency": "USD",
+      "quoteCurrency": "BDT",
+      "rateType": "cash_sell",
+      "bankDirection": "sells_foreign_currency",
+      "originalLabel": "Cash Selling",
+      "rawValue": "123.50",
+      "rawBaseUnits": "1",
+      "normalizedQuotePerBaseUnit": "123.50",
+      "sourceEffectiveDate": "2026-12-03",
+      "validationState": "accepted",
+      "isFixture": true
+    },
+    {
+      "id": "demo-ebl-usd-card",
+      "bankId": "ebl",
+      "sourceDocumentId": "demo-ebl-doc-1",
+      "baseCurrency": "USD",
+      "quoteCurrency": "BDT",
+      "rateType": "card_payment",
+      "bankDirection": "sells_foreign_currency",
+      "originalLabel": "Card Payment",
+      "rawValue": "125.80",
+      "rawBaseUnits": "1",
+      "normalizedQuotePerBaseUnit": "125.80",
+      "sourceEffectiveDate": "2026-12-03",
+      "validationState": "accepted",
+      "isFixture": true
+    },
+    {
+      "id": "demo-city-usd-tt-buy",
+      "bankId": "city",
+      "sourceDocumentId": "demo-city-doc-1",
+      "baseCurrency": "USD",
+      "quoteCurrency": "BDT",
+      "rateType": "tt_clean_buy",
+      "bankDirection": "buys_foreign_currency",
+      "originalLabel": "TT Clean Buying",
+      "rawValue": "121.40",
+      "rawBaseUnits": "1",
+      "normalizedQuotePerBaseUnit": "121.40",
+      "sourceEffectiveDate": "2026-12-03",
+      "validationState": "accepted",
+      "isFixture": true
+    },
+    {
+      "id": "demo-city-usd-bc-sell",
+      "bankId": "city",
+      "sourceDocumentId": "demo-city-doc-1",
+      "baseCurrency": "USD",
+      "quoteCurrency": "BDT",
+      "rateType": "bc_sell",
+      "bankDirection": "sells_foreign_currency",
+      "originalLabel": "BC Selling",
+      "rawValue": "122.80",
+      "rawBaseUnits": "1",
+      "normalizedQuotePerBaseUnit": "122.80",
+      "sourceEffectiveDate": "2026-12-03",
+      "validationState": "accepted",
+      "isFixture": true
+    },
+    {
+      "id": "demo-city-usd-card",
+      "bankId": "city",
+      "sourceDocumentId": "demo-city-doc-1",
+      "baseCurrency": "USD",
+      "quoteCurrency": "BDT",
+      "rateType": "card_payment",
+      "bankDirection": "sells_foreign_currency",
+      "originalLabel": "Card rate (hypothetical)",
+      "rawValue": "126.00",
+      "rawBaseUnits": "1",
+      "normalizedQuotePerBaseUnit": "126.00",
+      "sourceEffectiveDate": "2026-12-03",
+      "validationState": "accepted",
+      "isFixture": true
+    },
+    {
+      "id": "demo-brac-usd-tt-buy",
+      "bankId": "brac",
+      "sourceDocumentId": "demo-brac-doc-1",
+      "baseCurrency": "USD",
+      "quoteCurrency": "BDT",
+      "rateType": "tt_clean_buy",
+      "bankDirection": "buys_foreign_currency",
+      "originalLabel": "TT Clean Buying",
+      "rawValue": "121.30",
+      "rawBaseUnits": "1",
+      "normalizedQuotePerBaseUnit": "121.30",
+      "sourceEffectiveDate": "2026-11-26",
+      "validationState": "accepted",
+      "isFixture": true
+    },
+    {
+      "id": "demo-brac-usd-bc-sell",
+      "bankId": "brac",
+      "sourceDocumentId": "demo-brac-doc-1",
+      "baseCurrency": "USD",
+      "quoteCurrency": "BDT",
+      "rateType": "bc_sell",
+      "bankDirection": "sells_foreign_currency",
+      "originalLabel": "BC Selling",
+      "rawValue": "122.70",
+      "rawBaseUnits": "1",
+      "normalizedQuotePerBaseUnit": "122.70",
+      "sourceEffectiveDate": "2026-11-26",
+      "validationState": "accepted",
+      "isFixture": true
+    },
+    {
+      "id": "demo-brac-usd-cash-sell",
+      "bankId": "brac",
+      "sourceDocumentId": "demo-brac-doc-1",
+      "baseCurrency": "USD",
+      "quoteCurrency": "BDT",
+      "rateType": "cash_sell",
+      "bankDirection": "sells_foreign_currency",
+      "originalLabel": "Cash Selling",
+      "rawValue": "123.80",
+      "rawBaseUnits": "1",
+      "normalizedQuotePerBaseUnit": "123.80",
+      "sourceEffectiveDate": "2026-11-26",
+      "validationState": "accepted",
+      "isFixture": true
+    }
   ],
   "profiles": [
     {
       "id": "city-mastercard-debit",
       "bankId": "city",
-      "name": { "bn": "সিটি ব্যাংক Mastercard ডেবিট", "en": "City Bank Mastercard debit" },
+      "name": {
+        "bn": "সিটি ব্যাংক Mastercard ডেবিট",
+        "en": "City Bank Mastercard debit"
+      },
       "network": "mastercard",
       "cardType": "debit",
       "fundingMode": "bdt_account",
-      "transactionCurrencies": ["USD"],
+      "transactionCurrencies": [
+        "USD"
+      ],
       "support": "supported",
       "rateType": "card_payment",
       "feeRuleId": "demo-city-mc-debit",
@@ -106,11 +271,16 @@
     {
       "id": "ebl-visa-debit",
       "bankId": "ebl",
-      "name": { "bn": "EBL Visa ডেবিট", "en": "EBL Visa debit" },
+      "name": {
+        "bn": "EBL Visa ডেবিট",
+        "en": "EBL Visa debit"
+      },
       "network": "visa",
       "cardType": "debit",
       "fundingMode": "bdt_account",
-      "transactionCurrencies": ["USD"],
+      "transactionCurrencies": [
+        "USD"
+      ],
       "support": "supported",
       "rateType": "card_payment",
       "feeRuleId": "demo-ebl-visa-debit",
@@ -123,11 +293,16 @@
     {
       "id": "brac-visa-debit",
       "bankId": "brac",
-      "name": { "bn": "ব্র্যাক ব্যাংক Visa ডেবিট", "en": "BRAC Bank Visa debit" },
+      "name": {
+        "bn": "ব্র্যাক ব্যাংক Visa ডেবিট",
+        "en": "BRAC Bank Visa debit"
+      },
       "network": "visa",
       "cardType": "debit",
       "fundingMode": "bdt_account",
-      "transactionCurrencies": ["USD"],
+      "transactionCurrencies": [
+        "USD"
+      ],
       "support": "unsupported",
       "rateType": null,
       "feeRuleId": null,
@@ -140,11 +315,16 @@
     {
       "id": "city-amex-credit",
       "bankId": "city",
-      "name": { "bn": "সিটি ব্যাংক American Express ক্রেডিট", "en": "City Bank American Express credit" },
+      "name": {
+        "bn": "সিটি ব্যাংক American Express ক্রেডিট",
+        "en": "City Bank American Express credit"
+      },
       "network": "amex",
       "cardType": "credit",
       "fundingMode": "bdt_account",
-      "transactionCurrencies": ["USD"],
+      "transactionCurrencies": [
+        "USD"
+      ],
       "support": "unsupported",
       "rateType": null,
       "feeRuleId": null,
@@ -159,7 +339,9 @@
     {
       "id": "demo-city-mc-debit",
       "version": "r1",
-      "profileIds": ["city-mastercard-debit"],
+      "profileIds": [
+        "city-mastercard-debit"
+      ],
       "effectiveFrom": "2026-12-01",
       "effectiveTo": null,
       "reviewedAt": "2026-12-03",
@@ -167,7 +349,10 @@
       "components": [
         {
           "id": "city-usd-markup",
-          "label": { "bn": "USD কেনাকাটায় আলাদা মার্কআপ (শূন্য ধরা হয়েছে)", "en": "Separate USD purchase markup (assumed zero)" },
+          "label": {
+            "bn": "USD কেনাকাটায় আলাদা মার্কআপ (শূন্য ধরা হয়েছে)",
+            "en": "Separate USD purchase markup (assumed zero)"
+          },
           "kind": "percentage",
           "fraction": "0",
           "basis": "converted_principal",
@@ -180,15 +365,27 @@
         "status": "unresolved",
         "fraction": "0.15",
         "basis": "converted_principal",
-        "label": { "bn": "লেনদেনের ওপর VAT", "en": "VAT on the transaction" }
+        "label": {
+          "bn": "লেনদেনের ওপর VAT",
+          "en": "VAT on the transaction"
+        }
       },
-      "evidence": ["Section 24 of the project brief: illustrative only"],
+      "evidence": [
+        {
+          "title": "Project brief, section 24",
+          "url": null,
+          "effectiveDate": null,
+          "note": "Illustrative only."
+        }
+      ],
       "isFixture": true
     },
     {
       "id": "demo-ebl-visa-debit",
       "version": "r1",
-      "profileIds": ["ebl-visa-debit"],
+      "profileIds": [
+        "ebl-visa-debit"
+      ],
       "effectiveFrom": "2026-12-01",
       "effectiveTo": null,
       "reviewedAt": "2026-12-03",
@@ -196,7 +393,10 @@
       "components": [
         {
           "id": "ebl-markup",
-          "label": { "bn": "কার্ড মার্কআপ", "en": "Card markup" },
+          "label": {
+            "bn": "কার্ড মার্কআপ",
+            "en": "Card markup"
+          },
           "kind": "percentage",
           "fraction": "0.01",
           "basis": "converted_principal",
@@ -209,9 +409,19 @@
         "status": "unresolved",
         "fraction": "0.15",
         "basis": "converted_principal",
-        "label": { "bn": "লেনদেনের ওপর VAT", "en": "VAT on the transaction" }
+        "label": {
+          "bn": "লেনদেনের ওপর VAT",
+          "en": "VAT on the transaction"
+        }
       },
-      "evidence": ["Synthetic fixture"],
+      "evidence": [
+        {
+          "title": "Synthetic fixture",
+          "url": null,
+          "effectiveDate": null,
+          "note": "Not read from any bank document."
+        }
+      ],
       "isFixture": true
     }
   ]

@@ -17,6 +17,8 @@ export interface Bank {
   website: string;
   /** Official page where the bank publishes exchange rates. */
   ratesPage: string;
+  /** White, single-colour logo under public/, e.g. "logos/ebl.png". */
+  logo?: string;
 }
 
 export interface SourceDocument {
@@ -115,6 +117,16 @@ export interface TransactionTaxRule {
   label: Localized;
 }
 
+/** A document a fee rule was read from. */
+export interface EvidenceRef {
+  title: string;
+  url: string | null;
+  /** Effective date printed on the document, if any (YYYY-MM-DD). */
+  effectiveDate: string | null;
+  /** What the document says that the rule relies on. */
+  note: string;
+}
+
 export interface FeeRule {
   id: string;
   version: string;
@@ -125,7 +137,7 @@ export interface FeeRule {
   nextReviewDueAt: string;
   components: FeeComponent[];
   transactionTax: TransactionTaxRule | null;
-  evidence: string[];
+  evidence: EvidenceRef[];
   isFixture: boolean;
 }
 

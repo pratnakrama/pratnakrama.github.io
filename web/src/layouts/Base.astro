@@ -24,6 +24,7 @@ const nav: { route: Route; key: Parameters<typeof t>[0] }[] = [
   { route: '', key: 'nav.calculator' },
   { route: 'rates/', key: 'nav.rates' },
   { route: 'sources/', key: 'nav.sources' },
+  { route: 'words/', key: 'nav.words' },
 ];
 const isCurrent = (r: Route) => r === route || (r !== '' && route.startsWith(r));
 ---
@@ -96,6 +97,7 @@ const isCurrent = (r: Route) => r === route || (r !== '' && route.startsWith(r))
         <ul class="footer-links">
           <li><a href={href(lang, 'banks/')}>{t('nav.banks')}</a></li>
           <li><a href={href(lang, 'methodology/')}>{t('nav.methodology')}</a></li>
+          <li><a href={href(lang, 'words/')}>{t('nav.words')}</a></li>
           <li><a href={href(lang, 'sources/')}>{t('nav.sources')}</a></li>
           <li><a href={href(lang, 'status/')}>{t('nav.status')}</a></li>
           <li><a href={href(lang, 'tools/actual-charge/')}>{t('nav.actualCharge')}</a></li>

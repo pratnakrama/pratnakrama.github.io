@@ -1,0 +1,53 @@
+UNITED COMMERCIAL BANK PLC
+Treasury Division
+Corporate Head Office
+Exchange Rate Circular No: 2026/233 Thursday, December 03, 2026
+INDICATIVE FOREIGN EXCHANGE RATES FOR CLIENTS
+FC Buying Rate FC Selling Rate
+Foreign
+OD
+TT Currency
+TT Doc SIGHT OD TRANSFER TT & OD BC Selling
+CLEAN Codes
+EXPORT
+124.6000 124.5500 124.3805 124.2594 125.9500 125.9500 USD
+160.6592 160.6092 160.3906 160.2345 165.4857 165.4857 GBP
+134.0571 134.0071 133.8247 133.6945 138.4694 138.4694 EUR
+0.7645 0.7640 0.7629 0.7622 0.7947 0.7947 JPY
+33.8486 33.7986 33.7526 33.7197 34.4210 34.4210 AED
+33.1295 33.0795 33.0345 33.0023 33.6945 33.6945 SAR
+18.6647 18.6147 18.5894 18.5713 18.9950 18.9950 CNY
+Cash Foreign Currency Rate Interest Rates (%) for NFCD & RFCD
+USD GBP EUR 30 days 90 Days 180 Days 360 Days
+Selling 125.9500 165.4857 138.4694 NFCD (USD) 3.65 3.77 3.94 4.17
+Buying 125.4500 163.4857 136.4694 RFCD (USD) 1.50
+All Card Related Payment
+Currency Payment Rate Refund Rate
+USD 125.9500 124.9500
+Foreign Usance Export Bills Buying Rates
+30 Days 60 Days 90 Days 120 Days 150 Days 180 Days
+USD 123.53 122.70 121.87 121.04 120.21 119.38
+Local Usance Export Bills Buying Rates
+For Any Tenor
+USD 124.3805
+FORWARD Rates for USD (Indicative)
+30 Days 45 days 60 days 90 days 120 days 180 days
+Selling 126.43 1 26.67 1 26.91 1 27.40 1 27.88 128.84
+Buying 125.08 1 25.31 1 25.55 1 26.03 1 26.51 127.46
+Reference Rate (%) Overnight(01.12.2026) 30 Days 90 Days 180 Days 360 Days
+USD SOFR (02.12.2026) 4.03000 4.15359 4.26520 4.43699 4.66742
+GBP SONIA (01.12.2026) 4.1058 4.2272 4.4213 4.6940
+€STR (02.12.2026) 2.539 2.655 2.774 2.930
+1. The above rates are indicative only & subject to change due to movement in the market. Bank reserves the right
+to accept or reject any rates quoted on this Rate Sheet.
+2. The aforementioned rates shall apply to all transactions up to USD 5,000.00 or the equivalent amount in other
+foreign currencies. For transactions exceeding USD 5,000.00, the settlement rate shall be determined based on
+freely negotiated rates in accordance with Circular No. FE 38, dated December 2024. All branches are hereby
+advised to obtain applicable rates from the Treasury Division for transactions exceeding the stated limit.
+NOTE:
+3. Interest rates for RFCD Accounts is applicable for average deposit of equivalent USD 1000/ or above - for
+minimum 30 days.
+4. For NFCD amount US$ 500,000.00 & above specific rate to be taken from Treasury Division .
+5.Thequotedforwardratesareindicativeinnatureandactualoffersaresubjecttothemarketdynamics.Branches
+ordesignatedRelationshipManagersmustobtainspecificratesfromtheTreasuryDivisionForanyforwardcontract
+bookings with clients.
