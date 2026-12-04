@@ -53,7 +53,8 @@
     "id": "ebl-debit-usd",
     "version": "r1",
     "profileIds": [
-      "ebl-visa-debit"
+      "ebl-visa-debit",
+      "ebl-mastercard-debit"
     ],
     "effectiveFrom": "2026-11-01",
     "effectiveTo": null,
@@ -89,7 +90,8 @@
     "id": "brac-debit-usd",
     "version": "r1",
     "profileIds": [
-      "brac-visa-debit"
+      "brac-visa-debit",
+      "brac-mastercard-debit"
     ],
     "effectiveFrom": "2026-10-13",
     "effectiveTo": null,

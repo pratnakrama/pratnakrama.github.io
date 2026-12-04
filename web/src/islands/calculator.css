@@ -100,43 +100,6 @@ fieldset.calc-field {
   font-size: 0.95rem;
 }
 
-/* Select */
-.select-box {
-  position: relative;
-}
-.select-box select {
-  appearance: none;
-  width: 100%;
-  font: inherit;
-  font-size: 1rem;
-  font-weight: 500;
-  color: var(--ink);
-  background: var(--surface-2);
-  border: 0;
-  border-radius: var(--r);
-  padding: 13px 44px 13px 16px;
-  cursor: pointer;
-}
-.select-box select:hover {
-  background: var(--surface-3);
-}
-.select-box select:focus-visible {
-  outline: 2px solid var(--accent-ink);
-  outline-offset: 2px;
-}
-.select-box select option,
-.select-box select optgroup {
-  background: var(--surface-2);
-  color: var(--ink);
-}
-.select-box .icon {
-  position: absolute;
-  right: 16px;
-  top: 50%;
-  transform: translateY(-50%);
-  pointer-events: none;
-  color: var(--ink-2);
-}
 .text-input {
   font: inherit;
   font-size: 1rem;
@@ -193,6 +156,143 @@ fieldset.calc-field {
 .chip input:focus-visible + span {
   outline: 2px solid var(--accent-ink);
   outline-offset: 2px;
+}
+
+/* ---------- Card picker: bank → network → debit/credit ---------- */
+.picker {
+  display: grid;
+  gap: 18px;
+}
+.tiles {
+  display: grid;
+  gap: 8px;
+}
+.bank-tiles {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.net-tiles {
+  grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+}
+.tile {
+  position: relative;
+  cursor: pointer;
+  min-width: 0;
+}
+.tile input {
+  position: absolute;
+  opacity: 0;
+  inset: 0;
+  margin: 0;
+  cursor: pointer;
+}
+.tile-face {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 6px;
+  height: 100%;
+  min-height: 92px;
+  padding: 12px 8px;
+  border-radius: var(--r);
+  background: var(--surface-2);
+  color: var(--ink);
+  text-align: center;
+  transition: background 120ms;
+}
+.tile:hover .tile-face {
+  background: var(--surface-3);
+}
+.tile input:checked + .tile-face {
+  background: var(--accent);
+  color: var(--on-accent);
+  box-shadow: inset 0 0 0 2px var(--accent-ink);
+}
+.tile input:focus-visible + .tile-face {
+  outline: 2px solid var(--accent-ink);
+  outline-offset: 2px;
+}
+.tile-logo {
+  height: 34px;
+  width: auto;
+  max-width: 64px;
+  object-fit: contain;
+}
+.tile-name {
+  font-size: 0.9rem;
+  font-weight: 600;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+.tile-note,
+.chip-note {
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--ink-3);
+}
+.tile input:checked + .tile-face .tile-note {
+  color: var(--on-accent);
+  opacity: 0.8;
+}
+.chip-note {
+  margin-left: 2px;
+}
+.chip input:checked + span .chip-note {
+  color: inherit;
+  opacity: 0.8;
+}
+.tile-name-sm {
+  font-size: 0.8rem;
+  font-weight: 500;
+}
+.tile-net .tile-face {
+  min-height: 72px;
+  padding: 10px 14px;
+}
+.net-logo {
+  height: 22px;
+  width: auto;
+  max-width: 100%;
+}
+.net-amex {
+  height: 30px;
+}
+.conditions {
+  display: grid;
+  gap: 8px;
+  padding: 14px 16px;
+  border-radius: var(--r);
+  background: var(--surface-2);
+  font-size: 0.88rem;
+  line-height: 1.55;
+}
+.cond-h {
+  margin: 0;
+  font-weight: 600;
+}
+.conditions ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+}
+.conditions li {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  color: var(--ink-2);
+}
+.conditions .icon {
+  margin-top: 3px;
+  flex: none;
+}
+.conditions .cond-warn {
+  color: var(--warn);
+}
+@media (max-width: 420px) {
+  .bank-tiles {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 /* ---------- Links and actions ---------- */
@@ -461,6 +561,15 @@ fieldset.calc-field {
 }
 .cmp-name {
   font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.cmp-logo {
+  width: 18px;
+  height: 18px;
+  object-fit: contain;
+  flex: none;
 }
 .cmp-need {
   display: flex;

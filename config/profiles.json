@@ -15,120 +15,30 @@
     "support": "supported",
     "rateType": "card_payment",
     "feeRuleId": "city-debit-usd",
-    "note": {
-      "bn": "ডলারে অনলাইন কেনাকাটা বা দোকানে কার্ডে পেমেন্ট। রেট: সিটি ব্যাংকের কার্ড সেটেলমেন্ট রেট। ডলারে কিনলে মার্কআপ নেই। বিজ্ঞাপন, সাবস্ক্রিপশন বা স্ট্রিমিংয়ের মতো কিছু ধরনের দোকানে পুরো লেনদেনের ওপর ১৫% ভ্যাট কাটে। আপনার দোকান এর মধ্যে পড়ে কি না, নিচে বেছে নিন।",
-      "en": "USD online and in-store card payments. Rate: City Bank's card settlement rate. No markup on USD. For some kinds of merchants (ads, subscriptions, streaming) 15% VAT is charged on the whole transaction — choose below whether yours is one of them."
-    },
-    "isFixture": false
-  },
-  {
-    "id": "ebl-visa-debit",
-    "bankId": "ebl",
-    "name": {
-      "bn": "EBL ভিসা ডেবিট",
-      "en": "EBL Visa debit"
-    },
-    "network": "visa",
-    "cardType": "debit",
-    "fundingMode": "bdt_account",
-    "transactionCurrencies": [
-      "USD"
+    "conditions": [
+      {
+        "tone": "info",
+        "text": {
+          "bn": "রেট: সিটি ব্যাংকের কার্ড সেটেলমেন্ট রেট।",
+          "en": "Rate: City Bank's card settlement rate."
+        }
+      },
+      {
+        "tone": "info",
+        "text": {
+          "bn": "ডলারে কিনলে মার্কআপ নেই (ব্যাংকের তালিকায় \"ফ্রি\")।",
+          "en": "No markup on USD (listed as \"Free\" by the bank)."
+        }
+      },
+      {
+        "tone": "warn",
+        "text": {
+          "bn": "বিজ্ঞাপন, সাবস্ক্রিপশন, স্ট্রিমিংয়ের মতো কিছু ধরনের দোকানে পুরো পেমেন্টের ওপর ১৫% ভ্যাট কাটে। আপনার দোকান এর মধ্যে পড়ে কি না, নিচে বেছে নিন।",
+          "en": "For some kinds of merchants (ads, subscriptions, streaming) 15% VAT is charged on the whole payment. Choose below whether yours is one of them."
+        },
+        "topic": "tx_tax"
+      }
     ],
-    "support": "supported",
-    "rateType": "card_payment",
-    "feeRuleId": "ebl-debit-usd",
-    "note": {
-      "bn": "ডলারে কেনাকাটা। রেট: EBL-এর কার্ড পেমেন্ট রেট। ৩% চার্জ শুধু ডলার ছাড়া অন্য মুদ্রায়। EBL মাস্টারকার্ড ডেবিটেও একই নিয়ম। বিদেশি অনলাইন সেবায় আলাদা ভ্যাট কাটে কি না, EBL কিছু জানায়নি।",
-      "en": "USD purchases. Rate: EBL's card payment rate. The 3% charge applies only to currencies other than USD. EBL Mastercard debit cards follow the same rule. EBL hasn't said whether extra VAT is charged on foreign online services."
-    },
-    "isFixture": false
-  },
-  {
-    "id": "brac-visa-debit",
-    "bankId": "brac",
-    "name": {
-      "bn": "ব্র্যাক ব্যাংক ভিসা ডেবিট",
-      "en": "BRAC Bank Visa debit"
-    },
-    "network": "visa",
-    "cardType": "debit",
-    "fundingMode": "bdt_account",
-    "transactionCurrencies": [
-      "USD"
-    ],
-    "support": "supported",
-    "rateType": "card_payment",
-    "feeRuleId": "brac-debit-usd",
-    "note": {
-      "bn": "ডলারে কেনাকাটা। রেট: ব্র্যাক ব্যাংকের কার্ড সেটেলমেন্ট রেট। ৩% চার্জ শুধু ডলার ছাড়া অন্য মুদ্রায়। মাস্টারকার্ড ডেবিটেও একই নিয়ম। বিদেশি অনলাইন সেবায় আলাদা ভ্যাট কাটে কি না, ব্যাংক কিছু জানায়নি।",
-      "en": "USD purchases. Rate: BRAC Bank's card settlement rate. The 3% charge applies only to currencies other than USD. Mastercard debit cards follow the same rule. The bank hasn't said whether extra VAT is charged on foreign online services."
-    },
-    "isFixture": false
-  },
-  {
-    "id": "ucb-visa-debit",
-    "bankId": "ucb",
-    "name": {
-      "bn": "UCB ভিসা ডেবিট",
-      "en": "UCB Visa debit"
-    },
-    "network": "visa",
-    "cardType": "debit",
-    "fundingMode": "bdt_account",
-    "transactionCurrencies": [
-      "USD"
-    ],
-    "support": "supported",
-    "rateType": "card_payment",
-    "feeRuleId": "ucb-debit-usd",
-    "note": {
-      "bn": "ডলারে কেনাকাটা। রেট: UCB-র কার্ড পেমেন্ট রেট। বিদেশি লেনদেনে ৩% মার্কআপ, আর সেই মার্কআপের ওপর ১৫% ভ্যাট — ডলারে কিনলেও। বিদেশি অনলাইন সেবায় আলাদা ভ্যাট কাটে কি না, UCB কিছু জানায়নি।",
-      "en": "USD purchases. Rate: UCB's card payment rate. 3% markup on international transactions, plus 15% VAT on that markup — USD included. UCB hasn't said whether extra VAT is charged on foreign online services."
-    },
-    "isFixture": false
-  },
-  {
-    "id": "mtb-visa-debit",
-    "bankId": "mtb",
-    "name": {
-      "bn": "MTB ভিসা ডেবিট",
-      "en": "MTB Visa debit"
-    },
-    "network": "visa",
-    "cardType": "debit",
-    "fundingMode": "bdt_account",
-    "transactionCurrencies": [
-      "USD"
-    ],
-    "support": "unsupported",
-    "rateType": null,
-    "feeRuleId": null,
-    "note": {
-      "bn": "MTB কার্ডের জন্য আলাদা কোনো রেট প্রকাশ করে না, তাই হিসাব দেখাচ্ছি না। BC রেট দিয়ে আন্দাজ করলে ভুল হতে পারে। ডলারে কিনলে মার্কআপ নেই (৩% শুধু অন্য মুদ্রায়)।",
-      "en": "MTB doesn't publish a card rate, so we don't calculate this card. Guessing with the BC rate could be wrong. No markup on USD (3% applies only to other currencies)."
-    },
-    "isFixture": false
-  },
-  {
-    "id": "prime-visa-debit",
-    "bankId": "prime",
-    "name": {
-      "bn": "প্রাইম ব্যাংক ভিসা ডেবিট",
-      "en": "Prime Bank Visa debit"
-    },
-    "network": "visa",
-    "cardType": "debit",
-    "fundingMode": "bdt_account",
-    "transactionCurrencies": [
-      "USD"
-    ],
-    "support": "unsupported",
-    "rateType": null,
-    "feeRuleId": null,
-    "note": {
-      "bn": "প্রাইম ব্যাংকের রেট শিটে লেখা আছে, ক্রেডিট কার্ডে BC সেলিং রেট ধরা হয়। ডেবিট কার্ডে কোন রেট, তা লেখা নেই, তাই হিসাব দেখাচ্ছি না। ডলারে কিনলে মার্কআপ নেই (৩% শুধু অন্য মুদ্রায়)।",
-      "en": "Prime Bank's rate sheet says credit cards are settled at the BC selling rate. It doesn't say which rate debit cards use, so we don't calculate this card. No markup on USD (3% applies only to other currencies)."
-    },
     "isFixture": false
   },
   {
@@ -147,10 +57,293 @@
     "support": "unsupported",
     "rateType": null,
     "feeRuleId": null,
-    "note": {
-      "bn": "ক্রেডিট কার্ডের বিল অন্যভাবে হয় (বিল শোধের রেট, সুদ, ফি)। এখনো এর হিসাব করি না।",
-      "en": "Credit cards are billed differently (repayment rate, interest, fees). We don't calculate them yet."
+    "conditions": [
+      {
+        "tone": "warn",
+        "text": {
+          "bn": "ক্রেডিট কার্ডের বিল অন্যভাবে হয় (বিল শোধের রেট, সুদ, ফি)। এখনো এর হিসাব করি না।",
+          "en": "Credit cards are billed differently (repayment rate, interest, fees). We don't calculate them yet."
+        }
+      }
+    ],
+    "isFixture": false
+  },
+  {
+    "id": "ebl-visa-debit",
+    "bankId": "ebl",
+    "name": {
+      "bn": "EBL ভিসা ডেবিট",
+      "en": "EBL Visa debit"
     },
+    "network": "visa",
+    "cardType": "debit",
+    "fundingMode": "bdt_account",
+    "transactionCurrencies": [
+      "USD"
+    ],
+    "support": "supported",
+    "rateType": "card_payment",
+    "feeRuleId": "ebl-debit-usd",
+    "conditions": [
+      {
+        "tone": "info",
+        "text": {
+          "bn": "রেট: EBL-এর কার্ড পেমেন্ট রেট (রেট শিটে \"All Card Related Payment\")।",
+          "en": "Rate: EBL's card payment rate (\"All Card Related Payment\" on the rate sheet)."
+        }
+      },
+      {
+        "tone": "info",
+        "text": {
+          "bn": "ডলারে কিনলে কোনো মার্কআপ নেই। ৩% চার্জ শুধু ডলার ছাড়া অন্য মুদ্রায়।",
+          "en": "No markup on USD. The 3% charge applies only to other currencies."
+        }
+      },
+      {
+        "tone": "warn",
+        "text": {
+          "bn": "বিদেশি অনলাইন সেবায় (বিজ্ঞাপন, সাবস্ক্রিপশন, স্ট্রিমিং) পুরো পেমেন্টের ওপর ভ্যাট কাটে কি না, EBL কিছু জানায়নি। তাই নিচে আপনাকে বেছে নিতে বলছি।",
+          "en": "EBL hasn't said whether VAT is charged on the whole payment for foreign online services (ads, subscriptions, streaming), so we ask you below."
+        },
+        "topic": "tx_tax"
+      }
+    ],
+    "isFixture": false
+  },
+  {
+    "id": "ebl-mastercard-debit",
+    "bankId": "ebl",
+    "name": {
+      "bn": "EBL মাস্টারকার্ড ডেবিট",
+      "en": "EBL Mastercard debit"
+    },
+    "network": "mastercard",
+    "cardType": "debit",
+    "fundingMode": "bdt_account",
+    "transactionCurrencies": [
+      "USD"
+    ],
+    "support": "supported",
+    "rateType": "card_payment",
+    "feeRuleId": "ebl-debit-usd",
+    "conditions": [
+      {
+        "tone": "info",
+        "text": {
+          "bn": "রেট: EBL-এর কার্ড পেমেন্ট রেট (রেট শিটে \"All Card Related Payment\")।",
+          "en": "Rate: EBL's card payment rate (\"All Card Related Payment\" on the rate sheet)."
+        }
+      },
+      {
+        "tone": "info",
+        "text": {
+          "bn": "ডলারে কিনলে কোনো মার্কআপ নেই। ৩% চার্জ শুধু ডলার ছাড়া অন্য মুদ্রায়।",
+          "en": "No markup on USD. The 3% charge applies only to other currencies."
+        }
+      },
+      {
+        "tone": "warn",
+        "text": {
+          "bn": "বিদেশি অনলাইন সেবায় (বিজ্ঞাপন, সাবস্ক্রিপশন, স্ট্রিমিং) পুরো পেমেন্টের ওপর ভ্যাট কাটে কি না, EBL কিছু জানায়নি। তাই নিচে আপনাকে বেছে নিতে বলছি।",
+          "en": "EBL hasn't said whether VAT is charged on the whole payment for foreign online services (ads, subscriptions, streaming), so we ask you below."
+        },
+        "topic": "tx_tax"
+      }
+    ],
+    "isFixture": false
+  },
+  {
+    "id": "brac-visa-debit",
+    "bankId": "brac",
+    "name": {
+      "bn": "ব্র্যাক ব্যাংক ভিসা ডেবিট",
+      "en": "BRAC Bank Visa debit"
+    },
+    "network": "visa",
+    "cardType": "debit",
+    "fundingMode": "bdt_account",
+    "transactionCurrencies": [
+      "USD"
+    ],
+    "support": "supported",
+    "rateType": "card_payment",
+    "feeRuleId": "brac-debit-usd",
+    "conditions": [
+      {
+        "tone": "info",
+        "text": {
+          "bn": "রেট: ব্র্যাক ব্যাংকের কার্ড সেটেলমেন্ট রেট।",
+          "en": "Rate: BRAC Bank's card settlement rate."
+        }
+      },
+      {
+        "tone": "info",
+        "text": {
+          "bn": "ডলারে কিনলে কোনো মার্কআপ নেই। ৩% চার্জ শুধু ডলার ছাড়া অন্য মুদ্রায়।",
+          "en": "No markup on USD. The 3% charge applies only to other currencies."
+        }
+      },
+      {
+        "tone": "warn",
+        "text": {
+          "bn": "বিদেশি অনলাইন সেবায় (বিজ্ঞাপন, সাবস্ক্রিপশন, স্ট্রিমিং) পুরো পেমেন্টের ওপর ভ্যাট কাটে কি না, ব্যাংক কিছু জানায়নি। তাই নিচে আপনাকে বেছে নিতে বলছি।",
+          "en": "The bank hasn't said whether VAT is charged on the whole payment for foreign online services (ads, subscriptions, streaming), so we ask you below."
+        },
+        "topic": "tx_tax"
+      }
+    ],
+    "isFixture": false
+  },
+  {
+    "id": "brac-mastercard-debit",
+    "bankId": "brac",
+    "name": {
+      "bn": "ব্র্যাক ব্যাংক মাস্টারকার্ড ডেবিট",
+      "en": "BRAC Bank Mastercard debit"
+    },
+    "network": "mastercard",
+    "cardType": "debit",
+    "fundingMode": "bdt_account",
+    "transactionCurrencies": [
+      "USD"
+    ],
+    "support": "supported",
+    "rateType": "card_payment",
+    "feeRuleId": "brac-debit-usd",
+    "conditions": [
+      {
+        "tone": "info",
+        "text": {
+          "bn": "রেট: ব্র্যাক ব্যাংকের কার্ড সেটেলমেন্ট রেট।",
+          "en": "Rate: BRAC Bank's card settlement rate."
+        }
+      },
+      {
+        "tone": "info",
+        "text": {
+          "bn": "ডলারে কিনলে কোনো মার্কআপ নেই। ৩% চার্জ শুধু ডলার ছাড়া অন্য মুদ্রায়।",
+          "en": "No markup on USD. The 3% charge applies only to other currencies."
+        }
+      },
+      {
+        "tone": "warn",
+        "text": {
+          "bn": "বিদেশি অনলাইন সেবায় (বিজ্ঞাপন, সাবস্ক্রিপশন, স্ট্রিমিং) পুরো পেমেন্টের ওপর ভ্যাট কাটে কি না, ব্যাংক কিছু জানায়নি। তাই নিচে আপনাকে বেছে নিতে বলছি।",
+          "en": "The bank hasn't said whether VAT is charged on the whole payment for foreign online services (ads, subscriptions, streaming), so we ask you below."
+        },
+        "topic": "tx_tax"
+      }
+    ],
+    "isFixture": false
+  },
+  {
+    "id": "ucb-visa-debit",
+    "bankId": "ucb",
+    "name": {
+      "bn": "UCB ভিসা ডেবিট",
+      "en": "UCB Visa debit"
+    },
+    "network": "visa",
+    "cardType": "debit",
+    "fundingMode": "bdt_account",
+    "transactionCurrencies": [
+      "USD"
+    ],
+    "support": "supported",
+    "rateType": "card_payment",
+    "feeRuleId": "ucb-debit-usd",
+    "conditions": [
+      {
+        "tone": "info",
+        "text": {
+          "bn": "রেট: UCB-র কার্ড পেমেন্ট রেট।",
+          "en": "Rate: UCB's card payment rate."
+        }
+      },
+      {
+        "tone": "warn",
+        "text": {
+          "bn": "ডলারে কিনলেও ৩% মার্কআপ কাটে, আর সেই মার্কআপের ওপর ১৫% ভ্যাট। অন্য ব্যাংকগুলো ডলারে এটা কাটে না।",
+          "en": "3% markup even on USD, plus 15% VAT on that markup. The other banks here don't charge this on USD."
+        }
+      },
+      {
+        "tone": "warn",
+        "text": {
+          "bn": "বিদেশি অনলাইন সেবায় (বিজ্ঞাপন, সাবস্ক্রিপশন, স্ট্রিমিং) পুরো পেমেন্টের ওপর ভ্যাট কাটে কি না, UCB কিছু জানায়নি। তাই নিচে আপনাকে বেছে নিতে বলছি।",
+          "en": "UCB hasn't said whether VAT is charged on the whole payment for foreign online services (ads, subscriptions, streaming), so we ask you below."
+        },
+        "topic": "tx_tax"
+      }
+    ],
+    "isFixture": false
+  },
+  {
+    "id": "mtb-visa-debit",
+    "bankId": "mtb",
+    "name": {
+      "bn": "MTB ভিসা ডেবিট",
+      "en": "MTB Visa debit"
+    },
+    "network": "visa",
+    "cardType": "debit",
+    "fundingMode": "bdt_account",
+    "transactionCurrencies": [
+      "USD"
+    ],
+    "support": "unsupported",
+    "rateType": null,
+    "feeRuleId": null,
+    "conditions": [
+      {
+        "tone": "warn",
+        "text": {
+          "bn": "MTB কার্ডের জন্য আলাদা কোনো রেট প্রকাশ করে না, তাই এই কার্ডের হিসাব দেখাচ্ছি না। BC রেট দিয়ে আন্দাজ করলে ভুল হতে পারে।",
+          "en": "MTB doesn't publish a card rate, so we don't calculate this card. Guessing with the BC rate could be wrong."
+        }
+      },
+      {
+        "tone": "info",
+        "text": {
+          "bn": "ডলারে কিনলে মার্কআপ নেই (৩% শুধু অন্য মুদ্রায়)।",
+          "en": "No markup on USD (3% applies only to other currencies)."
+        }
+      }
+    ],
+    "isFixture": false
+  },
+  {
+    "id": "prime-visa-debit",
+    "bankId": "prime",
+    "name": {
+      "bn": "প্রাইম ব্যাংক ভিসা ডেবিট",
+      "en": "Prime Bank Visa debit"
+    },
+    "network": "visa",
+    "cardType": "debit",
+    "fundingMode": "bdt_account",
+    "transactionCurrencies": [
+      "USD"
+    ],
+    "support": "unsupported",
+    "rateType": null,
+    "feeRuleId": null,
+    "conditions": [
+      {
+        "tone": "warn",
+        "text": {
+          "bn": "প্রাইম ব্যাংক ডেবিট কার্ডে কোন রেট ধরে, তা লেখে না (শুধু বলে ক্রেডিট কার্ডে BC সেলিং রেট)। তাই এই কার্ডের হিসাব দেখাচ্ছি না।",
+          "en": "Prime Bank doesn't say which rate debit cards use (only that credit cards use the BC selling rate), so we don't calculate this card."
+        }
+      },
+      {
+        "tone": "info",
+        "text": {
+          "bn": "ডলারে কিনলে মার্কআপ নেই (৩% শুধু অন্য মুদ্রায়)।",
+          "en": "No markup on USD (3% applies only to other currencies)."
+        }
+      }
+    ],
     "isFixture": false
   }
 ]

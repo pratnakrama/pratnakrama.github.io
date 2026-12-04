@@ -9,7 +9,7 @@ import demo from '../../../../fixtures/demo/snapshot.json';
 const profile: CardProfile = {
   id: 'p', bankId: 'b', name: { bn: 'p', en: 'p' }, network: 'visa', cardType: 'debit',
   fundingMode: 'bdt_account', transactionCurrencies: ['USD'], support: 'supported',
-  rateType: 'card_payment', feeRuleId: 'r', note: { bn: '', en: '' }, isFixture: true,
+  rateType: 'card_payment', feeRuleId: 'r', conditions: [], isFixture: true,
 };
 const rate = (v: string): RateObservation => ({
   id: 'rate', bankId: 'b', sourceDocumentId: 'doc', baseCurrency: 'USD', quoteCurrency: 'BDT',

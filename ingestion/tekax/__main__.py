@@ -1,4 +1,4 @@
-"""python -m tekax collect --out ../data/manifests/latest.json"""
+"""python -m tekax collect | refresh  (writes ../data/manifests/latest.json)"""
 from __future__ import annotations
 
 import argparse
@@ -21,10 +21,22 @@ def main(argv: list[str] | None = None) -> int:
     c.add_argument("--config", type=Path, default=ROOT / "config")
     c.add_argument("--raw-dir", type=Path, default=ROOT / "work" / "raw", help="where fetched documents are kept")
     c.add_argument("--bank", action="append", choices=sorted(COLLECTORS), help="only these banks (default: all)")
+    r = sub.add_parser("refresh", help="rebuild the snapshot from config/ without fetching; keeps collected rates")
+    r.add_argument("--out", type=Path, default=ROOT / "data" / "manifests" / "latest.json")
+    r.add_argument("--config", type=Path, default=ROOT / "config")
     args = ap.parse_args(argv)
 
     now = datetime.now(timezone.utc)
     previous = json.loads(args.out.read_text(encoding="utf-8")) if args.out.exists() else None
+    if args.cmd == "refresh":
+        if previous is None:
+            print(f"{args.out} does not exist; run collect first", file=sys.stderr)
+            return 1
+        # No results: every bank keeps its previous source and rates untouched.
+        snapshot = build_snapshot([], args.config, previous, now)
+        args.out.write_text(json.dumps(snapshot, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        print(f"wrote {args.out} ({snapshot['id']})")
+        return 0
     banks = args.bank or list(COLLECTORS)
     results = [COLLECTORS[b](net.fetch) for b in banks]
     save_raw(results, args.raw_dir, now)

@@ -95,7 +95,14 @@ const ruleFor = (id: string | null) => snapshot.feeRules.find((r) => r.id === id
                   <h3>{p.name[lang]}</h3>
                   <span class={`badge ${p.support === 'supported' ? 'badge-green' : 'badge-plain'}`}>{t(`support.${p.support}` as MessageKey)}</span>
                 </header>
-                <p class="muted small">{p.note[lang]}</p>
+                <ul class="conds small">
+                  {p.conditions.map((c) => (
+                    <li class={c.tone === 'warn' ? 'cond-warn' : undefined}>
+                      <Icon name={c.tone === 'warn' ? 'alertTriangle' : 'infoCircle'} />
+                      <span>{c.text[lang]}</span>
+                    </li>
+                  ))}
+                </ul>
                 {rule && (
                   <dl class="docmeta small">
                     <div>
@@ -246,5 +253,25 @@ const ruleFor = (id: string | null) => snapshot.feeRules.find((r) => r.id === id
       grid-template-columns: minmax(0, 1fr);
       gap: 0;
     }
+  }
+  .conds {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 6px;
+    color: var(--ink-2);
+  }
+  .conds li {
+    display: flex;
+    gap: 8px;
+    align-items: flex-start;
+  }
+  .conds :global(.icon) {
+    margin-top: 3px;
+    flex: none;
+  }
+  .conds .cond-warn {
+    color: var(--warn);
   }
 </style>

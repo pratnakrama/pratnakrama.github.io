@@ -6,10 +6,14 @@
       "bn": "ইস্টার্ন ব্যাংক (EBL)",
       "en": "Eastern Bank (EBL)"
     },
+    "label": {
+      "bn": "EBL",
+      "en": "EBL"
+    },
     "shortName": "EBL",
     "website": "https://www.ebl.com.bd/",
     "ratesPage": "https://www.ebl.com.bd/forexrate",
-    "logo": "logos/ebl.png"
+    "logo": "logos/ebl.svg"
   },
   {
     "id": "city",
@@ -18,15 +22,23 @@
       "bn": "সিটি ব্যাংক",
       "en": "City Bank"
     },
+    "label": {
+      "bn": "সিটি ব্যাংক",
+      "en": "City Bank"
+    },
     "shortName": "City",
     "website": "https://www.citybankplc.com/",
     "ratesPage": "https://www.citybankplc.com/exchange-rates",
-    "logo": "logos/city.png"
+    "logo": "logos/city.svg"
   },
   {
     "id": "brac",
     "slug": "brac-bank",
     "name": {
+      "bn": "ব্র্যাক ব্যাংক",
+      "en": "BRAC Bank"
+    },
+    "label": {
       "bn": "ব্র্যাক ব্যাংক",
       "en": "BRAC Bank"
     },
@@ -42,10 +54,14 @@
       "bn": "মিউচুয়াল ট্রাস্ট ব্যাংক (MTB)",
       "en": "Mutual Trust Bank (MTB)"
     },
+    "label": {
+      "bn": "MTB",
+      "en": "MTB"
+    },
     "shortName": "MTB",
     "website": "https://www.mutualtrustbank.com/",
     "ratesPage": "https://www.mutualtrustbank.com/",
-    "logo": "logos/mtb.png"
+    "logo": "logos/mtb.svg"
   },
   {
     "id": "prime",
@@ -54,10 +70,14 @@
       "bn": "প্রাইম ব্যাংক",
       "en": "Prime Bank"
     },
+    "label": {
+      "bn": "প্রাইম ব্যাংক",
+      "en": "Prime Bank"
+    },
     "shortName": "Prime",
     "website": "https://www.primebank.com.bd/",
     "ratesPage": "https://www.primebank.com.bd/exchange-rate",
-    "logo": "logos/prime.png"
+    "logo": "logos/prime.svg"
   },
   {
     "id": "ucb",
@@ -66,9 +86,13 @@
       "bn": "ইউনাইটেড কমার্শিয়াল ব্যাংক (UCB)",
       "en": "United Commercial Bank (UCB)"
     },
+    "label": {
+      "bn": "UCB",
+      "en": "UCB"
+    },
     "shortName": "UCB",
     "website": "https://www.ucb.com.bd/",
     "ratesPage": "https://www.ucb.com.bd/rates/fx-interest-rates/",
-    "logo": "logos/ucb.png"
+    "logo": "logos/ucb.svg"
   }
 ]

@@ -15,7 +15,11 @@
       "shortName": "EBL",
       "website": "https://www.ebl.com.bd/",
       "ratesPage": "https://www.ebl.com.bd/forexrate",
-      "logo": "logos/ebl.png"
+      "logo": "logos/ebl.svg",
+      "label": {
+        "bn": "EBL",
+        "en": "EBL"
+      }
     },
     {
       "id": "city",
@@ -27,7 +31,11 @@
       "shortName": "City",
       "website": "https://www.citybankplc.com/",
       "ratesPage": "https://www.citybankplc.com/exchange-rates",
-      "logo": "logos/city.png"
+      "logo": "logos/city.svg",
+      "label": {
+        "bn": "সিটি ব্যাংক",
+        "en": "City Bank"
+      }
     },
     {
       "id": "brac",
@@ -39,7 +47,11 @@
       "shortName": "BRAC",
       "website": "https://www.bracbank.com/",
       "ratesPage": "https://www.bracbank.com/",
-      "logo": "logos/brac.svg"
+      "logo": "logos/brac.svg",
+      "label": {
+        "bn": "ব্র্যাক ব্যাংক",
+        "en": "BRAC Bank"
+      }
     }
   ],
   "sources": [
@@ -262,11 +274,16 @@
       "support": "supported",
       "rateType": "card_payment",
       "feeRuleId": "demo-city-mc-debit",
-      "note": {
-        "bn": "নমুনা প্রোফাইল। আসল পণ্যের নাম, রেট ও VAT নিয়ম এখনো যাচাই হয়নি।",
-        "en": "Demo profile. The exact product, rate and VAT rule are not verified yet."
-      },
-      "isFixture": true
+      "isFixture": true,
+      "conditions": [
+        {
+          "tone": "info",
+          "text": {
+            "bn": "নমুনা প্রোফাইল। আসল পণ্যের নাম, রেট ও VAT নিয়ম এখনো যাচাই হয়নি।",
+            "en": "Demo profile. The exact product, rate and VAT rule are not verified yet."
+          }
+        }
+      ]
     },
     {
       "id": "ebl-visa-debit",
@@ -284,11 +301,16 @@
       "support": "supported",
       "rateType": "card_payment",
       "feeRuleId": "demo-ebl-visa-debit",
-      "note": {
-        "bn": "নমুনা প্রোফাইল। ১% মার্কআপ ও তার ওপর VAT কাল্পনিক উদাহরণ।",
-        "en": "Demo profile. The 1% markup and VAT on it are a synthetic example."
-      },
-      "isFixture": true
+      "isFixture": true,
+      "conditions": [
+        {
+          "tone": "info",
+          "text": {
+            "bn": "নমুনা প্রোফাইল। ১% মার্কআপ ও তার ওপর VAT কাল্পনিক উদাহরণ।",
+            "en": "Demo profile. The 1% markup and VAT on it are a synthetic example."
+          }
+        }
+      ]
     },
     {
       "id": "brac-visa-debit",
@@ -306,11 +328,16 @@
       "support": "unsupported",
       "rateType": null,
       "feeRuleId": null,
-      "note": {
-        "bn": "এই কার্ডের বিলিং রেট ও ফি নিয়ম যাচাই হয়নি। প্রকাশিত রেট দেখতে পারেন।",
-        "en": "This card's billing rate and fee rules aren't verified. You can still see the published rates."
-      },
-      "isFixture": true
+      "isFixture": true,
+      "conditions": [
+        {
+          "tone": "warn",
+          "text": {
+            "bn": "এই কার্ডের বিলিং রেট ও ফি নিয়ম যাচাই হয়নি। প্রকাশিত রেট দেখতে পারেন।",
+            "en": "This card's billing rate and fee rules aren't verified. You can still see the published rates."
+          }
+        }
+      ]
     },
     {
       "id": "city-amex-credit",
@@ -328,11 +355,16 @@
       "support": "unsupported",
       "rateType": null,
       "feeRuleId": null,
-      "note": {
-        "bn": "AmEx আলাদা নেটওয়ার্ক; Mastercard-এর নিয়ম এখানে খাটে না। এখনো যাচাই হয়নি।",
-        "en": "AmEx is a separate network; Mastercard rules don't carry over. Not verified yet."
-      },
-      "isFixture": true
+      "isFixture": true,
+      "conditions": [
+        {
+          "tone": "warn",
+          "text": {
+            "bn": "AmEx আলাদা নেটওয়ার্ক; Mastercard-এর নিয়ম এখানে খাটে না। এখনো যাচাই হয়নি।",
+            "en": "AmEx is a separate network; Mastercard rules don't carry over. Not verified yet."
+          }
+        }
+      ]
     }
   ],
   "feeRules": [

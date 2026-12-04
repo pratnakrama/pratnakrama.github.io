@@ -12,9 +12,9 @@ not modelled yet.
 
 | Bank | Rate source | Format | Card rate label | USD markup | Transaction VAT | Profile status |
 | --- | --- | --- | --- | --- | --- | --- |
-| EBL | `ebl.com.bd/forexrate` widget | HTML table (server-rendered) | "All Card Related Payment" | None stated for USD; 3 % only on non-USD | Not stated by the bank | Supported (tax is the user's choice) |
+| EBL | `ebl.com.bd/forexrate` widget | HTML table (server-rendered) | "All Card Related Payment" | None stated for USD; 3 % only on non-USD | Not stated by the bank | Visa and Mastercard debit supported (tax is the user's choice) |
 | City Bank | Daily rate sheet PDF, discovered from `citybankplc.com/exchange-rates` | Text PDF | "Card Settlement Rate — Payment Rate" | "Free" for USD; 3 % + VAT on non-USD | 15 % on some MCCs (bank FAQ) | Supported (tax is the user's choice, with the MCC list) |
-| BRAC Bank | Daily rate sheet PDF, linked from the homepage | Text PDF | "Card Settlement Rate\*\*\*" | None for USD; 3 % only on non-USD | Not stated by the bank | Supported (tax is the user's choice) |
+| BRAC Bank | Daily rate sheet PDF, linked from the homepage | Text PDF | "Card Settlement Rate\*\*\*" | None for USD; 3 % only on non-USD | Not stated by the bank | Visa and Mastercard debit supported (tax is the user's choice) |
 | MTB | Rate tables on the homepage `mutualtrustbank.com` | HTML tables (server-rendered) | None published | None for USD; 3 % only on non-USD | Not stated by the bank | Unsupported (no card rate) |
 | Prime Bank | Daily rate sheet PDF, linked from `primebank.com.bd/exchange-rate` | Text PDF | None for debit cards (credit cards: BC selling) | None for USD; 3 % only on non-USD | Not stated by the bank | Unsupported (no debit card rate) |
 | UCB | Daily rate sheet PDF, file name built from the date, page `ucb.com.bd/rates/fx-interest-rates/` | Text PDF | "All Card Related Payment — Payment Rate" | 3 % on all international transactions + 15 % VAT on it | Not stated by the bank | Supported (tax is the user's choice) |

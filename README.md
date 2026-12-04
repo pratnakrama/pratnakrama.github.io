@@ -64,6 +64,7 @@ python -m venv .venv
 cd ingestion
 ..\.venv\Scripts\python -m pytest -q          # parser tests on saved bank documents
 ..\.venv\Scripts\python -m tekax collect      # fetch, validate, write data/manifests/latest.json
+..\.venv\Scripts\python -m tekax refresh      # re-read config/ into the snapshot, keep collected rates (no fetching)
 ```
 
 - Each bank's document is fetched (only from an allow-list of bank hosts), parsed, and checked
@@ -75,18 +76,27 @@ cd ingestion
 - Fee rules are **not** collected automatically. When a bank changes its schedule of charges,
   edit `config/fee-rules.json`, bump `version`, and update `reviewedAt`/`nextReviewDueAt`.
 
-### Bank logos
+### Logos
 
-Logos in `web/public/logos/` are white versions made from each bank's own logo file, so they
-sit on the dark UI without a box. To redo one:
+`web/public/logos/` holds white, symbol-only SVGs of each bank's mark (no wordmark or
+tagline), plus the card network logos (`net-*.svg`). They were made once by hand, not by a
+build step:
 
-```powershell
-.venv\Scripts\python scripts\whiten_logo.py <downloaded-logo.png|svg> web\public\logos\<bank>.png|svg
-```
+| File | Made from |
+| --- | --- |
+| `ebl.svg` | Wikimedia Commons, "Logo of Eastern Bank (Bangladesh).svg" (symbol only) |
+| `city.svg` | City Bank app icon supplied by the project owner (the white kite) |
+| `brac.svg` | `bracbank.com/logo.svg`, symbol square redrawn as a white mask from its own paths |
+| `mtb.svg` | `mutualtrustbank.com` og:image `mtb-logo.png` (symbol only) |
+| `prime.svg` | `primebank.com.bd` header logo `new-logo-en.png` (symbol only) |
+| `ucb.svg` | `ucb.com.bd` app icon `android-icon-192x192.png` |
+| `net-visa.svg` | Wikimedia Commons, "Visa Inc. logo (2021–present).svg", recoloured white |
+| `net-mastercard.svg` | Wikimedia Commons, "Mastercard 2019 logo.svg" |
+| `net-amex.svg` | Wikimedia Commons, "American Express logo (2018).svg" |
 
-PNG: dark/coloured pixels become white with their strength kept as transparency; light
-backgrounds drop out. SVG: rebuilt as a white shape with a mask, so white parts of the
-original become holes. Start from the colour logo, not an already-white one.
+Raster sources were cut to the symbol, turned into a black-and-white mask, traced with
+potrace and cleaned with svgo. To replace one, keep it a single white fill on a
+transparent background with a tight `viewBox`.
 
 `.github/workflows/collect.yml` runs the collector at 11:17 and 15:17 Dhaka time, Sunday to
 Thursday, commits the snapshot, and dispatches a deploy.

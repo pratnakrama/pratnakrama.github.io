@@ -13,11 +13,13 @@ export interface Bank {
   id: string;
   slug: string;
   name: Localized;
+  /** Short name for tiles and buttons, e.g. "সিটি ব্যাংক" / "City Bank". */
+  label: Localized;
   shortName: string;
   website: string;
   /** Official page where the bank publishes exchange rates. */
   ratesPage: string;
-  /** White, single-colour logo under public/, e.g. "logos/ebl.png". */
+  /** White, symbol-only SVG logo under public/, e.g. "logos/ebl.svg". */
   logo?: string;
 }
 
@@ -89,8 +91,16 @@ export interface CardProfile {
   /** Rate category used for the USD -> BDT step, or null if unverified. */
   rateType: RateType | null;
   feeRuleId: string | null;
-  note: Localized;
+  /** What the bank's documents say about this card, in order; "warn" items change the cost or block the calculation. */
+  conditions: ProfileCondition[];
   isFixture: boolean;
+}
+
+export interface ProfileCondition {
+  tone: 'info' | 'warn';
+  /** "tx_tax": about VAT on the whole payment, which the calculator already asks about. */
+  topic?: 'tx_tax';
+  text: Localized;
 }
 
 export type TaxTreatment = 'inclusive' | 'exclusive' | 'not_applicable' | 'unresolved';

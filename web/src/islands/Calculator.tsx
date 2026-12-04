@@ -5,8 +5,9 @@ import { rankRows } from '../domain/calculation/compare';
 import { formatDecimal, formatPercent, formatRate, parseAmount, parseRate, type ParseResult } from '../domain/numbers';
 import { rateForProfile, ruleForProfile, sourceFor } from '../domain/snapshot';
 import { sourceAge } from '../domain/freshness';
-import { translator, href, formatDate, formatDateTime, type MessageKey } from '../i18n';
+import { translator, href, asset, formatDate, formatDateTime, type MessageKey } from '../i18n';
 import { Icon } from '../components/Icon';
+import { CardPicker } from './CardPicker';
 import Big from 'big.js';
 import './calculator.css';
 
@@ -158,6 +159,7 @@ export default function Calculator({ lang, snapshot }: Props) {
       lines.push(t('result.conditionalNote'));
     } else if (result.subtotal) lines.push(`${t('result.subtotal')}: ${money(result.subtotal)} — ${t('result.subtotalNote')}`);
     for (const u of result.unknowns) lines.push(`- ${t(`result.unknown.${u}` as MessageKey)}`);
+    for (const c of profile?.conditions ?? []) if (c.tone === 'warn' && c.topic !== 'tx_tax') lines.push(`! ${c.text[lang]}`);
     if (source) lines.push(`${t('result.sourceDate')}: ${formatDate(source.sourceEffectiveDate, lang)}`);
     lines.push(t('result.disclaimer'));
     navigator.clipboard?.writeText(lines.join('\n')).then(() => {
@@ -183,8 +185,6 @@ export default function Calculator({ lang, snapshot }: Props) {
   function lineStatusText(s: CalcResult['lines'][number]['status']): string {
     return s === 'embedded' ? t('result.line.embedded') : s === 'unknown' ? t('result.line.unknown') : '';
   }
-
-  const banksWithProfiles = snapshot.banks.filter((b) => snapshot.profiles.some((p) => p.bankId === b.id));
 
   return (
     <div className="calc">
@@ -221,29 +221,7 @@ export default function Calculator({ lang, snapshot }: Props) {
           </p>
         </div>
 
-        <div className="calc-field">
-          <label className="calc-label" htmlFor={`${uid}-card`}>
-            {t('calc.card')}
-          </label>
-          <div className="select-box">
-            <select id={`${uid}-card`} value={profileId} onChange={(e) => setProfileId(e.target.value)}>
-              {banksWithProfiles.map((b) => (
-                <optgroup key={b.id} label={b.name[lang]}>
-                  {snapshot.profiles
-                    .filter((p) => p.bankId === b.id)
-                    .map((p) => (
-                      <option key={p.id} value={p.id}>
-                        {p.name[lang]}
-                        {p.support === 'unsupported' ? ` ${t('calc.cardUnsupported')}` : ''}
-                      </option>
-                    ))}
-                </optgroup>
-              ))}
-            </select>
-            <Icon name="chevronDown" />
-          </div>
-          {profile && <p className="calc-help">{profile.note[lang]}</p>}
-        </div>
+        <CardPicker lang={lang} snapshot={snapshot} uid={uid} profileId={profileId} onChange={setProfileId} />
 
         <ChoiceGroup
           legend={t('calc.amountKind')}
@@ -364,7 +342,10 @@ export default function Calculator({ lang, snapshot }: Props) {
                     return (
                       <tr key={row.profileId} className={row.profileId === profileId ? 'is-selected' : undefined}>
                         <th scope="row">
-                          <span className="cmp-name">{p.name[lang]}</span>
+                          <span className="cmp-name">
+                            {bank(p.bankId)?.logo && <img className="cmp-logo" src={asset(bank(p.bankId)!.logo!)} alt="" width={18} height={18} />}
+                            {p.name[lang]}
+                          </span>
                         </th>
                         <td className="r num">{r.total ? money(r.total) : r.subtotal && r.status === 'partial' ? <span className="muted">≥ {money(r.subtotal)}</span> : '—'}</td>
                         <td>
@@ -411,7 +392,17 @@ export default function Calculator({ lang, snapshot }: Props) {
           <p className="slip-title">
             <Icon name="ban" /> {t(result.status === 'unsupported' ? 'result.unsupported.title' : 'result.unavailable.title')}
           </p>
-          <p className="muted">{t(result.status === 'unsupported' ? 'result.unsupported.body' : 'result.unavailable.body')}</p>
+          {result.status === 'unsupported' && profile && profile.conditions.some((c) => c.tone === 'warn') ? (
+            profile.conditions
+              .filter((c) => c.tone === 'warn')
+              .map((c, i) => (
+                <p key={i} className="muted">
+                  {c.text[lang]}
+                </p>
+              ))
+          ) : (
+            <p className="muted">{t(result.status === 'unsupported' ? 'result.unsupported.body' : 'result.unavailable.body')}</p>
+          )}
           {b && (
             <a href={href(lang, `banks/${b.slug}/`)}>
               {t('result.unsupported.link')} <Icon name="arrowRight" />
@@ -421,6 +412,8 @@ export default function Calculator({ lang, snapshot }: Props) {
       );
     }
 
+    // Bank-specific conditions that change this card's cost; VAT on the whole payment has its own question and note.
+    const cardWarnings = profile ? profile.conditions.filter((c) => c.tone === 'warn' && c.topic !== 'tx_tax') : [];
     const showConditional = result.total === null && result.conditionalTotal !== null && result.subtotal !== null;
     const demoPill = result.mode === 'fixture' && <span className="stamp">{t('demo.stamp')}</span>;
     const op = (l: CalcResult['lines'][number]) =>
@@ -537,8 +530,14 @@ export default function Calculator({ lang, snapshot }: Props) {
           )}
         </ul>
 
-        {(result.unknowns.length > 0 || result.warnings.length > 0) && (
+        {(result.unknowns.length > 0 || result.warnings.length > 0 || cardWarnings.length > 0) && (
           <ul className="notes">
+            {cardWarnings.map((c, i) => (
+              <li key={`c${i}`} className="note-warn">
+                <Icon name="alertTriangle" />
+                <span>{c.text[lang]}</span>
+              </li>
+            ))}
             {result.warnings.map((w) => (
               <li key={w} className={w === 'stale_rate' ? 'note-red' : ''}>
                 <Icon name={w === 'stale_rate' ? 'clock' : 'infoCircle'} />
