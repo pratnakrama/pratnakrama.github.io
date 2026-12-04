@@ -227,7 +227,10 @@ fieldset.calc-field {
 .chip-note {
   font-size: 0.75rem;
   font-weight: 500;
-  color: var(--ink-3);
+  color: var(--ink-2);
+}
+.tile-note-warn {
+  color: var(--warn);
 }
 .tile input:checked + .tile-face .tile-note {
   color: var(--on-accent);

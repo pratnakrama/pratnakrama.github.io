@@ -65,9 +65,10 @@ export type CalcStatus =
 export interface CalcResult {
   status: CalcStatus;
   invalidReason?: 'format' | 'negative' | 'too_large' | 'precision';
-  mode: 'fixture' | 'verified' | 'custom';
+  /** "assumed": the rate is a stand-in the bank doesn't state for cards (see ProductSupport). */
+  mode: 'fixture' | 'verified' | 'assumed' | 'custom';
   amount: Decimal | null;
-  rate: { value: Decimal; origin: 'published' | 'custom' } | null;
+  rate: { value: Decimal; origin: 'published' | 'assumed' | 'custom' } | null;
   lines: LineItem[];
   /** Sum of every known, added line. */
   subtotal: Decimal | null;
@@ -144,7 +145,9 @@ export function calculate(input: CalcInput): CalcResult {
   const isFixture = Boolean(
     (!overrides.rate && publishedRate?.isFixture) || usedRule?.isFixture || profile?.isFixture,
   );
-  const mode: CalcResult['mode'] = customized.length > 0 ? 'custom' : isFixture ? 'fixture' : 'verified';
+  const rateAssumed = !overrides.rate && profile?.support === 'assumed';
+  const mode: CalcResult['mode'] =
+    customized.length > 0 ? 'custom' : isFixture ? 'fixture' : rateAssumed ? 'assumed' : 'verified';
 
   const R = new Big(rateValue);
   const principal = A.times(R);
@@ -215,7 +218,7 @@ export function calculate(input: CalcInput): CalcResult {
     status: complete ? 'complete' : 'partial',
     mode,
     amount: A.toString(),
-    rate: { value: R.toString(), origin: overrides.rate ? 'custom' : 'published' },
+    rate: { value: R.toString(), origin: overrides.rate ? 'custom' : rateAssumed ? 'assumed' : 'published' },
     lines,
     subtotal: subtotal.toString(),
     total: total?.toString() ?? null,

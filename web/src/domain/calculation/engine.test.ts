@@ -146,6 +146,18 @@ describe('inputs and states', () => {
   it('flags a stale rate', () => {
     expect(calculate(base({ rateIsStale: true })).warnings).toContain('stale_rate');
   });
+  it('an assumed-rate profile is never verified', () => {
+    const real = { isFixture: false };
+    const assumed = { ...profile, ...real, support: 'assumed' as const, rateType: 'bc_sell' as const };
+    const r = calculate(base({ profile: assumed, rate: { ...rate('125.93'), ...real, rateType: 'bc_sell' }, rule: { ...rule(), ...real }, taxChoice: 'does_not_apply' }));
+    expect(r.mode).toBe('assumed');
+    expect(r.rate?.origin).toBe('assumed');
+    expect(r.status).toBe('complete');
+    expect(r.total).toBe('12882.639');
+    // The same card with the user's own rate is a custom estimate, not an assumed one.
+    const c = calculate(base({ profile: assumed, rate: null, rule: { ...rule(), ...real }, overrides: { rate: '126' }, taxChoice: 'does_not_apply' }));
+    expect(c.mode).toBe('custom');
+  });
 });
 
 describe('comparison', () => {
@@ -165,16 +177,18 @@ describe('comparison', () => {
     const ranked = rankRows([row('ebl', '19625.292'), row('city', '19594.116')]);
     expect(ranked[1].diff).toBe('31.17');
   });
-  it('stale, custom and partial rows cannot win', () => {
+  it('stale, custom, assumed and partial rows cannot win', () => {
     const ranked = rankRows([
       { ...row('stale', '50'), stale: true },
       row('custom', '60', { mode: 'custom' }),
+      row('assumed', '70', { mode: 'assumed' }),
       row('partial', null),
       row('a', '100'),
       row('b', '110'),
     ]);
     expect(ranked.find((r) => r.isLowest)?.profileId).toBe('a');
     expect(ranked.find((r) => r.profileId === 'stale')?.eligibility).toBe('stale');
+    expect(ranked.find((r) => r.profileId === 'assumed')?.eligibility).toBe('assumed');
   });
 });
 
@@ -191,6 +205,15 @@ describe('snapshot validation', () => {
     const jpy: RateObservation = { ...s.rates[0], id: 'jpy', baseCurrency: 'JPY', rawValue: '85', rawBaseUnits: '100', normalizedQuotePerBaseUnit: '0.85' };
     expect(validateSnapshot({ ...s, rates: [...s.rates, jpy] })).toEqual([]);
     expect(validateSnapshot({ ...s, rates: [...s.rates, { ...jpy, normalizedQuotePerBaseUnit: '85' }] })).not.toEqual([]);
+  });
+  it('an assumed rate must carry a warning and cannot be the card rate', () => {
+    const s = demo as Snapshot;
+    const p = s.profiles.find((x) => x.rateType)!;
+    const quiet = { ...p, support: 'assumed' as const, rateType: 'bc_sell' as const, conditions: [] };
+    expect(validateSnapshot({ ...s, profiles: [quiet] }).some((e) => e.includes('needs a warning'))).toBe(true);
+    const warned = { ...quiet, conditions: [{ tone: 'warn' as const, text: { bn: 'x', en: 'x' } }] };
+    expect(validateSnapshot({ ...s, profiles: [warned] }).filter((e) => e.includes(p.id))).toEqual([]);
+    expect(validateSnapshot({ ...s, profiles: [{ ...warned, rateType: 'card_payment' }] }).some((e) => e.includes('not an assumption'))).toBe(true);
   });
   it('rejects a swapped direction', () => {
     const s = demo as Snapshot;

@@ -1,0 +1,355 @@
+---
+import Big from 'big.js';
+import { headlineSeries } from '../data/history';
+import { snapshot } from '../data/snapshot';
+import { formatDecimal, formatRate, localNumber } from '../domain/numbers';
+import { formatDate, translator, type MessageKey } from '../i18n';
+import type { Bank, Lang } from '../domain/types';
+
+interface Props {
+  bank: Bank;
+  lang: Lang;
+}
+const { bank, lang } = Astro.props;
+const t = translator(lang);
+const series = headlineSeries(bank.id);
+const points = series?.points ?? [];
+
+// ---- Chart geometry (viewBox units; the SVG scales to the container width) ----
+// Two layouts: a wide one, and a narrow one for phones so the labels keep their size.
+const values = points.map((p) => Number(p.value));
+const day = (d: string) => Date.parse(`${d}T00:00:00Z`) / 86_400_000;
+const shortDate = (d: string) =>
+  new Intl.DateTimeFormat(lang === 'bn' ? 'bn-BD' : 'en-GB', { day: 'numeric', month: 'short', timeZone: 'UTC' }).format(new Date(`${d}T00:00:00Z`));
+const STEPS = [0.01, 0.02, 0.05, 0.1, 0.2, 0.25, 0.5, 1, 2, 5, 10];
+
+function layout(W: number, H: number, M: { top: number; right: number; bottom: number; left: number }, maxTicks: number, midLabel: boolean) {
+  const plotW = W - M.left - M.right;
+  const plotH = H - M.top - M.bottom;
+  let lo = Math.min(...values);
+  let hi = Math.max(...values);
+  if (!(hi > lo)) {
+    lo -= 0.5;
+    hi += 0.5;
+  }
+  // Clean tick step: at most maxTicks intervals across the range.
+  const step = STEPS.find((s) => (hi - lo) / s <= maxTicks) ?? 10;
+  const yMin = Math.floor(lo / step) * step;
+  const yMax = Math.ceil(hi / step) * step;
+  const stepDp = String(step).split('.')[1]?.length ?? 0;
+  const ticks: number[] = [];
+  for (let v = yMin; v <= yMax + step / 2; v += step) ticks.push(Number(v.toFixed(4)));
+  const d0 = points.length ? day(points[0].date) : 0;
+  const d1 = points.length ? day(points[points.length - 1].date) : 1;
+  const x = (d: string) => M.left + (d1 === d0 ? plotW : ((day(d) - d0) / (d1 - d0)) * plotW);
+  const y = (v: number) => M.top + plotH - ((v - yMin) / (yMax - yMin || 1)) * plotH;
+  const last = points[points.length - 1];
+  const mid = midLabel && points.length > 2 ? points[Math.floor((points.length - 1) / 2)] : null;
+  return {
+    W,
+    H,
+    M,
+    plotW,
+    plotH,
+    ticks: ticks.map((v) => ({ y: y(v), label: localNumber(v.toFixed(stepDp), lang) })),
+    xlabels: [
+      { x: x(points[0]?.date ?? ''), label: points[0] ? shortDate(points[0].date) : '', anchor: 'start' },
+      ...(mid ? [{ x: x(mid.date), label: shortDate(mid.date), anchor: 'middle' }] : []),
+      { x: last ? x(last.date) : 0, label: last ? shortDate(last.date) : '', anchor: 'end' },
+    ],
+    path: points.map((p, i) => `${i ? 'L' : 'M'}${x(p.date).toFixed(1)},${y(Number(p.value)).toFixed(1)}`).join(''),
+    end: last ? { x: x(last.date), y: y(Number(last.value)) } : { x: 0, y: 0 },
+    // Hover layer: positions only; the labels are shared.
+    hover: points.map((p) => [Number(x(p.date).toFixed(1)), Number(y(Number(p.value)).toFixed(1))]),
+  };
+}
+
+const layouts =
+  points.length < 2
+    ? []
+    : [
+        { cls: 'wide', ...layout(640, 230, { top: 16, right: 76, bottom: 30, left: 56 }, 4, true) },
+        { cls: 'narrow', ...layout(300, 220, { top: 12, right: 66, bottom: 28, left: 42 }, 3, false) },
+      ];
+const last = points[points.length - 1];
+const labels = points.map((p) => ({ d: formatDate(p.date, lang), v: `৳ ${formatRate(p.value, lang)}` }));
+
+// Table: newest first, change against the previous sheet.
+const recent = points
+  .map((p, i) => {
+    const prev = points[i - 1];
+    let change: string | null = null;
+    let dir = 0;
+    if (prev) {
+      const diff = new Big(p.value).minus(prev.value);
+      dir = diff.cmp(0);
+      const dp = diff.abs().lt(0.01) && !diff.eq(0) ? 4 : 2;
+      change = diff.eq(0) ? '—' : `${diff.gt(0) ? '+' : '−'}${formatDecimal(diff.abs().toString(), lang, dp)}`;
+    }
+    return { ...p, change, dir };
+  })
+  .reverse()
+  .slice(0, 10);
+
+const seriesLabel = series ? t(`history.series.${series.rateType}` as MessageKey) : '';
+---
+
+<section class="section history" aria-labelledby={`hist-${bank.id}`}>
+  <h2 class="sec-h" id={`hist-${bank.id}`}>{t('banks.history')}</h2>
+  {
+    points.length < 2 ? (
+      <p class="muted">{t('banks.historyNone', { date: formatDate(points[0]?.date ?? snapshot.trackingSince, lang) })}</p>
+    ) : (
+      <>
+        <p class="chart-title">{seriesLabel}</p>
+        <p class="muted small">
+          {t('history.since', { n: localNumber(points.length, lang), date: formatDate(points[0].date, lang) })}
+        </p>
+        <div class="chart" data-labels={JSON.stringify(labels)}>
+          {layouts.map((L) => (
+            <svg
+              class={L.cls}
+              viewBox={`0 0 ${L.W} ${L.H}`}
+              role="img"
+              tabindex="0"
+              aria-label={`${seriesLabel}. ${t('history.chartHelp')}`}
+              data-points={JSON.stringify(L.hover)}
+            >
+              {L.ticks.map((tk) => (
+                <g class="tick">
+                  <line x1={L.M.left} x2={L.M.left + L.plotW} y1={tk.y} y2={tk.y} />
+                  <text x={L.M.left - 8} y={tk.y} dy="0.32em" text-anchor="end">
+                    {tk.label}
+                  </text>
+                </g>
+              ))}
+              <g class="xlab">
+                {L.xlabels.map((xl) => (
+                  <text x={xl.x} y={L.H - 8} text-anchor={xl.anchor}>
+                    {xl.label}
+                  </text>
+                ))}
+              </g>
+              <path class="line" d={L.path} />
+              <circle class="end" cx={L.end.x} cy={L.end.y} r="4" />
+              <text class="end-label" x={L.end.x + 10} y={L.end.y} dy="0.32em">
+                {formatRate(last.value, lang)}
+              </text>
+              <g class="hover" visibility="hidden" aria-hidden="true">
+                <line class="cross" y1={L.M.top} y2={L.M.top + L.plotH} />
+                <circle class="hover-dot" r="4" />
+              </g>
+              <rect class="hit" x={L.M.left} y={L.M.top} width={L.plotW} height={L.plotH} fill="transparent" />
+            </svg>
+          ))}
+          <div class="tip" hidden aria-hidden="true">
+            <strong class="tip-v"></strong>
+            <span class="tip-d"></span>
+          </div>
+        </div>
+
+        <table class="hist-table small">
+          <caption class="sr-only">{t('history.table')}</caption>
+          <thead>
+            <tr>
+              <th scope="col">{t('history.date')}</th>
+              <th scope="col" class="r">{seriesLabel.split(',')[0]}</th>
+              <th scope="col" class="r">{t('history.change')}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {recent.map((r) => (
+              <tr>
+                <th scope="row">{formatDate(r.date, lang)}</th>
+                <td class="r num">{formatRate(r.value, lang)}</td>
+                <td class={`r num ${r.dir > 0 ? 'up' : r.dir < 0 ? 'down' : 'muted'}`}>{r.change ?? '—'}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </>
+    )
+  }
+</section>
+
+<script>
+  // Crosshair + tooltip: snaps to the nearest sheet date; arrow keys move between dates.
+  // Each chart has a wide and a narrow SVG (only one is displayed); both share the tooltip.
+  type L = { d: string; v: string };
+  for (const chart of document.querySelectorAll<HTMLElement>('.history .chart')) {
+    const labels: L[] = JSON.parse(chart.dataset.labels || '[]');
+    const tip = chart.querySelector<HTMLElement>('.tip')!;
+    const tipV = tip.querySelector<HTMLElement>('.tip-v')!;
+    const tipD = tip.querySelector<HTMLElement>('.tip-d')!;
+    let idx = labels.length - 1;
+
+    for (const svg of chart.querySelectorAll<SVGSVGElement>('svg')) {
+      const pts: [number, number][] = JSON.parse(svg.dataset.points || '[]');
+      const hover = svg.querySelector<SVGGElement>('.hover')!;
+      const cross = svg.querySelector<SVGLineElement>('.cross')!;
+      const dot = svg.querySelector<SVGCircleElement>('.hover-dot')!;
+
+      const show = (i: number) => {
+        idx = Math.max(0, Math.min(pts.length - 1, i));
+        const [px, py] = pts[idx];
+        cross.setAttribute('x1', String(px));
+        cross.setAttribute('x2', String(px));
+        dot.setAttribute('cx', String(px));
+        dot.setAttribute('cy', String(py));
+        hover.setAttribute('visibility', 'visible');
+        tipV.textContent = labels[idx].v;
+        tipD.textContent = labels[idx].d;
+        tip.hidden = false;
+        const scale = svg.clientWidth / svg.viewBox.baseVal.width;
+        const sr = svg.getBoundingClientRect();
+        const cr = chart.getBoundingClientRect();
+        const left = sr.left - cr.left + px * scale;
+        tip.style.left = `${Math.min(Math.max(left, 64), chart.clientWidth - 64)}px`;
+        tip.style.top = `${sr.top - cr.top + py * scale}px`;
+      };
+      const hide = () => {
+        hover.setAttribute('visibility', 'hidden');
+        tip.hidden = true;
+      };
+      const nearest = (clientX: number) => {
+        const r = svg.getBoundingClientRect();
+        const vx = ((clientX - r.left) / r.width) * svg.viewBox.baseVal.width;
+        let best = 0;
+        for (let i = 1; i < pts.length; i++) if (Math.abs(pts[i][0] - vx) < Math.abs(pts[best][0] - vx)) best = i;
+        return best;
+      };
+      svg.addEventListener('pointermove', (e) => show(nearest(e.clientX)));
+      svg.addEventListener('pointerleave', () => {
+        if (document.activeElement !== svg) hide();
+      });
+      svg.addEventListener('focus', () => show(idx));
+      svg.addEventListener('blur', hide);
+      svg.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowLeft') show(idx - 1);
+        else if (e.key === 'ArrowRight') show(idx + 1);
+        else if (e.key === 'Home') show(0);
+        else if (e.key === 'End') show(pts.length - 1);
+        else return;
+        e.preventDefault();
+      });
+    }
+  }
+</script>
+
+<style>
+  .chart-title {
+    margin: 0;
+    font-weight: 600;
+  }
+  .chart {
+    position: relative;
+    margin: 12px 0 20px;
+    background: var(--surface);
+    border-radius: var(--r-lg);
+    padding: 16px 12px 8px;
+  }
+  .chart svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+    touch-action: pan-y;
+  }
+  .chart svg.narrow {
+    display: none;
+  }
+  @media (max-width: 520px) {
+    .chart svg.wide {
+      display: none;
+    }
+    .chart svg.narrow {
+      display: block;
+    }
+  }
+  .chart svg:focus-visible {
+    outline: 2px solid var(--accent-ink);
+    outline-offset: 4px;
+    border-radius: 6px;
+  }
+  .tick line {
+    stroke: var(--line);
+    stroke-width: 1;
+  }
+  .tick text,
+  .xlab text {
+    fill: var(--ink-3);
+    font-size: 12px;
+    font-variant-numeric: tabular-nums;
+  }
+  .line {
+    fill: none;
+    stroke: #e57a6a;
+    stroke-width: 2;
+    stroke-linejoin: round;
+    stroke-linecap: round;
+  }
+  .end,
+  .hover-dot {
+    fill: #e57a6a;
+    stroke: var(--surface);
+    stroke-width: 2;
+  }
+  .end-label {
+    fill: var(--ink);
+    font-size: 13px;
+    font-weight: 600;
+  }
+  .cross {
+    stroke: var(--ink-3);
+    stroke-width: 1;
+  }
+  .hit {
+    cursor: crosshair;
+  }
+  .tip {
+    position: absolute;
+    transform: translate(-50%, calc(-100% - 14px));
+    display: grid;
+    gap: 2px;
+    padding: 8px 12px;
+    border-radius: var(--r-sm);
+    background: var(--surface-3);
+    color: var(--ink-2);
+    font-size: 0.82rem;
+    line-height: 1.3;
+    white-space: nowrap;
+    pointer-events: none;
+  }
+  .tip[hidden] {
+    display: none;
+  }
+  .tip-v {
+    color: var(--ink);
+    font-size: 0.95rem;
+  }
+  .hist-table {
+    width: 100%;
+    max-width: 560px;
+    border-collapse: collapse;
+  }
+  .hist-table th,
+  .hist-table td {
+    padding: 8px 10px;
+    border-bottom: 1px solid var(--line);
+    text-align: left;
+    font-weight: 400;
+  }
+  .hist-table thead th {
+    color: var(--ink-3);
+    font-weight: 600;
+  }
+  .hist-table .r {
+    text-align: right;
+  }
+  .hist-table .up {
+    color: var(--bad);
+  }
+  .hist-table .down {
+    color: var(--good);
+  }
+</style>

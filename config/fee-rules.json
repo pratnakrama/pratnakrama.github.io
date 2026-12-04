@@ -158,5 +158,41 @@
       }
     ],
     "isFixture": false
+  },
+  {
+    "id": "mtb-debit-usd",
+    "version": "r1",
+    "profileIds": [
+      "mtb-visa-debit"
+    ],
+    "effectiveFrom": "2026-10-15",
+    "effectiveTo": null,
+    "reviewedAt": "2026-12-04",
+    "nextReviewDueAt": "2027-01-04",
+    "components": [
+      {
+        "id": "mtb-nonusd-markup",
+        "label": {
+          "bn": "মুদ্রা বদলের মার্কআপ (৩%, শুধু ডলার ছাড়া অন্য মুদ্রায়)",
+          "en": "Currency conversion markup (3% on non-USD only)"
+        },
+        "kind": "percentage",
+        "fraction": "0",
+        "basis": "converted_principal",
+        "includedInRate": false,
+        "taxTreatment": "not_applicable",
+        "vatFraction": null
+      }
+    ],
+    "transactionTax": null,
+    "evidence": [
+      {
+        "title": "MTB Schedule of Charges for Cards, effective 15 Oct 2026",
+        "url": "https://www.mutualtrustbank.com/wp-content/uploads/2026/11/Schedule-of-Charges-for-Cards-Effective-from-15th-October-2026v4.pdf",
+        "effectiveDate": "2026-10-15",
+        "note": "The 3% markup on debit card transactions applies only when the transaction currency is not USD. No card exchange rate is stated here or on the website; the calculator uses the homepage BC selling rate as a labelled assumption."
+      }
+    ],
+    "isFixture": false
   }
 ]

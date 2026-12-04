@@ -10,7 +10,7 @@ from typing import Callable
 
 from . import net
 from .adapters import brac, city, ebl, mtb, prime, ucb
-from .model import DIRECTION, ParsedSheet, ParseError
+from .model import DIRECTION, ParsedRate, ParsedSheet, ParseError
 from .validate import check_sheet
 
 DHAKA = timezone(timedelta(hours=6))
@@ -21,7 +21,7 @@ Fetch = Callable[[str], net.Fetched]
 @dataclass
 class Collected:
     bank_id: str
-    status: str  # successful | fetch_failed | parse_failed | quarantined
+    status: str  # successful | manual | fetch_failed | parse_failed | quarantined
     url: str
     title: str = ""
     sheet: ParsedSheet | None = None
@@ -149,6 +149,86 @@ COLLECTORS: dict[str, Callable[[Fetch], Collected]] = {
 }
 
 
+ADAPTERS = {"ebl": ebl, "city": city, "brac": brac, "mtb": mtb, "prime": prime, "ucb": ucb}
+
+
+def manual_entry(bank_id: str, effective_date: str, rates: dict[str, str], url: str, note: str) -> Collected:
+    """USD rates typed in by a maintainer from the bank's own document.
+
+    Used when a source can't be fetched or parsed automatically. The evidence URL must
+    be on an allow-listed bank host, and the values go through the same checks as a
+    collected sheet.
+    """
+    net.check_url(url)
+    unknown = set(rates) - set(DIRECTION)
+    if unknown:
+        raise ValueError(f"unknown rate type(s): {', '.join(sorted(unknown))}")
+    sheet = ParsedSheet(
+        effective_date=effective_date,
+        rates=[ParsedRate("USD", rt, "entered by hand", value) for rt, value in sorted(rates.items())],
+    )
+    digest = hashlib.sha256(json.dumps(["manual", effective_date, sorted(rates.items())]).encode()).hexdigest()
+    return Collected(
+        bank_id=bank_id,
+        status="manual",
+        url=url,
+        title=f"{bank_id.upper()} USD rates entered by hand, {effective_date}",
+        sheet=sheet,
+        sha256=digest,
+        evidence=f"Entered by hand from the bank's document at this address. {note}".strip(),
+        require_card=getattr(ADAPTERS[bank_id], "HAS_CARD_RATE", True),
+    )
+
+
+# Banks whose rate page lists past sheets (UCB, BRAC and the HTML pages keep only today's).
+BACKFILL = {"city": city, "prime": prime}
+
+
+@dataclass
+class Backfilled:
+    date: str
+    url: str
+    status: str  # added | skipped | fetch_failed | parse_failed | quarantined
+    rows: list[dict] = field(default_factory=list)
+    error: str = ""
+
+
+def backfill(bank_id: str, fetch: Fetch, have: set[str], today, since: str | None = None, pause=None) -> list[Backfilled]:
+    """Read past sheets listed on the bank's page into history rows.
+
+    Each sheet passes the same parser and checks as a live one (dated link must match the
+    date inside the document); anything that doesn't is reported and left out.
+    """
+    from . import history
+
+    adapter = BACKFILL[bank_id]
+    listing = adapter.discover_all(fetch(adapter.PAGE_URL).text())
+    out: list[Backfilled] = []
+    for found in sorted(listing, key=lambda f: f.date):
+        if found.date in have or (since and found.date < since):
+            continue
+        if pause:
+            pause()
+        url = found.url.replace(" ", "%20")
+        try:
+            pdf = fetch(found.url)
+        except Exception as e:
+            out.append(Backfilled(found.date, url, "fetch_failed", error=str(e)))
+            continue
+        try:
+            sheet = adapter.parse_sheet(net.pdf_text(pdf.body))
+        except (ParseError, ValueError) as e:
+            out.append(Backfilled(found.date, url, "parse_failed", error=str(e)))
+            continue
+        issues = check_sheet(sheet, today, expected_date=found.date, require_card=getattr(adapter, "HAS_CARD_RATE", True))
+        if issues:
+            out.append(Backfilled(found.date, url, "quarantined", error="; ".join(issues)))
+            continue
+        doc_id = f"{bank_id}-{sheet.effective_date}-{pdf.sha256[:8]}"
+        out.append(Backfilled(found.date, url, "added", rows=history.rows_from_sheet(bank_id, sheet, doc_id)))
+    return out
+
+
 def _iso(dt: datetime) -> str:
     return dt.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 
@@ -171,13 +251,13 @@ def build_snapshot(
     prev_rates = (previous or {}).get("rates", [])
 
     for res in results:
-        if res.sheet is not None and res.status == "successful":
+        if res.sheet is not None and res.status in ("successful", "manual"):
             issues = check_sheet(res.sheet, today, require_card=res.require_card)
             if issues:
                 res.status, res.error = "quarantined", "; ".join(issues)
 
         prev = prev_sources.get(res.bank_id)
-        if res.status == "successful" and res.sheet is not None:
+        if res.status in ("successful", "manual") and res.sheet is not None:
             sheet = res.sheet
             doc_id = f"{res.bank_id}-{sheet.effective_date}-{res.sha256[:8]}"
             unchanged = prev is not None and prev["id"] == doc_id
@@ -190,7 +270,7 @@ def build_snapshot(
                     "sourceEffectiveDate": sheet.effective_date,
                     "retrievedAt": prev["retrievedAt"] if unchanged else stamp,
                     "lastAttemptAt": stamp,
-                    "collectionStatus": "unchanged" if unchanged else "successful",
+                    "collectionStatus": "manual" if res.status == "manual" else "unchanged" if unchanged else "successful",
                     "staleAfterDays": STALE_AFTER_DAYS,
                     "evidenceNote": res.evidence,
                     "isFixture": False,

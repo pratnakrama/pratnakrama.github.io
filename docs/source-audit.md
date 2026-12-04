@@ -15,7 +15,7 @@ not modelled yet.
 | EBL | `ebl.com.bd/forexrate` widget | HTML table (server-rendered) | "All Card Related Payment" | None stated for USD; 3 % only on non-USD | Not stated by the bank | Visa and Mastercard debit supported (tax is the user's choice) |
 | City Bank | Daily rate sheet PDF, discovered from `citybankplc.com/exchange-rates` | Text PDF | "Card Settlement Rate — Payment Rate" | "Free" for USD; 3 % + VAT on non-USD | 15 % on some MCCs (bank FAQ) | Supported (tax is the user's choice, with the MCC list) |
 | BRAC Bank | Daily rate sheet PDF, linked from the homepage | Text PDF | "Card Settlement Rate\*\*\*" | None for USD; 3 % only on non-USD | Not stated by the bank | Visa and Mastercard debit supported (tax is the user's choice) |
-| MTB | Rate tables on the homepage `mutualtrustbank.com` | HTML tables (server-rendered) | None published | None for USD; 3 % only on non-USD | Not stated by the bank | Unsupported (no card rate) |
+| MTB | Rate tables on the homepage `mutualtrustbank.com` | HTML tables (server-rendered) | None published | None for USD; 3 % only on non-USD | Not stated by the bank | Assumed rate: BC selling stands in, labelled, never ranked |
 | Prime Bank | Daily rate sheet PDF, linked from `primebank.com.bd/exchange-rate` | Text PDF | None for debit cards (credit cards: BC selling) | None for USD; 3 % only on non-USD | Not stated by the bank | Unsupported (no debit card rate) |
 | UCB | Daily rate sheet PDF, file name built from the date, page `ucb.com.bd/rates/fx-interest-rates/` | Text PDF | "All Card Related Payment — Payment Rate" | 3 % on all international transactions + 15 % VAT on it | Not stated by the bank | Supported (tax is the user's choice) |
 
@@ -153,8 +153,11 @@ There is no card rate on the page or anywhere else found on the site.
 the 3 % markup on debit card transactions applies only when the transaction currency is
 not USD.
 
-**Status.** The MTB Visa debit profile is listed as unsupported. Using BC selling as a
-stand-in card rate would be a guess.
+**Status.** The MTB Visa debit profile is calculated with an **assumed** rate (support
+level `assumed`, decided 4 Dec 2026): MTB's BC selling rate stands in for the card rate it
+doesn't publish. The result carries an "Assumed rate" badge and a warning, the copied text
+says so, it is never marked verified and never ranked against other banks. If MTB ever
+publishes a card rate, switch the profile to `card_payment` and `supported`.
 
 ## Prime Bank PLC
 
@@ -224,3 +227,18 @@ shows the bank's MCC list.
   `config/fee-rules.json` with links and a review-due date.
 - Publication days: rate sheets are issued on banking days (Sunday–Thursday). A Thursday
   sheet is still the latest one on Saturday.
+
+## Past sheets (history)
+
+Checked on 4 Dec 2026 with `python -m tekax backfill`. Every past sheet went through the
+same parser and checks as a live one.
+
+| Bank | Past sheets available | In `data/history/rates.csv` |
+| --- | --- | --- |
+| City Bank | Listed on the exchange-rates page | 123 sheets, 8 Jun – 3 Dec 2026 (USD card rate 123.90–126.90) |
+| Prime Bank | Listed on the exchange-rate page | 28 sheets from 26 Oct 2026. The 24 Nov 2026 sheet was refused ("circular header missing") and is left out. |
+| UCB | Old dates in the URL return 404 | From 3 Dec 2026 |
+| BRAC Bank, EBL, MTB | Only the current sheet is published | From 3 Dec 2026 |
+
+Bank pages chart the card rate where the bank publishes one (City Bank), otherwise BC
+selling, and say which. A bank with fewer than two dates shows a note instead of a chart.

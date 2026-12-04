@@ -209,3 +209,19 @@ def test_ucb_sheet():
 def test_ucb_rejects_missing_card_section():
     with pytest.raises(ParseError, match="card"):
         ucb.parse_sheet(read("ucb-sheet-2026-12-03.txt").replace("All Card Related Payment", "Other"))
+
+
+def test_prime_discover_all_lists_each_date_once_newest_first():
+    html = (FIX / "prime-exchange-rate.html").read_text(encoding="utf-8")
+    sheets = prime.discover_all(html)
+    dates = [s.date for s in sheets]
+    assert dates == sorted(set(dates), reverse=True)
+    assert sheets[0] == prime.discover(html)
+
+
+def test_city_discover_all_lists_each_date_once_newest_first():
+    html = (FIX / "city-exchange-rates.html").read_text(encoding="utf-8")
+    sheets = city.discover_all(html)
+    dates = [s.date for s in sheets]
+    assert len(dates) > 1 and dates == sorted(set(dates), reverse=True)
+    assert sheets[0] == city.discover(html)

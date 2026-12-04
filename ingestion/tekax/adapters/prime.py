@@ -19,18 +19,29 @@ LINK = re.compile(
 )
 
 
-def discover(html: str) -> Discovered:
-    found = []
+def discover_all(html: str) -> list[Discovered]:
+    """Every rate sheet linked on the page, newest first, one per date.
+
+    The numeric prefix of the file name is an upload timestamp: a revised sheet for the
+    same day wins.
+    """
+    best: dict[str, tuple[int, Discovered]] = {}
     for m in LINK.finditer(html):
         try:
             d = make(m.group(3), m.group(4), m.group(5))
         except ValueError:
             continue
-        # The numeric prefix is an upload timestamp: a revised sheet for the same day wins.
-        found.append((d, int(m.group(2)), Discovered(url=m.group(1), date=d, title=f"Rate Sheet {m.group(3)} {m.group(4)} {m.group(5)}")))
-    if not found:
+        stamp = int(m.group(2))
+        if d not in best or stamp > best[d][0]:
+            best[d] = (stamp, Discovered(url=m.group(1), date=d, title=f"Rate Sheet {m.group(3)} {m.group(4)} {m.group(5)}"))
+    if not best:
         raise ParseError("Prime: no rate sheet link on the page")
-    return max(found, key=lambda x: (x[0], x[1]))[2]
+    return [best[d][1] for d in sorted(best, reverse=True)]
+
+
+def discover(html: str) -> Discovered:
+    """Newest sheet."""
+    return discover_all(html)[0]
 
 
 def _collapse(line: str) -> str:

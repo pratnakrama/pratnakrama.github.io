@@ -25,7 +25,7 @@ const t = translator(lang);
 
           <h2>ধাপে ধাপে</h2>
           <ol>
-            <li><strong>ডলার থেকে টাকা:</strong> ডলারের অঙ্ক × কার্ডের রেট। ব্যাংকের BC রেট মানেই কার্ডের রেট নয়। ব্যাংক কার্ডের রেট আলাদা করে লিখলে, বা নিজের কাগজে পরিষ্কার বললে, তবেই সেটা ব্যবহার করি।</li>
+            <li><strong>ডলার থেকে টাকা:</strong> ডলারের অঙ্ক × কার্ডের রেট। ব্যাংকের BC রেট মানেই কার্ডের রেট নয়। ব্যাংক কার্ডের রেট আলাদা করে লিখলে, বা নিজের কাগজে পরিষ্কার বললে, তবেই সেটা ব্যবহার করি। একটা ব্যতিক্রম: MTB কার্ডের কোনো রেট জানায় না, তাই সেখানে BC সেলিং রেট ধরে হিসাব করি, আর ফলাফলে পরিষ্কার লিখে দিই "আন্দাজি রেট"।</li>
             <li><strong>ফি আর মার্কআপ:</strong> প্রতিটা ফি কিসের ওপর, তা লেখা থাকে — যেমন "টাকার অঙ্কের ৩%"। ফি যদি রেটের মধ্যেই ধরা থাকে, আবার যোগ করি না।</li>
             <li><strong>ফির ওপর ভ্যাট:</strong> ফিতে ভ্যাট ধরা থাকলে আলাদা যোগ হয় না। ধরা না থাকলে ফির ওপর ভ্যাট যোগ হয়। কোনটা, জানা না থাকলে "জানা নেই" লিখি।</li>
             <li><strong>পুরো পেমেন্টের ওপর ভ্যাট:</strong> কিছু ধরনের দোকানে ব্যাংক পুরো টাকার ওপর আলাদা ভ্যাট কাটে। দোকানের নাম দেখে এটা বোঝা যায় না। তাই নিশ্চিত না হলে দুটো অঙ্ক দেখাই: ভ্যাট ছাড়া, আর ভ্যাটসহ।</li>
@@ -51,7 +51,7 @@ const t = translator(lang);
           <p>প্রতিটা রেটের পাশে ব্যাংকের শিটে লেখা তারিখ দেখাই। রেট কত দিনের পুরনো, তা আপনার ব্রাউজারে পাতা খোলার সময় হিসাব হয়। কয়েক দিনের বেশি পুরনো হলে "পুরনো" লিখে দিই। ব্যাংকের ছুটির দিনের পাকা তালিকা এখনো নেই, তাই কোনো রেট "একদম আজকের" বলে দাবি করি না।</p>
 
           <h2>তুলনা</h2>
-          <p>শুধু একই অঙ্ক, একই ধরনের পেমেন্ট আর একই শর্তের হিসাব পাশাপাশি রাখি। পুরনো রেট, অসম্পূর্ণ হিসাব বা আপনার নিজের দেওয়া রেট "সবচেয়ে কম" হতে পারে না। এক ব্যাংকের BC রেটকে আরেক ব্যাংকের কার্ডের মোট খরচের সঙ্গে মেলাই না।</p>
+          <p>শুধু একই অঙ্ক, একই ধরনের পেমেন্ট আর একই শর্তের হিসাব পাশাপাশি রাখি। পুরনো রেট, অসম্পূর্ণ হিসাব, আন্দাজি রেট বা আপনার নিজের দেওয়া রেট "সবচেয়ে কম" হতে পারে না। এক ব্যাংকের BC রেটকে আরেক ব্যাংকের কার্ডের মোট খরচের সঙ্গে মেলাই না।</p>
 
           <p><a href={href(lang, 'words/')}>{t('nav.words')}</a> · <a href={href(lang, 'sources/')}>{t('sources.title')}</a> · <a href={href(lang, 'status/')}>{t('status.title')}</a></p>
         </article>
@@ -64,7 +64,7 @@ const t = translator(lang);
 
           <h2>The steps</h2>
           <ol>
-            <li><strong>Conversion:</strong> the dollar amount × the rate that applies to the card. A bank's BC Selling rate is not automatically its card rate; we only use a card rate that the bank publishes separately or documents clearly.</li>
+            <li><strong>Conversion:</strong> the dollar amount × the rate that applies to the card. A bank's BC Selling rate is not automatically its card rate; we only use a card rate that the bank publishes separately or documents clearly. One exception: MTB publishes no card rate, so for MTB we use its BC Selling rate and label the result “Assumed rate”.</li>
             <li><strong>Fees:</strong> every fee has a basis, such as “2% of the converted BDT amount”. If a fee is already built into the rate, we don't add it again.</li>
             <li><strong>VAT on fees:</strong> if a fee already includes VAT, nothing more is added; if it excludes VAT, VAT is added on the fee. If we don't know which, we show “unknown”.</li>
             <li><strong>VAT on the transaction:</strong> for some transaction types a bank can charge separate VAT on the whole amount. A shop's name doesn't settle this. When it's uncertain, we show two conditional figures: without VAT and with VAT.</li>
@@ -90,7 +90,7 @@ With VAT:     ৳ 19,594.12 + ৳ 2,939.12 = ৳ 22,533.23</pre>
           <p>Each rate shows the date printed on the bank's document. The age is calculated in your browser when you view the page. Past a set number of days, it's marked “old”. We don't have a verified bank-holiday calendar yet, so we don't claim a rate is “current”.</p>
 
           <h2>Comparisons</h2>
-          <p>We only put estimates side by side when they share the same amount, payment type and assumptions. Old rates, partial estimates and your own custom rates can't be “lowest”. We never compare one bank's published BC rate with another bank's all-in card cost.</p>
+          <p>We only put estimates side by side when they share the same amount, payment type and assumptions. Old rates, partial estimates, assumed rates and your own custom rates can't be “lowest”. We never compare one bank's published BC rate with another bank's all-in card cost.</p>
 
           <p><a href={href(lang, 'words/')}>{t('nav.words')}</a> · <a href={href(lang, 'sources/')}>{t('sources.title')}</a> · <a href={href(lang, 'status/')}>{t('status.title')}</a></p>
         </article>

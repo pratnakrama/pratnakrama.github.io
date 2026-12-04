@@ -129,3 +129,31 @@ def test_fetch_refuses_other_hosts():
 def test_config_is_valid_json():
     for name in ("banks.json", "profiles.json", "fee-rules.json"):
         json.loads((CONFIG / name).read_text(encoding="utf-8"))
+
+
+def test_manual_entry_is_published_and_marked_manual():
+    res = collect.manual_entry(
+        "ebl", "2026-12-03", {"card_payment": "125.90", "bc_sell": "125.90", "tt_clean_buy": "124.90"},
+        "https://www.ebl.com.bd/forexrate", "Read from the rate widget.",
+    )
+    snap = collect.build_snapshot([res], CONFIG, None, NOW)
+    assert res.status == "manual"
+    (src,) = snap["sources"]
+    assert src["collectionStatus"] == "manual"
+    assert "entered by hand" in src["evidenceNote"].lower()
+    assert {r["rateType"]: r["normalizedQuotePerBaseUnit"] for r in snap["rates"]}["card_payment"] == "125.90"
+
+
+def test_manual_entry_goes_through_the_same_checks():
+    # A card rate far from BC selling is quarantined, exactly like a collected sheet.
+    res = collect.manual_entry("ebl", "2026-12-03", {"card_payment": "140.00", "bc_sell": "125.90"}, "https://www.ebl.com.bd/forexrate", "")
+    snap = collect.build_snapshot([res], CONFIG, None, NOW)
+    assert res.status == "quarantined"
+    assert snap["sources"] == [] and snap["rates"] == []
+
+
+def test_manual_entry_needs_a_bank_document_and_known_rate_types():
+    with pytest.raises(ValueError):
+        collect.manual_entry("ebl", "2026-12-03", {"card_payment": "125.90"}, "https://example.com/rates", "")
+    with pytest.raises(ValueError):
+        collect.manual_entry("ebl", "2026-12-03", {"card": "125.90"}, "https://www.ebl.com.bd/forexrate", "")

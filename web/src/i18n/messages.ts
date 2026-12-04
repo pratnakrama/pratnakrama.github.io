@@ -93,6 +93,7 @@ const bn = {
   'result.rate': 'রেট',
   'result.rate.published': 'ব্যাংকের কার্ড রেট',
   'result.rate.custom': 'আপনার দেওয়া রেট',
+  'result.rate.assumed': 'আন্দাজে ধরা: {type}',
   'result.sourceDate': 'রেটের তারিখ',
   'result.lastCheck': 'শেষ দেখা হয়েছে',
   'result.rule': 'ফির নিয়ম',
@@ -111,6 +112,7 @@ const bn = {
   'result.badge.stale': 'পুরনো তথ্য',
   'result.badge.verified': 'ব্যাংকের তথ্য',
   'result.badge.hypothetical': 'কাল্পনিক রেট',
+  'result.badge.assumed': 'আন্দাজি রেট',
   'result.empty.title': 'কত ডলার, লিখুন',
   'result.empty.body': 'ডলারের অঙ্ক লিখে কার্ড বেছে নিন। কত টাকা কাটবে, এখানে লাইন ধরে দেখাব।',
   'result.unsupported.title': 'এই কার্ডের হিসাব এখনো নেই',
@@ -130,6 +132,7 @@ const bn = {
   'compare.partial': 'অসম্পূর্ণ, তুলনায় নেই',
   'compare.stale': 'পুরনো রেট, তুলনায় নেই',
   'compare.custom': 'আপনার হিসাব, তুলনায় নেই',
+  'compare.assumed': 'আন্দাজি রেট, তুলনায় নেই',
   'compare.unsupported': 'হিসাব নেই',
   'compare.needTwo': 'কোনটা সবচেয়ে কম, বলতে হলে অন্তত দুটো পুরো আর নতুন হিসাব লাগে।',
 
@@ -163,11 +166,13 @@ const bn = {
 
   'collection.successful': 'নেওয়া হয়েছে',
   'collection.unchanged': 'দেখা হয়েছে, বদলায়নি',
+  'collection.manual': 'হাতে বসানো',
   'collection.fetch_failed': 'পাওয়া যায়নি',
   'collection.parse_failed': 'পড়া যায়নি',
   'collection.quarantined': 'আটকে রাখা হয়েছে, দেখা বাকি',
 
   'support.supported': 'হিসাব করা যায়',
+  'support.assumed': 'আন্দাজি রেট',
   'support.partial': 'আংশিক',
   'support.unsupported': 'হিসাব নেই',
 
@@ -185,6 +190,13 @@ const bn = {
   'banks.feeEvidence': 'ফির নিয়ম কোথা থেকে',
   'banks.history': 'আগের রেট',
   'banks.historyNone': 'আমরা {date} থেকে রেট রাখা শুরু করেছি। চার্ট দেখানোর মতো তথ্য এখনো জমেনি।',
+  'history.series.card_payment': 'কার্ড পেমেন্টের রেট, ১ ডলারে কত টাকা',
+  'history.series.bc_sell': 'ব্যাংক ডলার বেচে (BC), ১ ডলারে কত টাকা',
+  'history.since': '{date} থেকে {n}টি রেট শিট',
+  'history.chartHelp': 'বাম-ডান তীর চিহ্ন দিয়ে এক দিন থেকে আরেক দিনে যান।',
+  'history.table': 'শেষ কয়েকটি রেট শিট',
+  'history.date': 'তারিখ',
+  'history.change': 'আগের শিটের চেয়ে',
 
   'sources.title': 'তথ্যের উৎস',
   'sources.intro': 'প্রতিটা রেট ব্যাংকের কোন কাগজ থেকে নেওয়া, সেটা কোন তারিখের, আর আমরা শেষ কবে দেখেছি।',
@@ -344,6 +356,7 @@ const en: Record<MessageKey, string> = {
   'result.rate': 'Rate',
   'result.rate.published': 'Published card rate',
   'result.rate.custom': 'Your rate',
+  'result.rate.assumed': 'Assumed: {type}',
   'result.sourceDate': 'Rate date',
   'result.lastCheck': 'Last checked',
   'result.rule': 'Fee rule',
@@ -362,6 +375,7 @@ const en: Record<MessageKey, string> = {
   'result.badge.stale': 'Old data',
   'result.badge.verified': 'Verified source',
   'result.badge.hypothetical': 'Hypothetical rate',
+  'result.badge.assumed': 'Assumed rate',
   'result.empty.title': 'Enter an amount',
   'result.empty.body': "Enter the dollar amount and pick a card. The BDT breakdown shows here, line by line.",
   'result.unsupported.title': "This card isn't verified yet",
@@ -381,6 +395,7 @@ const en: Record<MessageKey, string> = {
   'compare.partial': 'Partial — not ranked',
   'compare.stale': 'Old rate — not ranked',
   'compare.custom': 'Custom — not ranked',
+  'compare.assumed': 'Assumed rate — not ranked',
   'compare.unsupported': 'Not verified',
   'compare.needTwo': 'Naming the lowest cost needs at least two complete, current estimates.',
 
@@ -414,11 +429,13 @@ const en: Record<MessageKey, string> = {
 
   'collection.successful': 'Collected',
   'collection.unchanged': 'Checked, unchanged',
+  'collection.manual': 'Entered by hand',
   'collection.fetch_failed': 'Collection failed',
   'collection.parse_failed': "Couldn't read",
   'collection.quarantined': 'Awaiting review',
 
   'support.supported': 'Can calculate',
+  'support.assumed': 'Assumed rate',
   'support.partial': 'Partial',
   'support.unsupported': 'Not verified',
 
@@ -436,6 +453,13 @@ const en: Record<MessageKey, string> = {
   'banks.feeEvidence': 'Where the fee rule comes from',
   'banks.history': 'History',
   'banks.historyNone': "We started collecting rates on {date}. There isn't enough data for a chart yet.",
+  'history.series.card_payment': 'Card payment rate, BDT per USD',
+  'history.series.bc_sell': 'BC selling rate, BDT per USD',
+  'history.since': '{n} rate sheets since {date}',
+  'history.chartHelp': 'Use the left and right arrow keys to move between days.',
+  'history.table': 'Most recent rate sheets',
+  'history.date': 'Date',
+  'history.change': 'Change',
 
   'sources.title': 'Sources and evidence',
   'sources.intro': 'Which published document each rate came from, its date, and when we last checked.',

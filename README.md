@@ -6,8 +6,9 @@ payment, shows every fee and tax line separately, and marks what it doesn't know
 > **Status: first real data.** The deployed site uses published rates collected from six
 > banks — EBL, City Bank, BRAC Bank, MTB, Prime Bank and UCB (`data/manifests/latest.json`) —
 > and hand-reviewed fee rules (`config/fee-rules.json`). Coverage: USD purchases on one debit
-> card per bank; MTB and Prime debit cards are listed but not calculated because neither
-> bank publishes a debit card rate. See
+> card per bank. Neither MTB nor Prime publishes a debit card rate: MTB is calculated with its
+> BC selling rate, labelled as an assumption and never ranked; Prime is listed but not
+> calculated. See
 > `docs/source-audit.md` for what each number rests on and what is still open.
 
 ## Quick start
@@ -39,8 +40,9 @@ web/                 Astro site (React islands for the calculator and tools)
 ingestion/           Python collector (python -m tekax collect) and its tests
 config/              Banks, card profiles and hand-reviewed fee rules
 data/manifests/      latest.json: the verified snapshot the site is built from
+data/history/        rates.csv: every sheet's rates by date (append-only), charted on bank pages
 fixtures/demo/       Synthetic snapshot used by the default dev build
-docs/                Plan, decisions, source audit
+docs/                Plan, decisions, source audit, operations runbook
 .github/workflows/   CI and GitHub Pages deployment
 ```
 
@@ -65,6 +67,8 @@ cd ingestion
 ..\.venv\Scripts\python -m pytest -q          # parser tests on saved bank documents
 ..\.venv\Scripts\python -m tekax collect      # fetch, validate, write data/manifests/latest.json
 ..\.venv\Scripts\python -m tekax refresh      # re-read config/ into the snapshot, keep collected rates (no fetching)
+..\.venv\Scripts\python -m tekax manual ...   # publish USD rates typed in from a bank's document
+..\.venv\Scripts\python -m tekax backfill     # add past City and Prime sheets to the history
 ```
 
 - Each bank's document is fetched (only from an allow-list of bank hosts), parsed, and checked
@@ -73,6 +77,10 @@ cd ingestion
 - If a bank fails, its last good values are kept with their original date and the site shows
   them as stale. The command exits with code 2 so the scheduled job is flagged.
 - Fetched documents are kept in `work/raw/` (git-ignored; uploaded as a workflow artifact in CI).
+- Every run also appends to `data/history/rates.csv` (one row per sheet date, bank, currency
+  and rate type; a revised sheet replaces its day, nothing is deleted).
+- What to do when a bank fails, manual entries, and undoing a bad publish:
+  [`docs/operations.md`](docs/operations.md).
 - Fee rules are **not** collected automatically. When a bank changes its schedule of charges,
   edit `config/fee-rules.json`, bump `version`, and update `reviewedAt`/`nextReviewDueAt`.
 
@@ -92,7 +100,7 @@ build step:
 | `ucb.svg` | `ucb.com.bd` app icon `android-icon-192x192.png` |
 | `net-visa.svg` | Wikimedia Commons, "Visa Inc. logo (2021–present).svg", recoloured white |
 | `net-mastercard.svg` | Wikimedia Commons, "Mastercard 2019 logo.svg" |
-| `net-amex.svg` | Wikimedia Commons, "American Express logo (2018).svg" |
+| `net-amex.svg` | Short "AM EX" box logo supplied by the project owner, traced |
 
 Raster sources were cut to the symbol, turned into a black-and-white mask, traced with
 potrace and cleaned with svgo. To replace one, keep it a single white fill on a

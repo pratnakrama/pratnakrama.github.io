@@ -52,6 +52,8 @@ export function CardPicker({ lang, snapshot, uid, profileId, onChange }: Props) 
     if (p) onChange(p.id);
   };
 
+  const onlyAssumed = (bankId: string) =>
+    profiles.filter((p) => p.bankId === bankId && p.support !== 'unsupported').every((p) => p.support === 'assumed');
   const onlyUnsupported = (bankId: string) => !profiles.some((p) => p.bankId === bankId && p.support !== 'unsupported');
   const typeSupported = (c: CardType) => ofBank.some((p) => p.network === current.network && p.cardType === c && p.support !== 'unsupported');
 
@@ -66,7 +68,11 @@ export function CardPicker({ lang, snapshot, uid, profileId, onChange }: Props) 
               <span className="tile-face">
                 {b.logo ? <img className="tile-logo" src={asset(b.logo)} alt="" height={34} /> : <span className="tile-logo" />}
                 <span className="tile-name">{b.label[lang]}</span>
-                {onlyUnsupported(b.id) && <span className="tile-note">{t('support.unsupported')}</span>}
+                {onlyUnsupported(b.id) ? (
+                  <span className="tile-note">{t('support.unsupported')}</span>
+                ) : (
+                  onlyAssumed(b.id) && <span className="tile-note tile-note-warn">{t('support.assumed')}</span>
+                )}
               </span>
             </label>
           ))}

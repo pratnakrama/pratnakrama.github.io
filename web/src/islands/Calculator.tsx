@@ -147,8 +147,9 @@ export default function Calculator({ lang, snapshot }: Props) {
     lines.push(`${t('brand')} — ${t('result.badge.estimate')}`);
     if (result.mode === 'fixture') lines.push(`[${t('demo.stamp')}] ${t('demo.banner')}`);
     if (result.mode === 'custom') lines.push(`[${t('result.badge.custom')}]`);
+    if (result.mode === 'assumed') lines.push(`[${t('result.badge.assumed')}]`);
     if (result.amount && profile) lines.push(`USD ${formatDecimal(result.amount, lang)} · ${profile.name[lang]}`);
-    if (result.rate) lines.push(`${t('result.rate')}: ${formatRate(result.rate.value, lang)} ${t('common.perUsd')} (${t(result.rate.origin === 'custom' ? 'result.rate.custom' : 'result.rate.published')})`);
+    if (result.rate) lines.push(`${t('result.rate')}: ${formatRate(result.rate.value, lang)} ${t('common.perUsd')} (${rateOrigin(result.rate.origin)})`);
     for (const l of result.lines) {
       lines.push(`  ${lineLabel(l)}: ${l.amount === null ? lineStatusText(l.status) : money(l.amount)}${l.status === 'conditional' ? ` (${t('result.line.conditional')})` : ''}`);
     }
@@ -166,6 +167,12 @@ export default function Calculator({ lang, snapshot }: Props) {
       setCopied(true);
       window.setTimeout(() => setCopied(false), 1800);
     });
+  }
+
+  function rateOrigin(origin: NonNullable<CalcResult['rate']>['origin']): string {
+    if (origin === 'custom') return t('result.rate.custom');
+    if (origin === 'assumed' && profile?.rateType) return t('result.rate.assumed', { type: t(`rateType.${profile.rateType}` as MessageKey) });
+    return t('result.rate.published');
   }
 
   // "International markup" → "VAT on international markup"; acronyms such as "EBL markup" stay as they are.
@@ -357,6 +364,7 @@ export default function Calculator({ lang, snapshot }: Props) {
                           {row.eligibility === 'eligible' && !row.isLowest && row.diff && new Big(row.diff).gt(0) && <span className="small muted">{t('compare.more', { amount: formatDecimal(row.diff, lang) })}</span>}
                           {row.eligibility === 'partial' && <span className="badge badge-amber">{t('compare.partial')}</span>}
                           {row.eligibility === 'stale' && <span className="badge badge-red">{t('compare.stale')}</span>}
+                          {row.eligibility === 'assumed' && <span className="badge badge-amber">{t('compare.assumed')}</span>}
                           {row.eligibility === 'unsupported' && <span className="badge badge-plain">{t('compare.unsupported')}</span>}
                         </td>
                       </tr>
@@ -465,6 +473,11 @@ export default function Calculator({ lang, snapshot }: Props) {
               <Icon name="pencil" /> {t('result.badge.custom')}
             </span>
           )}
+          {result.mode === 'assumed' && (
+            <span className="badge badge-amber">
+              <Icon name="alertTriangle" /> {t('result.badge.assumed')}
+            </span>
+          )}
           {result.mode === 'fixture' && result.rate?.origin === 'published' && (
             <span className="badge badge-amber">
               <Icon name="alertTriangle" /> {t('result.badge.hypothetical')}
@@ -558,7 +571,7 @@ export default function Calculator({ lang, snapshot }: Props) {
             <div>
               <dt>{t('result.rate')}</dt>
               <dd>
-                <span className="num">{formatRate(result.rate.value, lang)}</span> {t('common.perUsd')} · {t(result.rate.origin === 'custom' ? 'result.rate.custom' : 'result.rate.published')}
+                <span className="num">{formatRate(result.rate.value, lang)}</span> {t('common.perUsd')} · {rateOrigin(result.rate.origin)}
               </dd>
             </div>
           )}

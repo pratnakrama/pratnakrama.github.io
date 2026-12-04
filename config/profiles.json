@@ -291,15 +291,15 @@
     "transactionCurrencies": [
       "USD"
     ],
-    "support": "unsupported",
-    "rateType": null,
-    "feeRuleId": null,
+    "support": "assumed",
+    "rateType": "bc_sell",
+    "feeRuleId": "mtb-debit-usd",
     "conditions": [
       {
         "tone": "warn",
         "text": {
-          "bn": "MTB কার্ডের জন্য আলাদা কোনো রেট প্রকাশ করে না, তাই এই কার্ডের হিসাব দেখাচ্ছি না। BC রেট দিয়ে আন্দাজ করলে ভুল হতে পারে।",
-          "en": "MTB doesn't publish a card rate, so we don't calculate this card. Guessing with the BC rate could be wrong."
+          "bn": "MTB কার্ডের জন্য আলাদা কোনো রেট জানায় না। তাই এখানে MTB-র BC সেলিং রেট (ব্যাংক ডলার বেচে) ধরে হিসাব করেছি। এটা আমাদের আন্দাজ: ব্যাংক আসলে অন্য রেট ধরলে খরচ কম-বেশি হবে।",
+          "en": "MTB doesn't publish a card rate, so we use its BC selling rate instead. This is our assumption: if the bank uses a different rate, the real charge will be different."
         }
       },
       {
@@ -307,6 +307,14 @@
         "text": {
           "bn": "ডলারে কিনলে মার্কআপ নেই (৩% শুধু অন্য মুদ্রায়)।",
           "en": "No markup on USD (3% applies only to other currencies)."
+        }
+      },
+      {
+        "tone": "warn",
+        "topic": "tx_tax",
+        "text": {
+          "bn": "বিদেশি অনলাইন সেবায় (বিজ্ঞাপন, সাবস্ক্রিপশন, স্ট্রিমিং) পুরো পেমেন্টের ওপর ভ্যাট কাটে কি না, MTB কিছু জানায়নি। তাই নিচে আপনাকে বেছে নিতে বলছি।",
+          "en": "MTB hasn't said whether VAT is charged on the whole payment for foreign online services (ads, subscriptions, streaming), so we ask you below."
         }
       }
     ],

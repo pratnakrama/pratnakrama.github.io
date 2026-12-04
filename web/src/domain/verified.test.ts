@@ -25,7 +25,7 @@ describe.skipIf(!existsSync(path))('verified snapshot (data/manifests/latest.jso
       // (the calculator shows "unavailable"), but a rule must always exist.
       expect(rule, p.id).not.toBeNull();
       expect(rule!.evidence.length, p.id).toBeGreaterThan(0);
-      if (rate) expect(rate.rateType).toBe('card_payment');
+      if (rate) expect(rate.rateType).toBe(p.support === 'assumed' ? p.rateType : 'card_payment');
     }
   });
 
@@ -50,7 +50,7 @@ describe.skipIf(!existsSync(path))('verified snapshot (data/manifests/latest.jso
         amountKind: 'final',
         taxChoice: 'does_not_apply',
       });
-      expect(r.mode, p.id).toBe('verified');
+      expect(r.mode, p.id).toBe(p.support === 'assumed' ? 'assumed' : 'verified');
       expect(r.status, p.id).toBe('complete');
       expect(new Big(r.total!).toFixed(2), p.id).toBe(expected.toFixed(2));
     }

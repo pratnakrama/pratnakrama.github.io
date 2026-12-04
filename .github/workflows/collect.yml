@@ -59,7 +59,7 @@ jobs:
       - name: Commit snapshot
         id: commit
         run: |
-          git add data/manifests/latest.json
+          git add data/manifests/latest.json data/history/rates.csv
           if git diff --cached --quiet; then
             echo "changed=false" >> "$GITHUB_OUTPUT"
             exit 0

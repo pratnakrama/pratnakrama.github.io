@@ -46,6 +46,11 @@ export function validateSnapshot(s: Snapshot): string[] {
       errors.push(`profile ${p.id}: supported profile needs a rate type and fee rule`);
     }
     if (p.feeRuleId && !ruleIds.has(p.feeRuleId)) errors.push(`profile ${p.id}: unknown fee rule`);
+    if (p.support === 'assumed') {
+      // A stand-in rate must be said out loud: a warning that isn't about the VAT question.
+      if (!p.conditions.some((c) => c.tone === 'warn' && !c.topic)) errors.push(`profile ${p.id}: assumed rate needs a warning`);
+      if (p.rateType === 'card_payment') errors.push(`profile ${p.id}: a published card rate is not an assumption`);
+    }
   }
   for (const rule of s.feeRules) {
     unique(rule.id);

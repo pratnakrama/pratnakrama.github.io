@@ -7,7 +7,7 @@ export interface CompareRow {
   stale: boolean;
 }
 
-export type Eligibility = 'eligible' | 'partial' | 'stale' | 'custom' | 'unsupported';
+export type Eligibility = 'eligible' | 'partial' | 'stale' | 'custom' | 'assumed' | 'unsupported';
 
 export interface RankedRow extends CompareRow {
   eligibility: Eligibility;
@@ -20,6 +20,7 @@ function eligibility(row: CompareRow): Eligibility {
   const r = row.result;
   if (r.status === 'unsupported' || r.status === 'unavailable') return 'unsupported';
   if (r.mode === 'custom') return 'custom';
+  if (r.mode === 'assumed') return 'assumed';
   if (row.stale) return 'stale';
   if (r.status !== 'complete' || r.total === null) return 'partial';
   return 'eligible';
@@ -29,7 +30,7 @@ function eligibility(row: CompareRow): Eligibility {
  * Rank outgoing-payment estimates by total BDT cost. All rows share the same
  * amount, intent and user-selected assumptions because they are computed from
  * one input set. A "lowest" designation needs at least two eligible rows;
- * stale, customized and incomplete rows stay visible but cannot win.
+ * stale, customized, assumed-rate and incomplete rows stay visible but cannot win.
  */
 export function rankRows(rows: CompareRow[]): RankedRow[] {
   const withElig = rows.map((r) => ({ ...r, eligibility: eligibility(r) }));

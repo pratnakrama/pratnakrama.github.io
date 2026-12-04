@@ -43,6 +43,8 @@ export interface SourceDocument {
 export type CollectionStatus =
   | 'successful'
   | 'unchanged'
+  /** Typed in by a maintainer from the bank's own document. */
+  | 'manual'
   | 'fetch_failed'
   | 'parse_failed'
   | 'quarantined';
@@ -77,7 +79,11 @@ export interface RateObservation {
   isFixture: boolean;
 }
 
-export type ProductSupport = 'supported' | 'partial' | 'unsupported';
+/**
+ * "assumed": the bank states no card rate, so another of its published rates stands in
+ * (the profile's rateType). Always labelled, never "verified", never ranked.
+ */
+export type ProductSupport = 'supported' | 'assumed' | 'partial' | 'unsupported';
 
 export interface CardProfile {
   id: string;

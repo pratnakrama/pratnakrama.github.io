@@ -1,8 +1,8 @@
 {
-  "id": "v-2026-12-04-a6fbd97c",
+  "id": "v-2026-12-04-94a2ce19",
   "schemaVersion": 1,
   "mode": "verified",
-  "generatedAt": "2026-12-04T05:51:00Z",
+  "generatedAt": "2026-12-04T05:48:44Z",
   "trackingSince": "2026-12-04",
   "banks": [
     {
@@ -110,7 +110,7 @@
       "title": "EBL exchange rate table, 2026-12-03",
       "sourceEffectiveDate": "2026-12-03",
       "retrievedAt": "2026-12-04T00:37:13Z",
-      "lastAttemptAt": "2026-12-04T05:51:00Z",
+      "lastAttemptAt": "2026-12-04T01:00:51Z",
       "collectionStatus": "unchanged",
       "staleAfterDays": 4,
       "evidenceNote": "Read from the \"Currency Exchange Rate\" table in the page's HTML: \"All Card Related Payment: USD 1 = 125.90\".",
@@ -123,7 +123,7 @@
       "title": "City Bank daily exchange rate sheet, 2026-12-03 (circular TD/FER/2026/225)",
       "sourceEffectiveDate": "2026-12-03",
       "retrievedAt": "2026-12-04T00:37:13Z",
-      "lastAttemptAt": "2026-12-04T05:51:00Z",
+      "lastAttemptAt": "2026-12-04T01:00:51Z",
       "collectionStatus": "unchanged",
       "staleAfterDays": 4,
       "evidenceNote": "Text PDF linked as \"Daily Exchange Rate Sheet 03-12-2026\". USD card rate 125.70 from \"Card Settlement Rate — Payment Rate\". SHA-256 29641026fdd35370… Card refund rate 125.70.",
@@ -136,7 +136,7 @@
       "title": "BRAC Bank daily exchange rate sheet, 2026-12-03 (SL 221/2026 11:11:09 AM)",
       "sourceEffectiveDate": "2026-12-03",
       "retrievedAt": "2026-12-04T00:37:13Z",
-      "lastAttemptAt": "2026-12-04T05:51:00Z",
+      "lastAttemptAt": "2026-12-04T01:00:51Z",
       "collectionStatus": "unchanged",
       "staleAfterDays": 4,
       "evidenceNote": "Text PDF linked as \"Daily exchange rate as on 2026-12-03\". USD card rate 125.9200 from \"Card Settlement Rate*** — USD/BDT\". SHA-256 961098be09dc404b…",
@@ -149,7 +149,7 @@
       "title": "MTB exchange rate tables on the homepage, 2026-12-03",
       "sourceEffectiveDate": "2026-12-03",
       "retrievedAt": "2026-12-04T00:52:02Z",
-      "lastAttemptAt": "2026-12-04T05:51:00Z",
+      "lastAttemptAt": "2026-12-04T01:00:51Z",
       "collectionStatus": "unchanged",
       "staleAfterDays": 4,
       "evidenceNote": "Read from the \"Exchange Rates\" tables on the homepage (TT buying, BC selling, cash). MTB publishes no card rate.",
@@ -162,7 +162,7 @@
       "title": "Prime Bank daily exchange rate sheet, 2026-12-03 (circular 222/2026)",
       "sourceEffectiveDate": "2026-12-03",
       "retrievedAt": "2026-12-04T00:52:02Z",
-      "lastAttemptAt": "2026-12-04T05:51:00Z",
+      "lastAttemptAt": "2026-12-04T01:00:51Z",
       "collectionStatus": "unchanged",
       "staleAfterDays": 4,
       "evidenceNote": "Text PDF linked as \"Rate Sheet 03 Dec 2026\". No separate card rate on this sheet. SHA-256 564fa258293efa15… The sheet says credit card settlement uses the BC selling rate.",
@@ -175,8 +175,8 @@
       "title": "UCB daily exchange rate sheet, 2026-12-03 (circular 2026/233)",
       "sourceEffectiveDate": "2026-12-03",
       "retrievedAt": "2026-12-04T00:52:02Z",
-      "lastAttemptAt": "2026-12-04T05:51:00Z",
-      "collectionStatus": "fetch_failed",
+      "lastAttemptAt": "2026-12-04T01:00:51Z",
+      "collectionStatus": "unchanged",
       "staleAfterDays": 4,
       "evidenceNote": "Text PDF linked as \"Exchange Rates 2026-12-03\". USD card rate 125.9500 from \"All Card Related Payment — Payment Rate\". SHA-256 ace8171635a0da38… Card refund rate 124.9500.",
       "isFixture": false
@@ -1661,15 +1661,15 @@
       "transactionCurrencies": [
         "USD"
       ],
-      "support": "unsupported",
-      "rateType": null,
-      "feeRuleId": null,
+      "support": "assumed",
+      "rateType": "bc_sell",
+      "feeRuleId": "mtb-debit-usd",
       "conditions": [
         {
           "tone": "warn",
           "text": {
-            "bn": "MTB কার্ডের জন্য আলাদা কোনো রেট প্রকাশ করে না, তাই এই কার্ডের হিসাব দেখাচ্ছি না। BC রেট দিয়ে আন্দাজ করলে ভুল হতে পারে।",
-            "en": "MTB doesn't publish a card rate, so we don't calculate this card. Guessing with the BC rate could be wrong."
+            "bn": "MTB কার্ডের জন্য আলাদা কোনো রেট জানায় না। তাই এখানে MTB-র BC সেলিং রেট (ব্যাংক ডলার বেচে) ধরে হিসাব করেছি। এটা আমাদের আন্দাজ: ব্যাংক আসলে অন্য রেট ধরলে খরচ কম-বেশি হবে।",
+            "en": "MTB doesn't publish a card rate, so we use its BC selling rate instead. This is our assumption: if the bank uses a different rate, the real charge will be different."
           }
         },
         {
@@ -1677,6 +1677,14 @@
           "text": {
             "bn": "ডলারে কিনলে মার্কআপ নেই (৩% শুধু অন্য মুদ্রায়)।",
             "en": "No markup on USD (3% applies only to other currencies)."
+          }
+        },
+        {
+          "tone": "warn",
+          "topic": "tx_tax",
+          "text": {
+            "bn": "বিদেশি অনলাইন সেবায় (বিজ্ঞাপন, সাবস্ক্রিপশন, স্ট্রিমিং) পুরো পেমেন্টের ওপর ভ্যাট কাটে কি না, MTB কিছু জানায়নি। তাই নিচে আপনাকে বেছে নিতে বলছি।",
+            "en": "MTB hasn't said whether VAT is charged on the whole payment for foreign online services (ads, subscriptions, streaming), so we ask you below."
           }
         }
       ],
@@ -1874,6 +1882,42 @@
           "url": "https://www.ucb.com.bd/reports/schedule-of-charges/ucb-plc-conventional-soc-may2026.pdf",
           "effectiveDate": "2026-05-11",
           "note": "ATM / Debit Card section: \"Mark-up Fee for International Transaction 3%\" (not limited to non-USD, unlike EBL, City, BRAC, MTB and Prime). General note: \"VAT is applicable @ 15% on all Fees, Charges & Commissions\"; items that already include VAT say so, and this one doesn't."
+        }
+      ],
+      "isFixture": false
+    },
+    {
+      "id": "mtb-debit-usd",
+      "version": "r1",
+      "profileIds": [
+        "mtb-visa-debit"
+      ],
+      "effectiveFrom": "2026-10-15",
+      "effectiveTo": null,
+      "reviewedAt": "2026-12-04",
+      "nextReviewDueAt": "2027-01-04",
+      "components": [
+        {
+          "id": "mtb-nonusd-markup",
+          "label": {
+            "bn": "মুদ্রা বদলের মার্কআপ (৩%, শুধু ডলার ছাড়া অন্য মুদ্রায়)",
+            "en": "Currency conversion markup (3% on non-USD only)"
+          },
+          "kind": "percentage",
+          "fraction": "0",
+          "basis": "converted_principal",
+          "includedInRate": false,
+          "taxTreatment": "not_applicable",
+          "vatFraction": null
+        }
+      ],
+      "transactionTax": null,
+      "evidence": [
+        {
+          "title": "MTB Schedule of Charges for Cards, effective 15 Oct 2026",
+          "url": "https://www.mutualtrustbank.com/wp-content/uploads/2026/11/Schedule-of-Charges-for-Cards-Effective-from-15th-October-2026v4.pdf",
+          "effectiveDate": "2026-10-15",
+          "note": "The 3% markup on debit card transactions applies only when the transaction currency is not USD. No card exchange rate is stated here or on the website; the calculator uses the homepage BC selling rate as a labelled assumption."
         }
       ],
       "isFixture": false

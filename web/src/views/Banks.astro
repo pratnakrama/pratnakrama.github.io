@@ -60,7 +60,7 @@ const t = translator(lang);
                       {profiles.map((p) => (
                         <li>
                           <span>{p.name[lang]}</span>
-                          <span class={`badge ${p.support === 'supported' ? 'badge-green' : p.support === 'partial' ? 'badge-amber' : 'badge-plain'}`}>
+                          <span class={`badge ${p.support === 'supported' ? 'badge-green' : p.support === 'partial' || p.support === 'assumed' ? 'badge-amber' : 'badge-plain'}`}>
                             {t(`support.${p.support}` as MessageKey)}
                           </span>
                         </li>

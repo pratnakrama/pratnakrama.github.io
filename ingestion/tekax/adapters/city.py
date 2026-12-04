@@ -11,8 +11,12 @@ PAGE_URL = "https://www.citybankplc.com/exchange-rates"
 N = r"(\d{1,4}\.\d{2,4})"
 
 
-def discover(html: str) -> Discovered:
-    """Newest sheet from the `forex_rates_report` list embedded in the Next.js payload."""
+def discover_all(html: str) -> list[Discovered]:
+    """Every daily sheet in the `forex_rates_report` list of the Next.js payload, newest first.
+
+    One entry per date: when a date was uploaded more than once, the entry listed first
+    (the most recent upload) wins.
+    """
     text = html.replace('\\"', '"').replace("\\/", "/")
     m = re.search(r'"forex_rates_report":(\[.*?\])', text)
     if not m:
@@ -22,20 +26,23 @@ def discover(html: str) -> Discovered:
     except json.JSONDecodeError as e:
         raise ParseError(f"City: report list is not JSON: {e}") from e
 
-    found: list[tuple[str, int, Discovered]] = []
-    for i, item in enumerate(items):
+    by_date: dict[str, Discovered] = {}
+    for item in items:
         title = str(item.get("title", ""))
         url = str(item.get("file", ""))
         tm = re.fullmatch(r"(Revised )?Daily Exchange Rate Sheet (\d{2}-\d{2}-\d{4})", title.strip())
         if not tm or not url.lower().endswith(".pdf"):
             continue
         d = parse_day_month_year(tm.group(2))
-        found.append((d, -i, Discovered(url=url, date=d, title=title)))
-    if not found:
+        by_date.setdefault(d, Discovered(url=url, date=d, title=title))
+    if not by_date:
         raise ParseError("City: no daily rate sheet in the report list")
-    # Newest date wins; for the same date, the entry listed first (most recent upload).
-    found.sort(key=lambda x: (x[0], x[1]), reverse=True)
-    return found[0][2]
+    return [by_date[d] for d in sorted(by_date, reverse=True)]
+
+
+def discover(html: str) -> Discovered:
+    """Newest sheet."""
+    return discover_all(html)[0]
 
 
 def parse_sheet(text: str) -> ParsedSheet:

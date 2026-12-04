@@ -33,3 +33,12 @@
 | 2026-12-04 | Added EBL and BRAC Mastercard debit, using the same rate and fee rules as their Visa debit | EBL's card rate is "All Card Related Payment" and its card schedule isn't network-specific; BRAC's schedule names "VISA/Mastercard". |
 | 2026-12-04 | Card notes split into separate conditions, each "info" or "warn" | Warnings that change the cost (e.g. UCB's markup on USD) also show in the result and in copied text; ones about VAT on the whole payment stay with the VAT question so they aren't shown twice. |
 | 2026-12-04 | `tekax refresh` rebuilds the snapshot from config/ without fetching | Config edits (cards, fee rules, logos) shouldn't need a fresh request to every bank. |
+| 2026-12-04 | Short "AM EX" box logo for American Express | Owner's request; reads at tile size where the full wordmark doesn't. |
+| 2026-12-04 | Rate history as an append-only CSV in git (`data/history/rates.csv`) | Plain diffs, no database, survives a stopped pipeline; one row per sheet date, bank, currency and rate type, a revised sheet replaces its day. |
+| 2026-12-04 | History is shown only in verified builds | Mixing real history with demo rates would mislead. |
+| 2026-12-04 | Bank pages chart the card rate, or BC selling where there is none (MTB, Prime) | The card rate is what the calculator uses; BC selling is the nearest published rate otherwise, and the chart title says which it is. |
+| 2026-12-04 | Backfill City and Prime from the past sheets they list; the same parser and checks apply | Their pages list past sheets. UCB, BRAC, EBL and MTB keep only today's, so their history starts on 3 Dec 2026. |
+| 2026-12-04 | Manual entry (`tekax manual`) goes through the same checks and is labelled "entered by hand" | A fallback for when a bank blocks GitHub's servers or changes layout, without bypassing validation. |
+| 2026-12-04 | Undo a bad publish with `git revert`, not a custom rollback command | Every data update is already a commit; a second mechanism would be one more thing to get wrong. |
+| 2026-12-04 | Narrow history chart below 520 px | Scaling the wide chart down to a phone made its labels about 5 px; a second, narrower layout keeps them at full size. |
+| 2026-12-04 | MTB debit calculated with BC selling as a labelled assumption (new support level `assumed`) | Owner's call: an estimate is more useful than none. Guarded: the snapshot gate requires a warning on the profile, the result is never "verified", and it can't be ranked lowest. |
