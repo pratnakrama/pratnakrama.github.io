@@ -1,0 +1,256 @@
+---
+import '../styles/global.css';
+import Icon from '../components/Icon.astro';
+import { translator, href, contactEmail, type Route } from '../i18n';
+import { snapshot, isDemo } from '../data/snapshot';
+import type { Lang } from '../domain/types';
+
+interface Props {
+  lang: Lang;
+  route: Route;
+  title?: string;
+  description?: string;
+}
+const { lang, route, title, description } = Astro.props;
+const t = translator(lang);
+const other: Lang = lang === 'bn' ? 'en' : 'bn';
+const fullTitle = title ? `${title} · ${t('brand')}` : `${t('brand')} — ${t('tagline')}`;
+const desc = description ?? `${t('home.question')} ${t('notAnExchange')}`;
+const site = Astro.site ?? new URL('http://localhost:4321');
+const canonical = new URL(href(lang, route), site).href;
+const alternates = (['bn', 'en'] as Lang[]).map((l) => ({ l, url: new URL(href(l, route), site).href }));
+
+const nav: { route: Route; key: Parameters<typeof t>[0] }[] = [
+  { route: '', key: 'nav.calculator' },
+  { route: 'rates/', key: 'nav.rates' },
+  { route: 'sources/', key: 'nav.sources' },
+];
+const isCurrent = (r: Route) => r === route || (r !== '' && route.startsWith(r));
+---
+
+<!doctype html>
+<html lang={lang === 'bn' ? 'bn-BD' : 'en'}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={desc} />
+    <link rel="canonical" href={canonical} />
+    {alternates.map((a) => <link rel="alternate" hreflang={a.l === 'bn' ? 'bn-BD' : 'en'} href={a.url} />)}
+    <link rel="alternate" hreflang="x-default" href={alternates[0].url} />
+    {isDemo && <meta name="robots" content="noindex, nofollow" />}
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#0e0c0c" />
+    <link rel="icon" href={`${import.meta.env.BASE_URL}favicon.svg`} type="image/svg+xml" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={desc} />
+    <meta property="og:locale" content={lang === 'bn' ? 'bn_BD' : 'en_US'} />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">{t('skipToContent')}</a>
+    {
+      isDemo && (
+        <div class="demo-banner" role="note">
+          <div class="wrap demo-inner">
+            <span class="stamp">{t('demo.stamp')}</span>
+            <span>{t('demo.banner')}</span>
+          </div>
+        </div>
+      )
+    }
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="wordmark" href={href(lang, '')} aria-label={t('brand')}>
+          <span class="mark" aria-hidden="true">৳</span>
+          <span class="name" lang="bn">ট্যাকা এক্সচেঞ্জ</span>
+        </a>
+        <nav aria-label={t('nav.menu')} class="main-nav">
+          {
+            nav.map((n) => (
+              <a href={href(lang, n.route)} aria-current={isCurrent(n.route) ? 'page' : undefined}>
+                {t(n.key)}
+              </a>
+            ))
+          }
+          <a class="lang" href={href(other, route)} hreflang={other} lang={other} aria-label={t('nav.switchLangLabel')}>
+            {t('nav.switchLang')}
+          </a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap footer-inner">
+        <div class="footer-brand">
+          <p class="footer-name" lang="bn">ট্যাকা এক্সচেঞ্জ</p>
+          <p class="muted small">{t('footer.independent')}</p>
+          <p class="small">
+            {t('footer.contact')}{' '}
+            <a href={`mailto:${contactEmail}`}>{contactEmail}</a>
+          </p>
+        </div>
+        <ul class="footer-links">
+          <li><a href={href(lang, 'banks/')}>{t('nav.banks')}</a></li>
+          <li><a href={href(lang, 'methodology/')}>{t('nav.methodology')}</a></li>
+          <li><a href={href(lang, 'sources/')}>{t('nav.sources')}</a></li>
+          <li><a href={href(lang, 'status/')}>{t('nav.status')}</a></li>
+          <li><a href={href(lang, 'tools/actual-charge/')}>{t('nav.actualCharge')}</a></li>
+          <li><a href={href(lang, 'about/')}>{t('nav.about')}</a></li>
+          <li><a href={href(lang, 'privacy/')}>{t('nav.privacy')}</a></li>
+        </ul>
+        <p class="footer-meta small muted">
+          <Icon name="fileText" />
+          <span>{t('status.snapshot')}: <span class="num">{snapshot.id}</span></span>
+        </p>
+      </div>
+    </footer>
+    <script>
+      import '../components/age-script.ts';
+    </script>
+  </body>
+</html>
+
+<style>
+  .demo-banner {
+    background: var(--warn-bg);
+    color: var(--warn);
+    font-size: 0.88rem;
+  }
+  .demo-inner {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding-block: 9px;
+  }
+  .demo-inner .stamp {
+    flex: none;
+  }
+  .site-header {
+    background: var(--bg);
+    border-bottom: 1px solid var(--line);
+  }
+  .header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px 20px;
+    flex-wrap: wrap;
+    padding-block: 14px;
+  }
+  .wordmark {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .wordmark:hover {
+    color: var(--ink);
+  }
+  .mark {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    background: var(--accent);
+    color: var(--on-accent);
+    display: grid;
+    place-items: center;
+    font-weight: 800;
+    font-size: 1.15rem;
+  }
+  .name {
+    font-weight: 800;
+    font-size: 1.15rem;
+    letter-spacing: -0.01em;
+  }
+  .main-nav {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    flex-wrap: wrap;
+    font-size: 0.95rem;
+    font-weight: 600;
+  }
+  .main-nav a {
+    color: var(--ink-2);
+    text-decoration: none;
+    padding: 6px 14px;
+    border-radius: var(--pill);
+    transition: background 120ms, color 120ms;
+  }
+  .main-nav a:hover {
+    color: var(--ink);
+    background: var(--surface);
+  }
+  .main-nav a[aria-current='page'] {
+    color: var(--ink);
+    background: var(--surface-2);
+  }
+  .main-nav .lang {
+    margin-left: 6px;
+    background: var(--surface-2);
+    color: var(--ink);
+  }
+  .main-nav .lang:hover {
+    background: var(--surface-3);
+  }
+  main {
+    min-height: 60vh;
+    padding-bottom: 64px;
+  }
+  .site-footer {
+    background: var(--surface);
+    padding-block: 36px;
+  }
+  .footer-inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    gap: 24px 40px;
+  }
+  .footer-brand {
+    display: grid;
+    gap: 6px;
+  }
+  .footer-name {
+    font-weight: 800;
+    font-size: 1.1rem;
+  }
+  .footer-links {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px 24px;
+    font-size: 0.93rem;
+    font-weight: 500;
+  }
+  .footer-links a {
+    color: var(--ink-2);
+    text-decoration: none;
+  }
+  .footer-links a:hover {
+    color: var(--ink);
+    text-decoration: underline;
+  }
+  .footer-meta {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    border-top: 1px solid var(--line);
+    padding-top: 16px;
+  }
+  @media (max-width: 640px) {
+    .footer-inner {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .main-nav a {
+      padding: 6px 10px;
+    }
+  }
+</style>

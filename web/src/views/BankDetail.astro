@@ -1,0 +1,210 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import SourceAge from '../components/SourceAge.astro';
+import { translator, href, formatDate, formatDateTime, type MessageKey } from '../i18n';
+import { snapshot, isDemo } from '../data/snapshot';
+import { formatPercent, formatRate } from '../domain/numbers';
+import type { Bank, Lang } from '../domain/types';
+
+interface Props {
+  lang: Lang;
+  bank: Bank;
+}
+const { lang, bank } = Astro.props;
+const t = translator(lang);
+const doc = snapshot.sources.find((d) => d.bankId === bank.id);
+const rates = snapshot.rates.filter((r) => r.bankId === bank.id && r.validationState === 'accepted');
+const profiles = snapshot.profiles.filter((p) => p.bankId === bank.id);
+const ruleFor = (id: string | null) => snapshot.feeRules.find((r) => r.id === id);
+---
+
+<Base lang={lang} route={`banks/${bank.slug}/`} title={bank.name[lang]}>
+  <div class="wrap">
+    <nav class="crumbs small" aria-label="breadcrumb">
+      <a href={href(lang, 'banks/')}>{t('nav.banks')}</a> / <span aria-current="page">{bank.name[lang]}</span>
+    </nav>
+    <header class="page-head">
+      <h1>{bank.name[lang]}</h1>
+      <p>
+        <a href={bank.ratesPage} rel="noopener" target="_blank">
+          {t('banks.officialPage')} <span class="sr-only">{t('common.openExternal')}</span>
+        </a>
+      </p>
+    </header>
+
+    <section class="section">
+      <h2 class="sec-h">{t('banks.rates')} {isDemo && <span class="stamp">{t('demo.stamp')}</span>}</h2>
+      <div class="table-wrap rel">
+        <table class="ledger">
+          <thead>
+            <tr>
+              <th scope="col">{t('rates.type')}</th>
+              <th scope="col">{t('rates.original')}</th>
+              <th scope="col" class="r">{t('rates.value')}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {
+              rates.map((r) => (
+                <tr>
+                  <th scope="row">{t(`rateType.${r.rateType}` as MessageKey)}</th>
+                  <td class="muted">{r.originalLabel}</td>
+                  <td class="r num">{formatRate(r.normalizedQuotePerBaseUnit, lang)}</td>
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+      </div>
+      {
+        doc && (
+          <dl class="docmeta small">
+            <div>
+              <dt>{t('sources.effective')}</dt>
+              <dd>
+                <SourceAge doc={doc} lang={lang} />
+              </dd>
+            </div>
+            <div>
+              <dt>{t('sources.lastAttempt')}</dt>
+              <dd>
+                {formatDateTime(doc.lastAttemptAt, lang)} · {t(`collection.${doc.collectionStatus}` as MessageKey)}
+              </dd>
+            </div>
+            <div>
+              <dt>{t('sources.evidence')}</dt>
+              <dd>{doc.isFixture ? t('sources.fixtureNote') : doc.evidenceNote}</dd>
+            </div>
+          </dl>
+        )
+      }
+    </section>
+
+    <section class="section">
+      <h2 class="sec-h">{t('banks.products')}</h2>
+      <div class="products">
+        {
+          profiles.map((p) => {
+            const rule = ruleFor(p.feeRuleId);
+            return (
+              <article class="card product">
+                <header class="p-head">
+                  <h3>{p.name[lang]}</h3>
+                  <span class={`badge ${p.support === 'supported' ? 'badge-green' : 'badge-plain'}`}>{t(`support.${p.support}` as MessageKey)}</span>
+                </header>
+                <p class="muted small">{p.note[lang]}</p>
+                {rule && (
+                  <dl class="docmeta small">
+                    <div>
+                      <dt>{t('banks.feeRule')}</dt>
+                      <dd class="num">
+                        {rule.id} · {rule.version}
+                      </dd>
+                    </div>
+                    {rule.components.map((c) => (
+                      <div>
+                        <dt>{c.label[lang]}</dt>
+                        <dd>
+                          <span class="num">{formatPercent(c.fraction, lang)}</span>
+                          {c.taxTreatment === 'exclusive' && c.vatFraction && <span> + VAT {formatPercent(c.vatFraction, lang)}</span>}
+                        </dd>
+                      </div>
+                    ))}
+                    {rule.transactionTax && (
+                      <div>
+                        <dt>{rule.transactionTax.label[lang]}</dt>
+                        <dd>
+                          {rule.transactionTax.status === 'unresolved' ? (
+                            <span class="badge badge-amber">
+                              <Icon name="helpCircle" /> {t('result.line.unknown')}
+                            </span>
+                          ) : (
+                            t(rule.transactionTax.status === 'applicable' ? 'calc.tax.applies' : 'calc.tax.does_not_apply')
+                          )}
+                        </dd>
+                      </div>
+                    )}
+                    <div>
+                      <dt>{t('banks.reviewDue')}</dt>
+                      <dd>{formatDate(rule.nextReviewDueAt, lang)}</dd>
+                    </div>
+                  </dl>
+                )}
+              </article>
+            );
+          })
+        }
+      </div>
+    </section>
+
+    <section class="section">
+      <h2 class="sec-h">{t('banks.history')}</h2>
+      <p class="muted">{t('banks.historyNone', { date: formatDate(snapshot.trackingSince, lang) })}</p>
+    </section>
+  </div>
+</Base>
+
+<style>
+  .crumbs {
+    padding-top: 20px;
+    color: var(--ink-2);
+  }
+  .crumbs + .page-head {
+    padding-top: 8px;
+  }
+  .sec-h {
+    margin-bottom: 12px;
+  }
+  .rel {
+    position: relative;
+  }
+  .abs-stamp {
+    position: absolute;
+    right: 14px;
+    top: 50px;
+  }
+  .docmeta {
+    margin: 12px 0 0;
+    display: grid;
+    gap: 6px;
+  }
+  .docmeta div {
+    display: grid;
+    grid-template-columns: minmax(8em, 14em) minmax(0, 1fr);
+    gap: 12px;
+  }
+  .docmeta dt {
+    color: var(--ink-2);
+  }
+  .docmeta dd {
+    margin: 0;
+  }
+  .docmeta :global(.source-age) {
+    display: inline-flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .products {
+    display: grid;
+    gap: 14px;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr));
+  }
+  .product {
+    display: grid;
+    gap: 8px;
+    align-content: start;
+  }
+  .p-head {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    align-items: flex-start;
+  }
+  @media (max-width: 520px) {
+    .docmeta div {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0;
+    }
+  }
+</style>

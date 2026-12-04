@@ -1,0 +1,142 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import SourceAge from '../components/SourceAge.astro';
+import { translator, href, type MessageKey } from '../i18n';
+import { snapshot } from '../data/snapshot';
+import type { Lang } from '../domain/types';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = translator(lang);
+---
+
+<Base lang={lang} route="banks/" title={t('banks.title')}>
+  <div class="wrap">
+    <header class="page-head">
+      <h1>{t('banks.title')}</h1>
+      <p>{t('banks.intro')}</p>
+    </header>
+
+    <div class="bank-list">
+      {
+        snapshot.banks.map((b) => {
+          const doc = snapshot.sources.find((d) => d.bankId === b.id);
+          const rates = snapshot.rates.filter((r) => r.bankId === b.id && r.validationState === 'accepted');
+          const profiles = snapshot.profiles.filter((p) => p.bankId === b.id);
+          return (
+            <article class="card bank">
+              <header class="bank-head">
+                <h2>
+                  <a href={href(lang, `banks/${b.slug}/`)}>{b.name[lang]}</a>
+                </h2>
+                {doc && (
+                  <span class={`badge ${doc.collectionStatus === 'fetch_failed' || doc.collectionStatus === 'parse_failed' ? 'badge-red' : 'badge-plain'}`}>
+                    {t(`collection.${doc.collectionStatus}` as MessageKey)}
+                  </span>
+                )}
+              </header>
+              <dl class="facts">
+                <div>
+                  <dt>{t('banks.rates')}</dt>
+                  <dd>{rates.length > 0 ? rates.map((r) => t(`rateType.${r.rateType}` as MessageKey)).join(' · ') : '—'}</dd>
+                </div>
+                <div>
+                  <dt>{t('sources.effective')}</dt>
+                  <dd>
+                    <SourceAge doc={doc} lang={lang} />
+                  </dd>
+                </div>
+                <div>
+                  <dt>{t('banks.products')}</dt>
+                  <dd>
+                    <ul class="products">
+                      {profiles.map((p) => (
+                        <li>
+                          <span>{p.name[lang]}</span>
+                          <span class={`badge ${p.support === 'supported' ? 'badge-green' : p.support === 'partial' ? 'badge-amber' : 'badge-plain'}`}>
+                            {t(`support.${p.support}` as MessageKey)}
+                          </span>
+                        </li>
+                      ))}
+                    </ul>
+                  </dd>
+                </div>
+              </dl>
+              <a class="more-link" href={href(lang, `banks/${b.slug}/`)}>
+                {t('banks.detail')} <Icon name="arrowRight" />
+              </a>
+            </article>
+          );
+        })
+      }
+    </div>
+  </div>
+</Base>
+
+<style>
+  .bank-list {
+    display: grid;
+    gap: 16px;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
+    margin-top: 12px;
+  }
+  .bank {
+    display: grid;
+    gap: 14px;
+    align-content: start;
+  }
+  .bank-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  .bank-head a {
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .bank-head a:hover {
+    color: var(--accent-ink);
+  }
+  .facts {
+    margin: 0;
+    display: grid;
+    gap: 10px;
+    font-size: 0.92rem;
+  }
+  .facts dt {
+    color: var(--ink-2);
+    font-size: 0.82rem;
+  }
+  .facts dd {
+    margin: 0;
+  }
+  .facts :global(.source-age) {
+    display: inline-flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+  .products {
+    list-style: none;
+    margin: 4px 0 0;
+    padding: 0;
+    display: grid;
+    gap: 6px;
+  }
+  .products li {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    align-items: center;
+  }
+  .more-link {
+    display: inline-flex;
+    gap: 6px;
+    align-items: center;
+    font-size: 0.92rem;
+  }
+</style>

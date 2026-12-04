@@ -1,0 +1,49 @@
+---
+import Base from '../layouts/Base.astro';
+import { translator, contactEmail } from '../i18n';
+import type { Lang } from '../domain/types';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = translator(lang);
+const ghPrivacy = 'https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement';
+---
+
+<Base lang={lang} route="privacy/" title={t('nav.privacy')}>
+  <div class="wrap">
+    <header class="page-head">
+      <h1>{t('nav.privacy')}</h1>
+    </header>
+    {
+      lang === 'bn' ? (
+        <article class="prose">
+          <h2>আপনার হিসাব আপনার ব্রাউজারেই থাকে</h2>
+          <p>পরিমাণ, কার্ড বাছাই, নিজের দেওয়া রেট বা ফি — সব হিসাব আপনার ব্রাউজারে হয়। এগুলো কোনো সার্ভারে পাঠানো হয় না, সেভ করা হয় না, ঠিকানায় (URL) বসানো হয় না।</p>
+          <h2>অ্যাকাউন্ট ও অ্যানালিটিক্স</h2>
+          <p>কোনো অ্যাকাউন্ট লাগে না। আমরা কোনো অ্যানালিটিক্স, বিজ্ঞাপন বা ট্র্যাকিং কুকি ব্যবহার করি না। ফন্টগুলোও এই সাইট থেকেই আসে, বাইরের কোনো সার্ভিস থেকে নয়।</p>
+          <h2>হোস্টিং</h2>
+          <p>সাইটটা GitHub Pages-এ রাখা। পাতা খুললে GitHub সাধারণ নিরাপত্তা ও পরিচালনার জন্য আপনার IP ঠিকানার মতো তথ্য লগ করতে পারে। এর ওপর আমাদের নিয়ন্ত্রণ নেই; বিস্তারিত <a href={ghPrivacy} rel="noopener" target="_blank">GitHub-এর গোপনীয়তা নীতিতে</a>।</p>
+          <h2>কপি ও প্রিন্ট</h2>
+          <p>“লেখা হিসেবে কপি” শুধু আপনার ক্লিপবোর্ডে লেখে। প্রিন্টও আপনার ডিভাইসেই হয়।</p>
+          <h2>প্রশ্ন</h2>
+          <p><a href={`mailto:${contactEmail}`}>{contactEmail}</a></p>
+        </article>
+      ) : (
+        <article class="prose">
+          <h2>Your calculation stays in your browser</h2>
+          <p>Amounts, card choice, and any rate or fee you enter are all calculated in your browser. They aren't sent to a server, saved, or put in the page address (URL).</p>
+          <h2>Accounts and analytics</h2>
+          <p>No account is needed. We don't use analytics, advertising or tracking cookies. Fonts are served from this site, not from an outside service.</p>
+          <h2>Hosting</h2>
+          <p>The site is hosted on GitHub Pages. When you open a page, GitHub may log information such as your IP address for security and operations. We don't control that; see <a href={ghPrivacy} rel="noopener" target="_blank">GitHub's privacy statement</a>.</p>
+          <h2>Copy and print</h2>
+          <p>“Copy as text” only writes to your clipboard. Printing happens on your device.</p>
+          <h2>Questions</h2>
+          <p><a href={`mailto:${contactEmail}`}>{contactEmail}</a></p>
+        </article>
+      )
+    }
+  </div>
+</Base>

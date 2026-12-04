@@ -1,0 +1,45 @@
+---
+import Base from '../layouts/Base.astro';
+import { translator, href } from '../i18n';
+import type { Lang } from '../domain/types';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = translator(lang);
+---
+
+<Base lang={lang} route="" title={t('notFound.title')}>
+  <div class="wrap">
+    <header class="page-head">
+      <p class="code num">404</p>
+      <h1>{t('notFound.title')}</h1>
+      <p>{t('notFound.body')}</p>
+    </header>
+    <p><a class="btn btn-primary" href={href(lang, '')}>{t('notFound.home')}</a></p>
+    <ul class="links">
+      <li><a href={href(lang, 'rates/')}>{t('nav.rates')}</a></li>
+      <li><a href={href(lang, 'banks/')}>{t('nav.banks')}</a></li>
+      <li><a href={href(lang, 'methodology/')}>{t('nav.methodology')}</a></li>
+      <li><a href={href(lang, 'sources/')}>{t('nav.sources')}</a></li>
+    </ul>
+  </div>
+</Base>
+
+<style>
+  .code {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--accent-ink);
+  }
+  .links {
+    list-style: none;
+    padding: 0;
+    margin: 24px 0 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 20px;
+    font-weight: 600;
+  }
+</style>

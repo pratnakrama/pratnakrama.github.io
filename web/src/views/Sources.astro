@@ -1,0 +1,77 @@
+---
+import Base from '../layouts/Base.astro';
+import SourceAge from '../components/SourceAge.astro';
+import { translator, href, formatDateTime, type MessageKey } from '../i18n';
+import { snapshot } from '../data/snapshot';
+import type { Lang } from '../domain/types';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = translator(lang);
+const bank = (id: string) => snapshot.banks.find((b) => b.id === id)!;
+---
+
+<Base lang={lang} route="sources/" title={t('sources.title')}>
+  <div class="wrap">
+    <header class="page-head">
+      <h1>{t('sources.title')}</h1>
+      <p>{t('sources.intro')}</p>
+    </header>
+
+    <div class="table-wrap">
+      <table class="ledger">
+        <thead>
+          <tr>
+            <th scope="col">{t('sources.document')}</th>
+            <th scope="col">{t('sources.effective')}</th>
+            <th scope="col">{t('sources.lastAttempt')}</th>
+            <th scope="col">{t('sources.evidence')}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {
+            snapshot.sources.map((d) => {
+              const b = bank(d.bankId);
+              return (
+                <tr>
+                  <th scope="row">
+                    <a href={href(lang, `banks/${b.slug}/`)}>{b.name[lang]}</a>
+                    <div class="small">
+                      <a href={d.url} rel="noopener" target="_blank" class="ext">
+                        {new URL(d.url).host}
+                        <span class="sr-only">{t('common.openExternal')}</span>
+                      </a>
+                    </div>
+                  </th>
+                  <td class="small">
+                    <SourceAge doc={d} lang={lang} />
+                  </td>
+                  <td class="small">
+                    {formatDateTime(d.lastAttemptAt, lang)}
+                    <div class="muted">{t(`collection.${d.collectionStatus}` as MessageKey)}</div>
+                  </td>
+                  <td class="small">{d.isFixture ? <span class="badge badge-amber">{t('sources.fixtureNote')}</span> : d.evidenceNote}</td>
+                </tr>
+              );
+            })
+          }
+        </tbody>
+      </table>
+    </div>
+  </div>
+</Base>
+
+<style>
+  .ext {
+    color: var(--ink-2);
+  }
+  td :global(.source-age) {
+    display: inline-grid;
+    gap: 4px;
+  }
+  td .badge {
+    white-space: normal;
+  }
+</style>

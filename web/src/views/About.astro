@@ -1,0 +1,53 @@
+---
+import Base from '../layouts/Base.astro';
+import { translator, href, contactEmail } from '../i18n';
+import { isDemo } from '../data/snapshot';
+import type { Lang } from '../domain/types';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = translator(lang);
+---
+
+<Base lang={lang} route="about/" title={t('nav.about')}>
+  <div class="wrap">
+    <header class="page-head">
+      <h1>{t('nav.about')}</h1>
+    </header>
+    {
+      lang === 'bn' ? (
+        <article class="prose">
+          <p>ট্যাকা এক্সচেঞ্জ শুরু হয়েছিল একটা সাধারণ প্রশ্ন থেকে: “সিটি ব্যাংকের Mastercard ডেবিট কার্ডে ১৫৫.৮৮ ডলারের Hostinger রিনিউ করলে আসলে কত টাকা কাটবে?” ব্যাংকের রেট টেবিলে এর সরাসরি উত্তর নেই।</p>
+          <p>এই সাইট বিদেশি লেনদেনের আনুমানিক টাকার অঙ্ক হিসাব করে, আর দেখায় কেন অঙ্কটা ব্যাংকের শিরোনাম-রেট থেকে আলাদা। প্রতিটা হিসাবের পেছনের উৎস, তারিখ আর ধরে নেওয়া শর্ত খোলাখুলি দেখানো হয়।</p>
+          <h2>আমরা কী নই</h2>
+          <ul>
+            <li>আমরা টাকা পাঠাই না, মুদ্রা কেনাবেচা করি না, কোনো পেমেন্ট করি না।</li>
+            <li>কোনো ব্যাংকের সঙ্গে যুক্ত নই, কারো অনুমোদিতও নই।</li>
+            <li>আমাদের অঙ্ক অনুমান, ব্যাংকের বাধ্যতামূলক দাম নয়।</li>
+          </ul>
+          {isDemo && <p><strong>এখনকার অবস্থা:</strong> সাইটটা উন্নয়নের পর্যায়ে, নমুনা তথ্য দিয়ে চলছে। ব্যাংকের আসল রেট ও ফি যাচাই করে যোগ করা হলে এই নোট সরে যাবে।</p>}
+          <h2>যোগাযোগ</h2>
+          <p>ভুল পেলে, বা কোনো ব্যাংক/কার্ড যোগ করতে চাইলে লিখুন: <a href={`mailto:${contactEmail}`}>{contactEmail}</a>। কার্ড নম্বর, অ্যাকাউন্ট নম্বর বা স্টেটমেন্ট পাঠাবেন না।</p>
+          <p><a href={href(lang, 'methodology/')}>{t('nav.methodology')}</a> · <a href={href(lang, 'privacy/')}>{t('nav.privacy')}</a></p>
+        </article>
+      ) : (
+        <article class="prose">
+          <p>ট্যাকা এক্সচেঞ্জ started with a plain question: “If I renew Hostinger for USD 155.88 on a City Bank Mastercard debit card, how much BDT will actually be debited?” The bank's rate table doesn't answer that directly.</p>
+          <p>This site estimates the BDT amount of a foreign-currency transaction and shows why it differs from the headline bank rate. The source, date and assumptions behind every figure are shown openly.</p>
+          <h2>What we're not</h2>
+          <ul>
+            <li>We don't send money, exchange currency or make payments.</li>
+            <li>We're not affiliated with or endorsed by any bank.</li>
+            <li>Our figures are estimates, not binding bank quotes.</li>
+          </ul>
+          {isDemo && <p><strong>Current status:</strong> the site is in development and running on demo data. This note goes away once real bank rates and fees are verified and added.</p>}
+          <h2>Contact</h2>
+          <p>Found a mistake, or want a bank or card added? Write to <a href={`mailto:${contactEmail}`}>{contactEmail}</a>. Please don't send card numbers, account numbers or statements.</p>
+          <p><a href={href(lang, 'methodology/')}>{t('nav.methodology')}</a> · <a href={href(lang, 'privacy/')}>{t('nav.privacy')}</a></p>
+        </article>
+      )
+    }
+  </div>
+</Base>

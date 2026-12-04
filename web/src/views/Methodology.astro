@@ -1,0 +1,100 @@
+---
+import Base from '../layouts/Base.astro';
+import { translator, href } from '../i18n';
+import type { Lang } from '../domain/types';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = translator(lang);
+---
+
+<Base lang={lang} route="methodology/" title={t('nav.methodology')}>
+  <div class="wrap">
+    <header class="page-head">
+      <h1>{t('nav.methodology')}</h1>
+    </header>
+    {
+      lang === 'bn' ? (
+        <article class="prose">
+          <p>একটা কার্ড পেমেন্টে শেষ পর্যন্ত কত টাকা কাটবে, তা কয়েকটা আলাদা অংশ দিয়ে তৈরি। আমরা প্রতিটা অংশ আলাদা করে হিসাব করি, কোনটা কোন উৎস থেকে এল তা দেখাই, আর যা জানি না তা লুকাই না।</p>
+
+          <h2>কী হিসাব করি</h2>
+          <p>এখন শুধু একটা পরিস্থিতি: বাংলাদেশি কার্ডে USD-তে অনলাইন কেনাকাটা, যেখানে টাকা কাটে টাকার অ্যাকাউন্ট থেকে। ডলার অ্যাকাউন্ট থেকে পেমেন্ট, বা EUR/GBP-তে পেমেন্ট আলাদা পরিস্থিতি; সেগুলো যাচাই না হওয়া পর্যন্ত হিসাব করি না।</p>
+
+          <h2>ধাপগুলো</h2>
+          <ol>
+            <li><strong>রূপান্তর:</strong> ডলারের পরিমাণ × কার্ডের জন্য প্রযোজ্য রেট। ব্যাংকের BC Selling রেট মানেই কার্ড রেট নয়; কার্ড রেট আলাদাভাবে প্রকাশিত হলে বা ব্যাংকের নথিতে স্পষ্ট থাকলে তবেই ব্যবহার করি।</li>
+            <li><strong>ফি:</strong> প্রতিটা ফির একটা ভিত্তি থাকে, যেমন “রূপান্তরিত টাকার ২%”। ফি যদি রেটের মধ্যেই ধরা থাকে, আবার যোগ করি না।</li>
+            <li><strong>ফির ওপর VAT:</strong> ফি VAT-সহ হলে আলাদা VAT যোগ হয় না; VAT-ছাড়া হলে ফির ওপর VAT যোগ হয়। কোনটা জানা না থাকলে “অজানা” দেখাই।</li>
+            <li><strong>লেনদেনের ওপর VAT:</strong> কিছু ধরনের লেনদেনে ব্যাংক পুরো অঙ্কের ওপর আলাদা VAT কাটতে পারে। দোকানের নাম দেখে এটা নিশ্চিত হওয়া যায় না। অনিশ্চিত হলে দুটো শর্তসাপেক্ষ অঙ্ক দেখাই: VAT ছাড়া আর VAT-সহ।</li>
+          </ol>
+
+          <h2>উদাহরণ: Hostinger KVM 2 রিনিউ</h2>
+          <p>এটা কাল্পনিক রেটে করা উদাহরণ, সিটি ব্যাংকের আসল রেট নয়।</p>
+          <pre>USD 155.88 × ১২৬.০০ = ৳ ১৯,৬৪০.৮৮   (রূপান্তর)
+আলাদা USD মার্কআপ        = ৳ ০.০০      (শূন্য ধরা, যাচাই বাকি)
+লেনদেনে ১৫% VAT          = অনিশ্চিত
+
+VAT না থাকলে:  ৳ ১৯,৬৪০.৮৮
+VAT থাকলে:     ৳ ১৯,৬৪০.৮৮ + ৳ ২,৯৪৬.১৩ = ৳ ২২,৫৮৭.০১</pre>
+          <p>এ দুটো নিশ্চিত সর্বনিম্ন-সর্বোচ্চ সীমা নয়। চেকআউটের দাম, রেট বা নিয়ম ভিন্ন হলে আসল কাটা অঙ্ক এর বাইরেও হতে পারে।</p>
+
+          <h2>যা জানি না</h2>
+          <p>অজানা খরচকে আমরা কখনো শূন্য ধরি না। কোনো অংশ অজানা থাকলে “মোট” না দেখিয়ে “জানা অংশের যোগফল” দেখাই, আর কী বাকি তা লিখে দিই।</p>
+
+          <h2>রাউন্ডিং</h2>
+          <p>সব হিসাব দশমিক গণিতে, পুরো নির্ভুলতায় হয়। শুধু দেখানোর সময় দুই দশমিক ঘরে রাউন্ড করি (০.০০৫ হলে ওপরে)। ইস্যুয়ার অন্য নিয়ম বললে সেটাই মানব। মোট অঙ্ক রাউন্ডিংয়ের আগে যোগ হয়, তাই লাইনগুলোর দেখানো অঙ্ক যোগ করলে কখনো এক পয়সা এদিক-ওদিক হতে পারে।</p>
+
+          <h2>তথ্য কত পুরনো</h2>
+          <p>প্রতিটা রেটের পাশে ব্যাংকের নথিতে ছাপা তারিখ দেখাই। রেটের বয়স আপনার ব্রাউজারে, পাতা দেখার সময় হিসাব হয়। নির্দিষ্ট কয়েক দিনের বেশি পুরনো হলে “পুরনো” চিহ্ন দেখাই। ব্যাংকের ছুটির দিনের যাচাইকৃত তালিকা এখনো নেই, তাই “হালনাগাদ” বলে নিশ্চয়তা দিই না।</p>
+
+          <h2>তুলনা</h2>
+          <p>শুধু একই পরিমাণ, একই ধরনের পেমেন্ট আর একই ধরে নেওয়া শর্তের হিসাব পাশাপাশি রাখি। পুরনো রেট, আংশিক হিসাব বা আপনার নিজের দেওয়া রেট “সবচেয়ে কম” হতে পারে না। একটা ব্যাংকের প্রকাশিত BC রেটকে আরেক ব্যাংকের কার্ডের মোট খরচের সঙ্গে তুলনা করি না।</p>
+
+          <p><a href={href(lang, 'sources/')}>{t('sources.title')}</a> · <a href={href(lang, 'status/')}>{t('status.title')}</a></p>
+        </article>
+      ) : (
+        <article class="prose">
+          <p>The amount finally debited for a card payment is made of several separate parts. We calculate each part on its own, show which source it came from, and don't hide what we don't know.</p>
+
+          <h2>What we calculate</h2>
+          <p>One scenario for now: an online purchase in USD on a Bangladeshi card, debited from a BDT account. Paying from a dollar account, or paying in EUR or GBP, are different scenarios; we don't calculate them until they're verified.</p>
+
+          <h2>The steps</h2>
+          <ol>
+            <li><strong>Conversion:</strong> the dollar amount × the rate that applies to the card. A bank's BC Selling rate is not automatically its card rate; we only use a card rate that the bank publishes separately or documents clearly.</li>
+            <li><strong>Fees:</strong> every fee has a basis, such as “2% of the converted BDT amount”. If a fee is already built into the rate, we don't add it again.</li>
+            <li><strong>VAT on fees:</strong> if a fee already includes VAT, nothing more is added; if it excludes VAT, VAT is added on the fee. If we don't know which, we show “unknown”.</li>
+            <li><strong>VAT on the transaction:</strong> for some transaction types a bank can charge separate VAT on the whole amount. A shop's name doesn't settle this. When it's uncertain, we show two conditional figures: without VAT and with VAT.</li>
+          </ol>
+
+          <h2>Example: Hostinger KVM 2 renewal</h2>
+          <p>This uses a hypothetical rate, not a real City Bank rate.</p>
+          <pre>USD 155.88 × 126.00 = ৳ 19,640.88   (conversion)
+Separate USD markup = ৳ 0.00        (assumed zero, to verify)
+15% transaction VAT = uncertain
+
+Without VAT:  ৳ 19,640.88
+With VAT:     ৳ 19,640.88 + ৳ 2,946.13 = ৳ 22,587.01</pre>
+          <p>These aren't a guaranteed minimum and maximum. A different checkout price, rate or rule can put the real debit outside both.</p>
+
+          <h2>What we don't know</h2>
+          <p>We never treat an unknown cost as zero. If any part is unknown, we show “known parts so far” instead of a total, and say what's missing.</p>
+
+          <h2>Rounding</h2>
+          <p>All arithmetic uses decimal numbers at full precision. Only the displayed amounts are rounded to two decimal places (half up). If an issuer documents a different rule, we'll follow it. Totals are added before rounding, so the displayed lines can occasionally differ from the total by one poisha.</p>
+
+          <h2>How old the data is</h2>
+          <p>Each rate shows the date printed on the bank's document. The age is calculated in your browser when you view the page. Past a set number of days, it's marked “old”. We don't have a verified bank-holiday calendar yet, so we don't claim a rate is “current”.</p>
+
+          <h2>Comparisons</h2>
+          <p>We only put estimates side by side when they share the same amount, payment type and assumptions. Old rates, partial estimates and your own custom rates can't be “lowest”. We never compare one bank's published BC rate with another bank's all-in card cost.</p>
+
+          <p><a href={href(lang, 'sources/')}>{t('sources.title')}</a> · <a href={href(lang, 'status/')}>{t('status.title')}</a></p>
+        </article>
+      )
+    }
+  </div>
+</Base>

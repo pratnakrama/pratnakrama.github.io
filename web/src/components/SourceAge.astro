@@ -1,0 +1,22 @@
+---
+import type { Lang, SourceDocument } from '../domain/types';
+import { formatDate } from '../i18n';
+
+interface Props {
+  doc: SourceDocument | undefined;
+  lang: Lang;
+  showDate?: boolean;
+}
+const { doc, lang, showDate = true } = Astro.props;
+---
+
+{
+  doc ? (
+    <span class="source-age" data-age-date={doc.sourceEffectiveDate} data-age-stale={doc.staleAfterDays} data-age-lang={lang}>
+      {showDate && <span>{formatDate(doc.sourceEffectiveDate, lang)}</span>}
+      <span class="age-badge" />
+    </span>
+  ) : (
+    <span class="muted">—</span>
+  )
+}

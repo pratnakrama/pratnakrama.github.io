@@ -1,0 +1,12 @@
+---
+import View from '../../views/BankDetail.astro';
+import { snapshot } from '../../data/snapshot';
+import type { Bank } from '../../domain/types';
+
+export function getStaticPaths() {
+  return snapshot.banks.map((bank) => ({ params: { slug: bank.slug }, props: { bank } }));
+}
+const { bank } = Astro.props as { bank: Bank };
+---
+
+<View lang="bn" bank={bank} />

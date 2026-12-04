@@ -1,0 +1,36 @@
+---
+import Base from '../layouts/Base.astro';
+import ActualCharge from '../islands/ActualCharge';
+import { translator } from '../i18n';
+import type { Lang } from '../domain/types';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = translator(lang);
+---
+
+<Base lang={lang} route="tools/actual-charge/" title={t('actual.title')} description={t('actual.intro')}>
+  <div class="wrap">
+    <header class="page-head">
+      <h1>{t('actual.title')}</h1>
+      <p>{t('actual.intro')}</p>
+    </header>
+    <ActualCharge client:load lang={lang} />
+  </div>
+</Base>
+
+<style is:global>
+  .cur-select {
+    appearance: none;
+    border: 0;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .cur-select:focus-visible {
+    outline: 2px solid var(--accent-ink);
+    outline-offset: 2px;
+  }
+</style>

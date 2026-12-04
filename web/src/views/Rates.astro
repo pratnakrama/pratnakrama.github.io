@@ -1,0 +1,134 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import SourceAge from '../components/SourceAge.astro';
+import { translator, href, type MessageKey } from '../i18n';
+import { snapshot, isDemo } from '../data/snapshot';
+import { formatRate } from '../domain/numbers';
+import type { Lang, RateType } from '../domain/types';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = translator(lang);
+
+const order: RateType[] = ['tt_clean_buy', 'cash_buy', 'bc_sell', 'tt_od_sell', 'cash_sell', 'card_payment'];
+const types = order.filter((rt) => snapshot.rates.some((r) => r.rateType === rt && r.baseCurrency === 'USD'));
+const banks = snapshot.banks;
+const cell = (bankId: string, rt: RateType) =>
+  snapshot.rates.find((r) => r.bankId === bankId && r.rateType === rt && r.baseCurrency === 'USD' && r.validationState === 'accepted');
+const docFor = (bankId: string) => snapshot.sources.find((d) => d.bankId === bankId);
+---
+
+<Base lang={lang} route="rates/" title={t('rates.title')}>
+  <div class="wrap">
+    <header class="page-head">
+      <h1>{t('rates.title')}</h1>
+      <p>{t('rates.intro')}</p>
+    </header>
+
+    <p class="callout small"><Icon name="infoCircle" /> <span>{t('rates.notTotal')}</span>{isDemo && <span class="stamp">{t('demo.stamp')}</span>}</p>
+
+    <div class="table-wrap rates-table">
+      <table class="ledger">
+        <caption class="sr-only">{t('rates.title')}</caption>
+        <thead>
+          <tr>
+            <th scope="col">{t('rates.type')}</th>
+            {
+              banks.map((b) => (
+                <th scope="col" class="r">
+                  <a href={href(lang, `banks/${b.slug}/`)}>{b.shortName}</a>
+                </th>
+              ))
+            }
+          </tr>
+        </thead>
+        <tbody>
+          {
+            types.map((rt) => (
+              <tr>
+                <th scope="row">
+                  <span class="rt">{t(`rateType.${rt}` as MessageKey)}</span>
+                </th>
+                {banks.map((b) => {
+                  const r = cell(b.id, rt);
+                  return (
+                    <td class="r">
+                      {r ? (
+                        <span class="num" title={r.originalLabel}>
+                          {formatRate(r.normalizedQuotePerBaseUnit, lang)}
+                        </span>
+                      ) : (
+                        <span class="muted small">{t('rates.unavailable')}</span>
+                      )}
+                    </td>
+                  );
+                })}
+              </tr>
+            ))
+          }
+          <tr class="date-row">
+            <th scope="row" class="muted small">{t('sources.effective')}</th>
+            {
+              banks.map((b) => (
+                <td class="r small">
+                  <SourceAge doc={docFor(b.id)} lang={lang} />
+                </td>
+              ))
+            }
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p class="small muted foot">
+      {t('common.perUsd')} · BDT ·
+      <a href={href(lang, 'sources/')}>{t('sources.title')}</a> ·
+      <a href={href(lang, 'methodology/')}>{t('nav.methodology')}</a>
+    </p>
+  </div>
+</Base>
+
+<style>
+  .callout {
+    display: flex;
+    gap: 8px;
+    align-items: flex-start;
+    background: var(--surface);
+    border-radius: var(--r);
+    padding: 12px 16px;
+    margin: 8px 0 20px;
+    max-width: 760px;
+  }
+  .callout :global(.icon) {
+    margin-top: 3px;
+  }
+  .rates-table {
+    position: relative;
+  }
+  .rates-table td.r {
+    min-width: 8.5em;
+  }
+  .rt {
+    font-weight: 500;
+  }
+  .date-row th,
+  .date-row td {
+    background: var(--surface-2);
+  }
+  .date-row :global(.source-age) {
+    display: inline-grid;
+    justify-items: end;
+    gap: 4px;
+  }
+  .table-stamp {
+    position: absolute;
+    right: 14px;
+    top: -34px;
+  }
+  .foot {
+    margin-top: 12px;
+  }
+</style>

@@ -1,0 +1,106 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import SourceAge from '../components/SourceAge.astro';
+import { translator, formatDate, formatDateTime, type MessageKey } from '../i18n';
+import { snapshot } from '../data/snapshot';
+import type { Lang } from '../domain/types';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = translator(lang);
+const bank = (id: string) => snapshot.banks.find((b) => b.id === id)!;
+const failed = (s: string) => s === 'fetch_failed' || s === 'parse_failed' || s === 'quarantined';
+---
+
+<Base lang={lang} route="status/" title={t('status.title')}>
+  <div class="wrap">
+    <header class="page-head">
+      <h1>{t('status.title')}</h1>
+      <p>{t('status.intro')}</p>
+    </header>
+
+    <dl class="snap card">
+      <div><dt>{t('status.snapshot')}</dt><dd class="num">{snapshot.id}</dd></div>
+      <div><dt>{t('status.generated')}</dt><dd>{formatDateTime(snapshot.generatedAt, lang)}</dd></div>
+    </dl>
+
+    <div class="table-wrap">
+      <table class="ledger">
+        <thead>
+          <tr>
+            <th scope="col">{t('nav.banks')}</th>
+            <th scope="col">{t('status.age')}</th>
+            <th scope="col">{t('status.collection')}</th>
+            <th scope="col">{t('banks.feeRule')}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {
+            snapshot.sources.map((d) => {
+              const rules = snapshot.feeRules.filter((r) => snapshot.profiles.some((p) => p.bankId === d.bankId && p.feeRuleId === r.id));
+              return (
+                <tr>
+                  <th scope="row">{bank(d.bankId).name[lang]}</th>
+                  <td class="small">
+                    <SourceAge doc={d} lang={lang} />
+                  </td>
+                  <td class="small">
+                    <span class={`badge ${failed(d.collectionStatus) ? 'badge-red' : 'badge-plain'}`}>
+                      <Icon name={failed(d.collectionStatus) ? 'alertTriangle' : 'check'} /> {t(`collection.${d.collectionStatus}` as MessageKey)}
+                    </span>
+                    <div class="muted">{formatDateTime(d.lastAttemptAt, lang)}</div>
+                  </td>
+                  <td class="small">
+                    {rules.length === 0 ? (
+                      <span class="muted">—</span>
+                    ) : (
+                      rules.map((r) => (
+                        <div>
+                          <span class="num">{r.id}</span> · {t('banks.reviewDue')}: {formatDate(r.nextReviewDueAt, lang)}
+                        </div>
+                      ))
+                    )}
+                  </td>
+                </tr>
+              );
+            })
+          }
+        </tbody>
+      </table>
+    </div>
+    <p class="small muted note"><Icon name="clock" /> <span>{t('status.evaluatedNow')}</span></p>
+  </div>
+</Base>
+
+<style>
+  .snap {
+    margin: 8px 0 18px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 32px;
+    padding: 12px 16px;
+  }
+  .snap div {
+    display: grid;
+  }
+  .snap dt {
+    font-size: 0.8rem;
+    color: var(--ink-2);
+  }
+  .snap dd {
+    margin: 0;
+  }
+  td :global(.source-age) {
+    display: inline-grid;
+    gap: 4px;
+  }
+  .note {
+    margin-top: 12px;
+    display: flex;
+    gap: 6px;
+    align-items: center;
+  }
+</style>
